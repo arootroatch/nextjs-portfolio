@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Dealing with CORS Errors
-author: Alex Root-Roatch
 description: Granting permission for other domains to access a information from a server
 date: 2024-10-22T23:02:33-6:00
-updated: 2024-10-22T23:02:33-6:00
-thumbnail: /img/code-banner.jpg
-category: [Uncategorized]
+tags: [ClojureScript, Web]
+audience: [developers]
 ---
 
 ## Fetching Data from a Different Server

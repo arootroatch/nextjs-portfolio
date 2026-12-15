@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Test Driven Development
-author: Alex Root-Roatch
 description: TDD can be hard and feels like doubling your code, but the benefits far outweigh the extra work.
 date: 2024-05-22T19:38:36-6:00
-updated: 2024-05-22T19:38:36-6:00
-thumbnail: /img/TDD.webp
-category: 
-  - Clean Code Practices
+tags: [TDD]
+audience: [developers]
 ---
 
 ## The Three Laws of Test Driven Development

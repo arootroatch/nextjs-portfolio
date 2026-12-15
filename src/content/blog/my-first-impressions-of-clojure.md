@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: My First Impressions of Clojure
-author: Alex Root-Roatch
 description: My first look into a fully functional language began with confusion and ended with excitement
 date: 2024-05-14T05:43:53.889Z
-updated: 2024-05-14T05:43:53.889Z
-thumbnail: /img/clojure-banner.png
-category:
-  - Clojure
+tags: [Clojure, JavaScript]
+audience: [developers]
 ---
 
 ## Holy Parentheses

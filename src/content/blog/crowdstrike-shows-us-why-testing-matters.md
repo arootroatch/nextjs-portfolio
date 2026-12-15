@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: CrowdStrike Shows US Why Testing Matters
-author: Alex Root-Roatch
 description: One of the largest global cyber outages in history could have been easily avoided with proper testing
 date: 2024-07-24T18:10:59-6:00
-updated: 2024-07-24T18:10:59-6:00
-thumbnail: /img/BSOD.jpg
-category: [Uncategorized]
+tags: [TDD]
+audience: [developers]
 ---
 
 ## One Bad Driver File

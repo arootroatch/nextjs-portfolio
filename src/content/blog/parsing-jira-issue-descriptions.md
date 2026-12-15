@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Parsing Jira Issue Descriptions
-author: Alex Root-Roatch
 description: Turning a complex nested data structure into a markdown string
 date: 2024-10-02T20:47:13-6:00
-updated: 2024-10-02T20:47:13-6:00
-thumbnail: /img/code-banner.jpg
-category: [Uncategorized]
+tags: [Clojure]
+audience: [developers]
 ---
 
 ## Where's the Description?

@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Test All Possibilities
-author: Alex Root-Roatch
 description: In order to avoid bugs, it's imperative to write tests for all combinations.
 date: 2024-08-03T17:11:59-6:00
-updated: 2024-08-03T17:11:59-6:00
-thumbnail: /img/robot-computer.jpeg
-category: [ Clean Code Practices, Workflows ]
+tags: [SQL, TDD]
+audience: [developers]
 ---
 
 ## Unpleasant Surprises

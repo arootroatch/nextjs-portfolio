@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Don't `recur`, `partition`!
-author: Alex Root-Roatch
 description: Clojure's `partition` function is another powerful one-liner where other languages would depend on loops or recursion.
 date: 2024-05-30T20:28:17-6:00
-updated: 2024-05-30T20:28:17-6:00
-thumbnail: /img/clojure-banner.png
-category:
-  - Clojure
+tags: [Clojure]
+audience: [developers]
 ---
 
 ## A One Thousand Digit Problem

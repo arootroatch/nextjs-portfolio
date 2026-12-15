@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Using Clojure Libs in the REPL
-author: Alex Root-Roatch
 description: Clojure libs like `math` and `string` need to be imported to the REPL before they can be used.
 date: 2024-05-25T09:28:31-6:00
-updated: 2024-05-25T09:28:31-6:00
-thumbnail: /img/clojure-banner.png
-category:
-  - Clojure
+tags: [Clojure, Tooling]
+audience: [developers]
 ---
 
 ## Using the REPL to Help You Code

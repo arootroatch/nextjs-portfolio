@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Stack Memory vs Heap Memory
-author: Alex Root-Roatch
 description: Exploring the two types of memory allocation in programming
 date: 2024-07-05T08:35:42-6:00
-updated: 2024-07-05T08:35:42-6:00
-thumbnail: /img/stack-vs-heap.webp
-category:
-  - Uncategorized
+tags: [Java]
+audience: [developers]
 ---
 
 ## Stack Allocation

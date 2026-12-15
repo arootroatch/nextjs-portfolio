@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: It's Not Open-Closed If It's in the Same File
-author: Alex Root-Roatch
 description: "TL;DR: Don't use multimethods if all of the defmethods are in the same file"
 date: 2024-10-30T18:36:40-6:00
-updated: 2024-10-30T18:36:40-6:00
-thumbnail: /img/clojure-banner.png
-category: [Clojure, Clean Code Practices]
+tags: [Clojure, SOLID]
+audience: [developers]
 ---
 
 ## Multimethod Misdirection

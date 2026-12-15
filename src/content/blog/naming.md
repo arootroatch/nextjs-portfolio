@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Choosing Good Names
-author: Alex Root-Roatch
 description: You shouldn't feel like you need to crack a code to read your code.
 date: 2024-05-28T15:55:23-6:00
-updated: 2024-05-28T15:55:23-6:00
-thumbnail: /img/cryptex.jpg
-category: 
-  - Clean Code Practices
+tags: [Clean Code]
+audience: [developers]
 ---
 
 ## The Hardest Part of Coding

@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Dealing with Paginated API Responses
-author: Alex Root-Roatch
 description: How a miguided approach caused an afternoon of re-engineering
 date: 2024-10-29T22:17:10-6:00
-updated: 2024-10-29T22:17:10-6:00
-thumbnail: /img/code-banner.jpg
-category: [Clojure]
+tags: [ClojureScript, Web]
+audience: [developers]
 ---
 
 ## 504 Request Timeout

@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: The Three A's of Test Driven Development
-author: Alex Root-Roatch
 description: Organizing tests to keep them clean and readable
 date: 2024-09-03T20:40:29-6:00
-updated: 2024-09-03T20:40:29-6:00
-thumbnail: /img/TDD.webp
-category: [Clean Code Practices]
+tags: [TDD, Clean Code]
+audience: [developers]
 ---
 
 ## Introduction

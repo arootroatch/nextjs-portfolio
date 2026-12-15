@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Using Identity in Clojure
-author: Alex Root-Roatch
 description: Clojure's `identity` function is useful when we want to pass a single value but have to pass a function.
 date: 2024-05-31T17:45:50-6:00
-updated: 2024-05-31T17:45:50-6:00
-thumbnail: /img/hotpotato.webp
-category: 
-  - Clojure
+tags: [Clojure]
+audience: [developers]
 ---
 
 ## Callback Blocked

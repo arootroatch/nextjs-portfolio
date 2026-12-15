@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Making Extensible React Components
-author: Alex Root-Roatch
 description: Using multimethods to create child components
 date: 2024-09-28T11:42:03-6:00
-updated: 2024-09-28T11:42:03-6:00
-thumbnail: /img/cljs.png
-category: [Clojure]
+tags: [ClojureScript, Reagent]
+audience: [developers]
 ---
 
 ## Child Components 

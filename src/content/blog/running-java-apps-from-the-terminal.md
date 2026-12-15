@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Running Java Apps from the Terminal
-author: Alex Root-Roatch
 description: How to compile and run Java applications in the command line
 date: 2024-08-15T21:34:30-6:00
-updated: 2024-08-15T21:34:30-6:00
-thumbnail: /img/java-banner.png
-category: [Java]
+tags: [Java, Tooling]
+audience: [developers]
 ---
 
 ## Leiningen Who?

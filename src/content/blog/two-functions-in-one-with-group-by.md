@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Two functions in one with `group-by`
-author: Alex Root-Roatch
 description: Getting the result of a function and it's opposite at one time
 date: 2024-11-04T21:24:58-6:00
-updated: 2024-11-04T21:24:58-6:00
-thumbnail: /img/clojure-banner.png
-category: [ Clojure ]
+tags: [Clojure]
+audience: [developers]
 ---
 
 ## Filter and Remove

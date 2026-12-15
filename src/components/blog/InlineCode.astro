@@ -1,0 +1,10 @@
+---
+// Titles and descriptions use Markdown backticks for code (e.g. "Avoid Nested `if`");
+// render those spans as <code> without reaching for set:html.
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split('`');
+---
+
+{parts.map((part, i) => (i % 2 === 1 ? <code>{part}</code> : part))}

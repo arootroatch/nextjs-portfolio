@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: The Command Design Pattern
-author: Alex Root-Roatch
 description: A behavioral design pattern based on senders and receivers.
 date: 2024-08-05T17:05:23-6:00
-updated: 2024-08-05T17:05:23-6:00
-thumbnail: /img/design-patterns.jpg
-category: [ Clean Code Practices ]
+tags: [Design Patterns]
+audience: [developers]
 ---
 
 ## What is the Command Design Pattern?

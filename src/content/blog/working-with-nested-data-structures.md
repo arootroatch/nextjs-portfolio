@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Working with Nested Data Structures
-author: Alex Root-Roatch
 description: Funtions  like `assoc` and `dissoc` are great for single-level maps, but what about nested data?
 date: 2024-10-13T15:36:04-6:00
-updated: 2024-10-13T15:36:04-6:00
-thumbnail: /img/clojure-banner.png
-category: [Clojure]
+tags: [Clojure]
+audience: [developers]
 ---
 
 

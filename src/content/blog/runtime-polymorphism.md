@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Runtime Polymorphism
-author: Alex Root-Roatch
 description: Multi-arity and multimethods are two unique ways Clojure let's us change what a function does based on its input.
 date: 2024-05-15T22:57:31.452Z
-updated: 2024-05-15T22:57:31.452Z
-thumbnail: /img/fork-road.jpeg
-category: 
-  - Clojure
+tags: [Clojure]
+audience: [developers]
 ---
 
 ## Multi-Arity Gives You Plenty of Arguments

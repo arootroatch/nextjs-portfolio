@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Updating Table Data in PostgreSQL
-author: Alex Root-Roatch
 description: Adding rows, changing column types, and more!
 date: 2024-07-31T21:38:24-6:00
-updated: 2024-07-31T21:38:24-6:00
-thumbnail: /img/psql-banner.png
-category: SQL
+tags: [SQL]
+audience: [developers]
 ---
 
 ## Create a New Table

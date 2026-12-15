@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Using Threads in Java
-author: Alex Root-Roatch
 description: Java threads allow for concurrent processing
 date: 2024-09-04T22:16:59-6:00
-updated: 2024-09-04T22:16:59-6:00
-thumbnail: /img/java-banner.png
-category: [Java]
+tags: [Java]
+audience: [developers]
 ---
 
 ## Intro to Threads

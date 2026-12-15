@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Creating and Using File Templates in IntelliJ
-author: Alex Root-Roatch
 description: IntelliJ's File Template feature makes creating our own boilerplate files a breeze.
 date: 2024-05-21T17:24:02-6:00
-updated: 2024-05-21T17:24:02-6:00
-thumbnail: /img/intellij-logo.png
-category: 
-  - Workflows
+tags: [IntelliJ, Tooling]
+audience: [developers]
 ---
 
 ## What's a File Template?

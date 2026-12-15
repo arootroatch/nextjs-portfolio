@@ -17,6 +17,11 @@ export default defineConfig({
     },
   },
   markdown: {
-    shikiConfig: { theme: 'github-dark' },
+    // Both themes are emitted as CSS variables; the blog's prose styles pick
+    // one based on html[data-theme] (dark is the default, matching :root).
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+      defaultColor: 'dark',
+    },
   },
 });

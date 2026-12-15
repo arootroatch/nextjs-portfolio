@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Single Responsibility in Screen Functions
-author: Alex Root-Roatch
 description: Fixing a Single Responsibility violation in my Quil screen functions for my tic-tac-toe app
 date: 2024-07-15T19:33:07-6:00
-updated: 2024-07-15T19:33:07-6:00
-thumbnail: /img/ttt-minmax.png
-category: 
-  - Clojure
+tags: [Clojure, Quil, SOLID]
+audience: [developers]
 ---
 
 ## Screen-Drawing Functions

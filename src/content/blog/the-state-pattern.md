@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: The State Pattern
-author: Alex Root-Roatch
 description: How to bring structure to finite state machines
 date: 2024-09-16T18:18:57-6:00
-updated: 2024-09-16T18:18:57-6:00
-thumbnail: /img/design-patterns.jpg
-category: [Clean Code Practices]
+tags: [Design Patterns]
+audience: [developers]
 ---
 
 ## Finite State Machines

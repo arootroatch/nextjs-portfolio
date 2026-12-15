@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Connecting Clojure to PostgreSQL
-author: Alex Root-Roatch
 description: Getting my tic-tac-toe set up with a real database this time
 date: 2024-07-29T19:41:47-6:00
-updated: 2024-07-29T19:41:47-6:00
-thumbnail: /img/psql-banner.png
-category: [ SQL, Clojure ]
+tags: [Clojure, SQL]
+audience: [developers]
 ---
 
 ## Installing PostgreSQL

@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: What's a Webhook?
-author: Alex Root-Roatch
 description: Learning about event-triggered API interactions
 date: 2024-09-30T20:45:17-6:00
-updated: 2024-09-30T20:45:17-6:00
-thumbnail: /img/webhook.jpg
-category: [ Uncategorized ]
+tags: [Web]
+audience: [developers]
 ---
 
 ## Event Driven Communication

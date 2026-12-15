@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: "Today I Did: Creating an AWS Base Image"
-author: Alex Root-Roatch
 description: Setting the base configuration of an EC2 instance to create other server instances with
 date: 2024-09-17T19:56:03-6:00
-updated: 2024-09-17T19:56:03-6:00
-thumbnail: /img/aws-banner.png
-category: [Uncategorized]
+tags: [AWS, DevOps]
+audience: [developers]
 ---
 
 ## Sandboxing

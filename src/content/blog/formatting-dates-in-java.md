@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Formatting Dates in Java
-author: Alex Root-Roatch
 description: Using the SimpleDateFormat classes to format date strings
 date: 2024-08-20T12:53:41-6:00
-updated: 2024-08-20T12:53:41-6:00
-thumbnail: /img/java-banner.png
-category: [ Java ]
+tags: [Java]
+audience: [developers]
 ---
 
 ## A Date with Java

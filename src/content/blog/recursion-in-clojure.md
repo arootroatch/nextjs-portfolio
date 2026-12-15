@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Recursion in Clojure (and ways to avoid it!)
-author: Alex Root-Roatch
 description: Immutability means no JavaScript-style `for` loops, and so we must venture bravely into the coding world's "House of Stairs."
 date: 2024-05-15T01:29:43.709Z
-updated: 2024-05-15T01:29:43.709Z
-thumbnail: /img/house-of-stairs.jpeg
-category: 
-  - Clojure
+tags: [Clojure]
+audience: [developers]
 ---
 
 ## Recursion?! I'm already lost.

@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: "Adding ClojureScript to a Clojure Speclj Project: Part 1"
-author: Alex Root-Roatch
 description: Setting up a pre-exsiting project to be able to TDD ClojureScript with Speclj
 date: 2024-09-05T21:25:49-6:00
-updated: 2024-09-05T21:25:49-6:00
-thumbnail: /img/cljs.png
-category: [ Clojure ]
+tags: [ClojureScript, Speclj, TDD]
+audience: [developers]
 ---
 
 This week I'm working on adding a ClojureScript/React UI to my Clojure tic-tac-toe application. The past two days have

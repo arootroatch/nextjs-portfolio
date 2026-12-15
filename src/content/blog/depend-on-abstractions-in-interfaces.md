@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Depend on Abstractions in Interfaces
-author: Alex Root-Roatch
 description: Java interop was hindered when an interface depended on a concrete class
 date: 2024-08-26T20:49:31-6:00
-updated: 2024-08-26T20:49:31-6:00
-thumbnail: /img/abstract.jpeg
-category: [Clean Code Practices, Java, Clojure]
+tags: [Java, Clojure, SOLID]
+audience: [developers]
 ---
 
 ## A Review of the Dependency Inversion Principle

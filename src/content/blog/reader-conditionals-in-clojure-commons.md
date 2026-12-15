@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Reader Conditionals in Clojure Commons
-author: Alex Root-Roatch
 description: Defining different behavior based on if the invoking function is Clojure or ClojureScript
 date: 2024-10-15T21:57:38-6:00
-updated: 2024-10-15T21:57:38-6:00
-thumbnail: /img/clojure-banner.png
-category: [ Clojure ]
+tags: [Clojure, ClojureScript]
+audience: [developers]
 ---
 
 ## Clojure Commons

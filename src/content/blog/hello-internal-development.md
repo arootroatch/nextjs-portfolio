@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: "Hello, Internal Development!"
-author: Alex Root-Roatch
 description: Four months into being an apprentice, I get to work on real products!
 date: 2024-09-11T20:19:19-6:00
-updated: 2024-09-11T20:19:19-6:00
-thumbnail: /img/code-banner.jpg
-category: [Uncategorized]
+tags: [Craft]
+audience: [developers]
 ---
 
 ## A Crazy Four Months

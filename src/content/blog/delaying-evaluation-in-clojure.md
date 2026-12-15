@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Delaying Evalution in Clojure
-author: Alex Root-Roatch
 description: Making sure functions aren't called until they are needed
 date: 2024-10-21T21:06:39-6:00
-updated: 2024-10-21T21:06:39-6:00
-thumbnail: /img/clojure-banner.png
-category: [Clojure]
+tags: [Clojure]
+audience: [developers]
 ---
 
 ## Wait! Not Yet!

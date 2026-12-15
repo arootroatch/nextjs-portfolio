@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: "Adding ClojureScript to a Clojure Speclj Project: Part 2"
-author: Alex Root-Roatch
 description: Adding a local development server and tooling for CSS in Clojure
 date: 2024-09-07T10:36:04-6:00
-updated: 2024-09-07T10:36:04-6:00
-thumbnail: /img/cljs.png
-category: [Clojure]
+tags: [ClojureScript, Tooling]
+audience: [developers]
 ---
 
 In [part 1](https://arootroatch-blog.vercel.app/adding-clojurescript-to-a-clojure-speclj-project-part-1), I discussed adding ClojureScript to my Clojure tic-tac-toe app with support for a TDD workflow with Speclj. I ended by mentioning the lack of local development server, which required me to load `index.html` as a file directly in the browser. 

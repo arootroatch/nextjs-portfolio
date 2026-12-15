@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Creating a Launcher Script for IntelliJ on macOS
-author: Alex Root-Roatch
 description: A how-to on opening project directories directly from your terminal.
 date: 2024-05-18T01:58:31.529Z
-updated: 2024-05-18T01:58:31.529Z
-thumbnail: /img/intellij-logo.png
-category: 
-  - Workflows
+tags: [IntelliJ, Tooling]
+audience: [developers]
 ---
 
 ## Introduction

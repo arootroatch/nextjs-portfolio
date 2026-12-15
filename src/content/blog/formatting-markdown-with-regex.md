@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Formatting Markdown with Regex
-author: Alex Root-Roatch
 description: Using Clojure's string/replace function to format Jira issue descriptions
 date: 2024-10-07T21:50:38-6:00
-updated: 2024-10-07T21:50:38-6:00
-thumbnail: /img/code-banner.jpg
-category: [Clojure]
+tags: [Clojure]
+audience: [developers]
 ---
 
 ## That's Not Markdown

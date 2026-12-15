@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Working with EDN Files
-author: Alex Root-Roatch
 description: Using Clojure's version of JSON as a basic database for logging tic-tac-toe games
 date: 2024-07-15T21:20:37-6:00
-updated: 2024-07-15T21:20:37-6:00
-thumbnail: /img/clojure-banner.png
-category: 
-  - Clojure
+tags: [Clojure]
+audience: [developers]
 ---
 
 ## The Basic Functions

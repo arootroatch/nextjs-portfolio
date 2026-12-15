@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: How HashMaps Work
-author: Alex Root-Roatch
 description: Diving into Java source code to learn to understand associative data structures
 date: 2024-07-26T14:09:42-6:00
-updated: 2024-07-26T14:09:42-6:00
-thumbnail: /img/java-banner.png
-category: [ Algorithms, Java ]
+tags: [Java, Algorithms]
+audience: [developers]
 ---
 
 ## What's a Hash Map?

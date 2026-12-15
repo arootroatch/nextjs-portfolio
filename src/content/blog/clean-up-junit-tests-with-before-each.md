@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Clean Up JUnit Tests with `@BeforeEach`
-author: Alex Root-Roatch
 description: This annotatition can help make tests DRY-er.
 date: 2024-07-17T20:51:09-6:00
-updated: 2024-07-17T20:51:09-6:00
-thumbnail: /img/java-banner.png
-category: 
-  - Java
+tags: [Java, JUnit, TDD]
+audience: [developers]
 ---
 
 ## Making Change

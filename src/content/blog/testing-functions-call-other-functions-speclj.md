@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Testing Functions That Call Other Functions in Speclj
-author: Alex Root-Roatch
 description: Stubs can allow us to test when our function invokes other functions
 date: 2024-06-19T20:18:18-6:00
-updated: 2024-06-19T20:18:18-6:00
-thumbnail: /img/robot-computer.jpeg
-category: 
-  - Clojure
+tags: [Clojure, Speclj, TDD]
+audience: [developers]
 ---
 
 ## No New Code Here

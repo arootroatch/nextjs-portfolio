@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: How Cookies Work
-author: Alex Root-Roatch
 description: Using the Christopher Nolan classic "Memento" to explain internet cookies
 date: 2024-08-28T23:11:00-6:00
-updated: 2024-08-28T23:11:00-6:00
-thumbnail: /img/memento.jpg
-category: [Uncategorized]
+tags: [Web]
+audience: [developers]
 ---
 
 ## Where are the Chocolate Chips? 

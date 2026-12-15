@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Sort and Filter in SQL
-author: Alex Root-Roatch
 description: Using SQL to sort and filter data is cleaner, increases performance, and minimizes the chance of bugs.
 date: 2024-08-03T19:12:40-6:00
-updated: 2024-08-03T19:12:40-6:00
-thumbnail: /img/psql-banner.png
-category: [ SQL ]
+tags: [SQL, Clojure]
+audience: [developers]
 ---
 
 ## Getting the Last Game ID

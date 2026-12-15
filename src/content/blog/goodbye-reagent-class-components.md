@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Goodbye, Reagent Class Components!
-author: Alex Root-Roatch
 description: Using `with-let` to avoid inner functions and class components
 date: 2025-01-31T06:39:24-6:00
-updated: 2025-01-31T06:39:24-6:00
-thumbnail: /img/cljs.png
-category: [ Clojure ] 
+tags: [ClojureScript, Reagent]
+audience: [developers]
 ---
 
 When I first started using Reagent, I was surprised to see the use of React class components. Whenever needing to hook

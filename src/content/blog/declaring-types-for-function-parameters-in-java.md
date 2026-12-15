@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Declaring Types for Function Parameters in Java
-author: Alex Root-Roatch
 description: Ever feel like having to declare types is stopping your functions from being reusable? Read on.
 date: 2024-07-24T17:05:42-6:00
-updated: 2024-07-24T17:05:42-6:00
-thumbnail: /img/java-banner.png
-category: Java
+tags: [Java]
+audience: [developers]
 ---
 
 ## Dynamically DRY
