@@ -25,6 +25,7 @@ import { hero } from '../../data/home';
   <span class="hero-stop hero-stop-exit" aria-hidden="true"></span>
   <span class="hero-cue hero-cue-leaving" aria-hidden="true" data-hero-cue></span>
   <span class="hero-cue hero-cue-returning" aria-hidden="true" data-hero-cue></span>
+  <span class="hero-cue hero-cue-arm" aria-hidden="true" data-hero-arm></span>
 
   <div class="hero-stage">
     <div class="hero-photo-screen">
@@ -67,8 +68,9 @@ import { hero } from '../../data/home';
   const firstStop = document.querySelector<HTMLElement>('.hero-stop-photo');
   const sceneEnd = document.querySelector<HTMLElement>('.hero-stop-exit');
   const cues = [...document.querySelectorAll<HTMLElement>('[data-hero-cue]')];
+  const armCue = document.querySelector<HTMLElement>('[data-hero-arm]');
 
-  if (stage && firstStop && sceneEnd) {
+  if (stage && firstStop && sceneEnd && armCue) {
     const setStage = (pitch: boolean) => {
       const next = pitch ? 'pitch' : 'photo';
       if (root.dataset.hero === next) return;
@@ -89,16 +91,19 @@ import { hero } from '../../data/home';
 
     watchLine(0, cues, (_cue, below) => setStage(!below));
 
-    // Mandatory snapping only from the photo stop to just before the scene's
-    // end. The line sits 2px down so a stop resting right under the nav,
-    // give or take a rounding pixel, counts as reached.
-    let started = false;
+    // Mandatory snapping only once the page has clearly left the photo
+    // (the arm cue, a tenth of the way down, has gone above the line) until
+    // it is back at the top or past the scene's end. On an iPhone, mandatory
+    // snapping carries any downward release on to the next stop, so if it
+    // were on at the top, the spring-back of a pull-to-refresh or a small
+    // nudge would toss the caption away. The lines sit 2px either side of the
+    // nav so a stop resting under it, give or take a rounding pixel, counts.
+    let armed = false;
     let ended = false;
-    watchLine(2, [firstStop, sceneEnd], (marker, below) => {
-      if (marker === firstStop) started = !below;
-      else ended = !below;
-      root.toggleAttribute('data-hero-snap', started && !ended);
-    });
+    const snap = () => root.toggleAttribute('data-hero-snap', armed && !ended);
+    watchLine(0, [armCue], (_cue, below) => { if (!below) { armed = true; snap(); } });
+    watchLine(-2, [firstStop], (_stop, below) => { if (below) { armed = false; snap(); } });
+    watchLine(2, [sceneEnd], (_stop, below) => { ended = !below; snap(); });
   }
 </script>
 
@@ -153,6 +158,7 @@ import { hero } from '../../data/home';
   html[data-js] .hero-stop-exit { top: calc(2 * var(--stage-h)); }
   html[data-js] .hero-cue { top: 0; height: calc(var(--stage-h) * 0.2); }
   html[data-js] .hero-cue-returning { height: calc(var(--stage-h) * 0.8); }
+  html[data-js] .hero-cue-arm { height: calc(var(--stage-h) * 0.1); }
 
   /* clip: whatever is tossed must never widen the page. */
   html[data-js] .hero-stage { position: sticky; top: var(--nav-h); height: var(--stage-h); overflow: clip; }
@@ -168,20 +174,21 @@ import { hero } from '../../data/home';
   html[data-js] .hero-blurb { --i: 1; }
   html[data-js] .hero-place { --i: 2; }
   html[data-js][data-hero='pitch'] .hero-caption > * {
-    /* Tossed: one easing arc up and away; the fade starts a third of the way
-       in, and it's gone before the pitch arrives. */
+    /* Tossed: it eases off, rises like something thrown and slows at the top.
+       It stays solid for the first half so the throw is seen, then fades
+       before the pitch arrives. */
     transform: translate3d(1.5rem, -38vh, 0) rotate(-7deg);
     opacity: 0;
     transition:
-      transform 0.95s cubic-bezier(0.45, 0.05, 0.55, 0.95) calc(var(--i, 0) * 0.07s),
-      opacity 0.55s cubic-bezier(0.3, 0, 0.7, 1) calc(0.18s + var(--i, 0) * 0.07s);
+      transform 1s cubic-bezier(0.3, 0.1, 0.3, 1) calc(var(--i, 0) * 0.07s),
+      opacity 0.45s cubic-bezier(0.4, 0, 1, 1) calc(0.45s + var(--i, 0) * 0.07s);
   }
   html[data-js][data-hero='pitch'] .hero-scroll { opacity: 0; transition: opacity 0.2s; }
   html[data-js][data-hero='pitch'] .hero-photo-screen { pointer-events: none; }
 
   /* The pitch fades in where it sits, once the tint has covered the photo. */
   html[data-js] .hero-pitch { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
-  html[data-js][data-hero='pitch'] .hero-pitch { opacity: 1; visibility: visible; transition: opacity 0.8s ease 0.95s, visibility 0s 0.95s; }
+  html[data-js][data-hero='pitch'] .hero-pitch { opacity: 1; visibility: visible; transition: opacity 0.8s ease 1s, visibility 0s 1s; }
 
   @media (prefers-reduced-motion: reduce) {
     html[data-js][data-hero='pitch'] .hero-caption > * { transform: none; }
