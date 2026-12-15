@@ -3,33 +3,126 @@ import { hero } from '../../data/home';
 ---
 
 <!--
-  The photo lives in the fixed Terrain layer; this section is a window onto
-  it. Phones: the first screen is the photo with only a small caption, and
-  the headline arrives as the magenta tint covers the photo, so the photo
-  reads as falling into the page rather than as a busy text background.
-  Wide screens have room for both, so the copy sits left of Alex's face.
+  A two-stop opening scene.
+
+  Stop 1, "photo": Alex's photo (in the fixed Terrain layer) with a short
+  caption along the bottom. Stop 2, "pitch": the caption is tossed away,
+  the magenta tint covers the photo, and the pitch fades in where it sits.
+  Then the page scrolls normally.
+
+  The scene is two stage-heights tall with a sticky stage. Invisible stops
+  are the snap points; mandatory snapping is on only while the visitor is
+  inside the scene, so they can never rest on an empty in-between screen.
+  The script only sets html[data-hero]; CSS transitions play the change
+  (here and in Terrain.astro).
+
+  Without JS there is no scene: the photo screen and the pitch simply
+  stack in normal flow.
 -->
-<section class="hero" aria-labelledby="hero-heading">
-  <div class="hero-window">
-    <p class="hero-caption"><span>Alex Root-Roatch</span> Software craftsman · Upper Cumberland, TN</p>
-    <a class="hero-scroll" href="#intro" aria-label="Scroll to introduction"><span></span></a>
-  </div>
-  <div class="hero-inner wrap" id="intro">
-    <p class="kicker hero-kicker">{hero.kicker}</p>
-    <h1 id="hero-heading">{hero.heading}</h1>
-    <p class="hero-lede">{hero.lede}</p>
-    <div class="hero-actions">
-      <a class="button button-primary" href="#contact">Start a project</a>
-      <a class="button button-ghost hero-ghost" href="#build">See what I build</a>
+<section class="hero" aria-labelledby="hero-heading" data-hero-scene>
+  <span class="hero-stop hero-stop-photo" aria-hidden="true"></span>
+  <span class="hero-stop hero-stop-pitch" id="intro" aria-hidden="true"></span>
+  <span class="hero-stop hero-stop-exit" aria-hidden="true"></span>
+  <span class="hero-cue hero-cue-leaving" aria-hidden="true" data-hero-cue></span>
+  <span class="hero-cue hero-cue-returning" aria-hidden="true" data-hero-cue></span>
+
+  <div class="hero-stage">
+    <div class="hero-photo-screen">
+      <div class="hero-caption wrap">
+        <p class="hero-name">{hero.name}</p>
+        <p class="hero-blurb">{hero.blurb}</p>
+        <p class="hero-place">{hero.place}</p>
+      </div>
+      <a class="hero-scroll" href="#intro" aria-label="Continue"><span></span></a>
+    </div>
+
+    <div class="hero-pitch">
+      <div class="wrap hero-pitch-inner">
+        <p class="kicker">{hero.kicker}</p>
+        <h1 id="hero-heading">{hero.heading}</h1>
+        <p class="hero-lede">{hero.lede}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#contact">Start a project</a>
+          <a class="button button-ghost" href="#build">See what I build</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
+<script>
+  const root = document.documentElement;
+  const scene = document.querySelector<HTMLElement>('[data-hero-scene]');
+  const stage = scene?.querySelector<HTMLElement>('.hero-stage');
+  const photoStop = scene?.querySelector<HTMLElement>('.hero-stop-photo');
+  const exitStop = scene?.querySelector<HTMLElement>('.hero-stop-exit');
+  const cues = scene ? [...scene.querySelectorAll<HTMLElement>('[data-hero-cue]')] : [];
+
+  if (scene && stage && photoStop && exitStop) {
+    // Watch markers cross a line just under the sticky nav, without a scroll
+    // listener. The area reaches far below the window, so a marker counts
+    // as "below" until it has actually scrolled up past the line.
+    const navH = parseFloat(getComputedStyle(stage).top);
+    const watchLine = (offset: number, markers: Element[], onCross: (m: Element, below: boolean) => void) => {
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => onCross(e.target, e.isIntersecting)),
+        { rootMargin: `${-(navH + offset)}px 0px 1000000px 0px` },
+      );
+      markers.forEach((m) => io.observe(m));
+    };
+
+    // Two cues of different heights: the change starts soon after leaving
+    // either stop, whichever way the visitor is going.
+    const setStage = (pitch: boolean) => {
+      const next = pitch ? 'pitch' : 'photo';
+      if (root.dataset.hero === next) return;
+      root.dataset.hero = next;
+      document.dispatchEvent(new CustomEvent('hero:stage', { detail: next }));
+    };
+    watchLine(0, cues, (_cue, below) => setStage(!below));
+
+    // Mandatory snapping only from the photo stop until the scene's end.
+    let started = false;
+    let ended = false;
+    watchLine(2, [photoStop, exitStop], (m, below) => {
+      if (m === photoStop) started = !below;
+      else ended = !below;
+      root.toggleAttribute('data-hero-snap', started && !ended);
+    });
+  }
+</script>
+
 <style>
-  .hero { position: relative; }
-  .hero-inner { display: grid; gap: var(--space-s); }
-  .hero h1 { font-weight: 600; }
+  .hero { position: relative; --stage-h: calc(100svh - var(--nav-h)); }
+  .hero-stop, .hero-cue { display: none; }
+
+  /* ---- Static layout (no JS): photo screen, then the pitch ---------- */
+  .hero-photo-screen {
+    position: relative;
+    height: var(--stage-h);
+    display: flex; align-items: flex-end;
+    padding-bottom: clamp(4.5rem, 10vh, 7rem);
+  }
+  html:not([data-js]) .hero-photo-screen {
+    background:
+      linear-gradient(to top, rgb(18 1 14 / 0.8) 0%, transparent 45%),
+      url('/hero-1100.webp') center 38% / cover no-repeat;
+  }
+  @media (min-width: 48rem) {
+    html:not([data-js]) .hero-photo-screen { background-image: linear-gradient(to top, rgb(18 1 14 / 0.8) 0%, transparent 45%), url('/hero-2000.webp'); }
+  }
+  .hero-pitch { padding-block: var(--space-2xl); }
+
+  .hero-caption { display: grid; gap: var(--space-2xs); color: #f6e9f1; text-shadow: 0 1px 14px rgb(18 1 14 / 0.85); }
+  .hero-name { font-family: var(--font-display); font-weight: 600; font-size: var(--step-4); line-height: 1.05; color: #fff; }
+  .hero-blurb { font-size: var(--step-1); max-width: 34ch; line-height: 1.45; }
+  .hero-place { font-family: var(--font-tech); font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; color: var(--magenta-300); margin-top: var(--space-2xs); }
+
+  .hero-pitch-inner { display: grid; gap: var(--space-s); }
+  .hero-pitch h1 { font-size: var(--step-5); font-weight: 600; max-width: 15ch; }
+  .hero-lede { max-width: 48ch; font-size: var(--step-1); color: var(--text-muted); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
+
   .hero-scroll {
     position: absolute; left: 50%; bottom: 1.25rem; translate: -50% 0;
     width: 1.5rem; height: 2.4rem; border: 1.5px solid rgb(255 255 255 / 0.6); border-radius: 1rem;
@@ -40,50 +133,49 @@ import { hero } from '../../data/home';
     @keyframes nudge { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(0.7rem); opacity: 0; } }
   }
 
-  /* ---- Phones: photo first, then the pitch -------------------------- */
-  @media (max-width: 47.99rem) {
-    .hero-window {
-      position: relative;
-      height: calc(100svh - var(--nav-h));
-      display: flex; align-items: flex-end;
-      padding: 0 1.25rem 4.5rem;
-    }
-    .hero-caption {
-      font-family: var(--font-tech); font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase;
-      color: #f3e3ee; text-shadow: 0 1px 10px rgb(18 1 14 / 0.9);
-    }
-    .hero-caption span { display: block; font-family: var(--font-display); text-transform: none; letter-spacing: 0; font-size: var(--step-2); color: #fff; }
-    .hero-inner { padding-block: var(--space-xl) var(--space-l); }
-    .hero h1 { font-size: var(--step-4); max-width: 15ch; }
-    .hero-lede { font-size: var(--step-1); color: var(--text-muted); }
-    html:not([data-js]) .hero-window {
-      margin-inline: 0;
-      background:
-        linear-gradient(to top, rgb(18 1 14 / 0.75) 0%, transparent 40%),
-        url('/hero-1100.webp') center 38% / cover no-repeat;
-    }
+  /* ---- The scene (JS) ------------------------------------------------ */
+  html[data-js] .hero { height: calc(2 * var(--stage-h)); }
+  html[data-js] .hero-stop, html[data-js] .hero-cue { display: block; position: absolute; left: 0; width: 1px; }
+  html[data-js] .hero-stop { height: 1px; top: 0; }
+  html[data-js] .hero-stop-photo, html[data-js] .hero-stop-pitch { scroll-snap-align: start; scroll-snap-stop: always; }
+  html[data-js] .hero-stop-pitch { top: var(--stage-h); }
+  html[data-js] .hero-stop-exit { top: calc(2 * var(--stage-h)); }
+  html[data-js] .hero-cue { top: 0; height: calc(var(--stage-h) * 0.2); }
+  html[data-js] .hero-cue-returning { height: calc(var(--stage-h) * 0.8); }
+
+  html[data-js] .hero-stage { position: sticky; top: var(--nav-h); height: var(--stage-h); }
+  html[data-js] .hero-photo-screen { position: absolute; inset: 0; height: auto; }
+  html[data-js] .hero-pitch { position: absolute; inset: 0; display: grid; align-items: center; padding-block: 0; }
+
+  /* Photo stop -> pitch stop. Leaving: caption is tossed up and away. */
+  html[data-js] .hero-caption > *, html[data-js] .hero-scroll {
+    transition: transform 0.6s cubic-bezier(0.55, 0, 0.1, 1) calc(0.25s + var(--i, 0) * 0.06s), opacity 0.5s ease calc(0.25s + var(--i, 0) * 0.06s);
+  }
+  html[data-js] .hero-blurb { --i: 1; }
+  html[data-js] .hero-place { --i: 2; }
+  html[data-js][data-hero='pitch'] .hero-caption > * {
+    transform: translateY(-5rem) rotate(-3deg);
+    opacity: 0;
+    transition: transform 0.55s cubic-bezier(0.5, 0, 0.75, 0) calc(var(--i, 0) * 0.05s), opacity 0.45s ease-in calc(var(--i, 0) * 0.05s);
+  }
+  html[data-js][data-hero='pitch'] .hero-scroll { opacity: 0; transition: opacity 0.2s; }
+  html[data-js][data-hero='pitch'] .hero-photo-screen { pointer-events: none; }
+
+  /* The pitch fades in where it sits, once the tint has covered the photo. */
+  html[data-js] .hero-pitch { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
+  html[data-js][data-hero='pitch'] .hero-pitch { opacity: 1; visibility: visible; transition: opacity 0.8s ease 0.75s, visibility 0s 0.75s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-js][data-hero='pitch'] .hero-caption > * { transform: none; }
   }
 
-  /* ---- Wide screens: copy over the photo, left of the face ---------- */
   @media (min-width: 48rem) {
-    .hero {
-      min-height: calc(100svh - var(--nav-h));
-      display: grid; align-items: end;
-      padding-bottom: clamp(3rem, 8vh, 6rem);
-      color: #fbf1f7;
-    }
-    .hero-window { position: absolute; inset: 0; pointer-events: none; }
-    .hero-window .hero-scroll { pointer-events: auto; }
-    .hero-caption { display: none; }
-    .hero-kicker { color: var(--magenta-300); text-shadow: 0 1px 12px rgb(18 1 14 / 0.9); }
-    .hero h1 { font-size: clamp(2.6rem, 1rem + 3.6vw, 4.6rem); max-width: 12.5ch; text-shadow: 0 2px 30px rgb(18 1 14 / 0.5); }
-    .hero-lede { max-width: 40ch; font-size: var(--step-1); color: #ecdbe6; }
-    .hero-ghost { color: #fbf1f7; border-color: rgb(255 255 255 / 0.3); background: rgb(255 255 255 / 0.08); backdrop-filter: blur(6px); }
-    .hero-ghost:hover { color: #fff; border-color: #fff; }
-    html:not([data-js]) .hero {
-      background:
-        linear-gradient(to top, rgb(18 1 14 / 0.88) 0%, rgb(18 1 14 / 0.4) 45%, transparent 70%),
-        url('/hero-2000.webp') center 38% / cover no-repeat;
-    }
+    .hero-pitch h1 { font-size: clamp(2.8rem, 1rem + 4vw, 5.25rem); max-width: 14ch; }
   }
+</style>
+
+<style is:global>
+  /* While inside the opening scene, one scroll always lands on a stop. */
+  html[data-hero-snap] { scroll-snap-type: y mandatory; scroll-padding-top: var(--nav-h); }
+  html[data-hero-snap] .hero-stop-exit { scroll-snap-align: start; }
 </style>

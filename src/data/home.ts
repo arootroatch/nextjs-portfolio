@@ -2,6 +2,11 @@
 // without touching layout code. Inline *emphasis* is rendered as <em>.
 
 export const hero = {
+  // First screen: the photo, with only this short caption.
+  name: 'Alex Root-Roatch',
+  blurb: 'Custom websites, booking systems, and integrations, built by hand for businesses across Tennessee.',
+  place: 'Upper Cumberland, Tennessee',
+  // Second screen: the pitch, once the photo has fallen into the page.
   kicker: 'Custom software · Upper Cumberland, Tennessee',
   heading: 'Software built by hand, for the way your business actually works.',
   lede:

@@ -47,50 +47,56 @@ const maxFt = levels[levels.length - 1].ft;
 <style>
   .terrain { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
   .terrain-photo, .terrain-tint { position: absolute; inset: 0; }
-  .terrain-photo {
-    background: url('/hero-2000.webp') center 38% / cover no-repeat;
-    will-change: opacity;
-  }
-  /* Darken the lower half so the hero copy reads over the grass. */
-  .terrain-photo::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(to top, rgb(18 1 14 / 0.88) 0%, rgb(18 1 14 / 0.45) 38%, transparent 65%);
-  }
-  @media (min-width: 48rem) {
-    .terrain-photo::after {
-      background:
-        linear-gradient(to right, rgb(18 1 14 / 0.7) 0%, rgb(18 1 14 / 0.35) 38%, transparent 58%),
-        linear-gradient(to top, rgb(18 1 14 / 0.7) 0%, transparent 45%);
-    }
-  }
+  .terrain-photo { background: url('/hero-2000.webp') center 38% / cover no-repeat; }
   @media (max-width: 48rem) {
     .terrain-photo { background-image: url('/hero-1100.webp'); }
   }
-  /* No JS: nothing can fade the fixed photo, so it steps aside and the hero
-     section carries the photo itself (see Hero.astro). */
-  html:not([data-js]) .terrain-photo { display: none; }
-  html:not([data-js]) .terrain-tint { opacity: 1; }
-  .terrain-tint {
-    opacity: 0;
-    background: radial-gradient(ellipse at 50% 30%, var(--plum-700) 0%, var(--plum-900) 60%, var(--plum-950) 100%);
-    will-change: opacity;
+  /* A vignette that pulls the eye to Alex's face, plus a darker foot for
+     the caption. */
+  .terrain-photo::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 55% 65% at 50% 32%, transparent 35%, rgb(18 1 14 / 0.5) 100%),
+      linear-gradient(to top, rgb(18 1 14 / 0.85) 0%, rgb(18 1 14 / 0.3) 30%, transparent 50%);
   }
+  .terrain-tint { background: radial-gradient(ellipse at 50% 30%, var(--plum-700) 0%, var(--plum-900) 60%, var(--plum-950) 100%); }
   :global(:root[data-theme='light']) .terrain-tint {
     background: radial-gradient(ellipse at 50% 30%, #f6dcee 0%, var(--paper) 65%);
   }
 
   .terrain-map {
+    --map-o: 0.36;
     position: absolute; top: 0; left: 0;
     height: max(115lvh, 100vw * 256 / 597);
     width: auto;
     aspect-ratio: 597 / 256;
     max-width: none;
-    opacity: 0;
     /* No-JS / pre-JS: centered on the Highland Rim. */
     transform: translate3d(calc(50vw - 55%), calc(50lvh - 55%), 0);
+    opacity: var(--map-o);
     will-change: transform, opacity;
+    transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.9s ease;
   }
-  html:not([data-js]) .terrain-map { opacity: 0.32; }
+  @media (prefers-reduced-motion: reduce) {
+    .terrain-map { transition: opacity 0.35s ease; }
+  }
+  :global(:root[data-theme='light']) .terrain-map { --map-o: 0.42; }
+
+  /*
+   * The opening scene (Hero.astro sets html[data-hero]). At the photo stop
+   * the photo shows and the map waits; at the pitch stop the photo falls
+   * away under the tint and the map surfaces. No JS: no photo here at all
+   * (the hero carries its own), tint and map simply shown.
+   */
+  html:not([data-js]) .terrain-photo { display: none; }
+  html[data-js] .terrain-photo { transition: opacity 0.9s ease 0.15s; }
+  html[data-js] .terrain-tint { opacity: 0; transition: opacity 0.9s ease 0.15s; }
+  html[data-js] .terrain-map { opacity: 0; }
+  html[data-js][data-hero='pitch'] .terrain-photo { opacity: 0; transition-delay: 0s; }
+  html[data-js][data-hero='pitch'] .terrain-tint { opacity: 1; transition-delay: 0s; }
+  html[data-js][data-hero='pitch'] .terrain-map { opacity: var(--map-o); }
+  /* While panning with reduced motion, the map dips out instead of travelling. */
+  html[data-js][data-hero='pitch'] .terrain-map.is-hopping { opacity: 0; }
 
   .contour {
     fill: none;
