@@ -41,3 +41,7 @@ yarn-error.log*
 
 docs/plans/
 docs/superpowers/
+
+# playwright
+/test-results/
+/playwright-report/

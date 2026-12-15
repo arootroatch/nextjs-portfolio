@@ -14,7 +14,7 @@ import { hero } from '../../data/home';
   are the snap points; mandatory snapping is on only while the visitor is
   inside the scene, so they can never rest on an empty in-between screen.
   The script only sets html[data-hero]; CSS transitions play the change
-  (here and in Terrain.astro).
+  (here and in Terrain.astro). Same pattern as Columbia Hill's history scene.
 
   Without JS there is no scene: the photo screen and the pitch simply
   stack in normal flow.
@@ -52,61 +52,53 @@ import { hero } from '../../data/home';
 
 <script>
   /*
-   * Tracks which stop the visitor is at with a passive scroll check against
-   * positions measured up front (no layout reads while scrolling), and
-   * re-syncs whenever the page is shown again. An earlier version used
-   * IntersectionObserver, which iOS Safari can stop delivering after a tab
-   * is restored from the background, leaving the scene stuck on the photo.
+   * The same approach as the Columbia Hill history scene: IntersectionObserver
+   * watches invisible markers cross a line just under the sticky nav, so there
+   * is no scroll listener and no position bookkeeping.
+   *
+   * Two cues end 20% and 80% of the way down the scene. Whichever cue crossed
+   * the line last, in either direction, decides the stage: leaving the photo,
+   * the short cue goes above the line (pitch); snapped back, it comes below
+   * again (photo). Observing also reports every marker's current side right
+   * away, so a fresh load or a restored tab starts in the right stage.
    */
   const root = document.documentElement;
-  const scene = document.querySelector<HTMLElement>('[data-hero-scene]');
-  const stage = scene?.querySelector<HTMLElement>('.hero-stage');
+  const stage = document.querySelector<HTMLElement>('.hero-stage');
+  const firstStop = document.querySelector<HTMLElement>('.hero-stop-photo');
+  const sceneEnd = document.querySelector<HTMLElement>('.hero-stop-exit');
+  const cues = [...document.querySelectorAll<HTMLElement>('[data-hero-cue]')];
 
-  if (scene && stage) {
-    let top = 0; // scrollY at which the photo stop rests under the nav
-    let stageH = 0;
-    const measure = () => {
-      const navH = parseFloat(getComputedStyle(stage).top);
-      top = scene.getBoundingClientRect().top + scrollY - navH;
-      stageH = stage.offsetHeight;
+  if (stage && firstStop && sceneEnd) {
+    const setStage = (pitch: boolean) => {
+      const next = pitch ? 'pitch' : 'photo';
+      if (root.dataset.hero === next) return;
+      root.dataset.hero = next;
+      document.dispatchEvent(new CustomEvent('hero:stage', { detail: next }));
     };
 
-    let pitch = false;
-    const setStage = (next: boolean) => {
-      if (root.dataset.hero && next === pitch) return;
-      pitch = next;
-      root.dataset.hero = pitch ? 'pitch' : 'photo';
-      document.dispatchEvent(new CustomEvent('hero:stage', { detail: root.dataset.hero }));
+    // The area reaches far below the window, so a marker counts as "below"
+    // until it has actually scrolled up past the line.
+    const navHeight = parseFloat(getComputedStyle(stage).top); // where the stage pins
+    const watchLine = (offset: number, markers: Element[], onCross: (marker: Element, below: boolean) => void) => {
+      const observer = new IntersectionObserver(
+        (entries) => entries.forEach((entry) => onCross(entry.target, entry.isIntersecting)),
+        { rootMargin: `${-(navHeight + offset)}px 0px 1000000px 0px` },
+      );
+      markers.forEach((marker) => observer.observe(marker));
     };
 
-    // Like a pair of tripwires: crossing 20% of the way down switches to
-    // the pitch, crossing back above 80% switches to the photo, so the change
-    // starts soon after leaving either stop. In between, the last crossing
-    // stands. A fresh sync (load, tab restore) goes by the nearer stop.
-    let last = NaN;
-    const sync = () => {
-      const into = scrollY - top;
-      if (Number.isNaN(last)) setStage(into > stageH * 0.5);
-      else if (last <= stageH * 0.2 && into > stageH * 0.2) setStage(true);
-      else if (last >= stageH * 0.8 && into < stageH * 0.8) setStage(false);
-      last = into;
-      // Mandatory snapping only between the photo stop and the scene's end.
-      root.toggleAttribute('data-hero-snap', into > -2 && into < stageH * 2 - 2);
-    };
-    const resync = () => { measure(); last = NaN; sync(); };
+    watchLine(0, cues, (_cue, below) => setStage(!below));
 
-    let queued = false;
-    const onScroll = () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => { queued = false; sync(); });
-    };
-
-    resync();
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', resync);
-    addEventListener('pageshow', resync);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); });
+    // Mandatory snapping only from the photo stop to just before the scene's
+    // end. The line sits 2px down so a stop resting right under the nav,
+    // give or take a rounding pixel, counts as reached.
+    let started = false;
+    let ended = false;
+    watchLine(2, [firstStop, sceneEnd], (marker, below) => {
+      if (marker === firstStop) started = !below;
+      else ended = !below;
+      root.toggleAttribute('data-hero-snap', started && !ended);
+    });
   }
 </script>
 
