@@ -1,0 +1,26 @@
+---
+// Featured writing on the home page. Same component and data as the /blog
+// featured strip; getFeaturedWriting() already excludes faith-only posts.
+import FeaturedWriting from '../blog/FeaturedWriting.astro';
+import { getFeaturedWriting } from '../../lib/posts';
+
+const items = await getFeaturedWriting();
+---
+
+<section id="writing" class="writing" aria-labelledby="writing-heading">
+  <div class="wrap">
+    <header class="writing-header">
+      <p class="kicker">Writing</p>
+      <h2 id="writing-heading">Notes from the bench.</h2>
+    </header>
+    <FeaturedWriting items={items} />
+    <p class="writing-more"><a class="button button-ghost" href="/blog">Read the blog →</a></p>
+  </div>
+</section>
+
+<style>
+  .writing { padding-block: var(--space-2xl); }
+  .writing-header { display: grid; gap: var(--space-s); margin-bottom: var(--space-l); }
+  .writing-header h2 { font-size: var(--step-4); }
+  .writing-more { margin-top: var(--space-l); }
+</style>
