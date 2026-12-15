@@ -49,7 +49,9 @@ const first = journey.stops[0];
 </section>
 
 <style>
-  .journey { padding-block: var(--space-2xl); position: relative; }
+  /* clip (not hidden): side art may hang past the viewport, but must never
+     widen the page; unlike hidden, clip keeps the sticky readout working. */
+  .journey { padding-block: var(--space-2xl); position: relative; overflow-x: clip; }
   .journey-grid { display: grid; gap: var(--space-l); }
   .journey-header { display: grid; gap: var(--space-s); margin-bottom: var(--space-xl); }
   .journey-header h2 { font-size: var(--step-4); max-width: 16ch; }

@@ -17,6 +17,8 @@ const terrain = document.querySelector<HTMLElement>('[data-terrain]');
 const photo = terrain?.querySelector<HTMLElement>('.terrain-photo');
 const tint = terrain?.querySelector<HTMLElement>('.terrain-tint');
 const map = terrain?.querySelector<SVGSVGElement>('[data-terrain-map]');
+// The hero's photo caption belongs to the photo, so it fades with it.
+const heroWindow = document.querySelector<HTMLElement>('.hero-window');
 
 if (terrain && photo && tint && map) {
   const contours = [...map.querySelectorAll<SVGPathElement>('.contour')];
@@ -102,6 +104,7 @@ if (terrain && photo && tint && map) {
       if (p === shown && p === 1) return;
       shown = p;
       photo.style.opacity = String(1 - p);
+      if (heroWindow) heroWindow.style.opacity = String(1 - p);
       tint.style.opacity = String(Math.min(1, p * 1.6));
       if (!fadeTimer || !reduced.matches) map.style.opacity = String(mapOpacity() * p);
       // Leaving the hero: the basin around Nashville sketches itself in.

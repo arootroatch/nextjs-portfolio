@@ -2,8 +2,19 @@
 import { hero } from '../../data/home';
 ---
 
+<!--
+  The photo lives in the fixed Terrain layer; this section is a window onto
+  it. Phones: the first screen is the photo with only a small caption, and
+  the headline arrives as the magenta tint covers the photo, so the photo
+  reads as falling into the page rather than as a busy text background.
+  Wide screens have room for both, so the copy sits left of Alex's face.
+-->
 <section class="hero" aria-labelledby="hero-heading">
-  <div class="hero-inner wrap">
+  <div class="hero-window">
+    <p class="hero-caption"><span>Alex Root-Roatch</span> Software craftsman · Upper Cumberland, TN</p>
+    <a class="hero-scroll" href="#intro" aria-label="Scroll to introduction"><span></span></a>
+  </div>
+  <div class="hero-inner wrap" id="intro">
     <p class="kicker hero-kicker">{hero.kicker}</p>
     <h1 id="hero-heading">{hero.heading}</h1>
     <p class="hero-lede">{hero.lede}</p>
@@ -12,53 +23,67 @@ import { hero } from '../../data/home';
       <a class="button button-ghost hero-ghost" href="#build">See what I build</a>
     </div>
   </div>
-  <a class="hero-scroll" href="#build" aria-label="Scroll to what I build"><span></span></a>
 </section>
 
 <style>
-  .hero {
-    /* The photo lives in the fixed Terrain layer; this is a transparent window onto it. */
-    min-height: calc(100svh - var(--nav-h));
-    display: grid;
-    align-items: end;
-    padding-bottom: clamp(3rem, 8vh, 6rem);
-    position: relative;
-    color: #fbf1f7;
-  }
-  html:not([data-js]) .hero {
-    background:
-      linear-gradient(to top, rgb(18 1 14 / 0.88) 0%, rgb(18 1 14 / 0.4) 45%, transparent 70%),
-      url('/hero-1100.webp') center 38% / cover no-repeat;
-  }
+  .hero { position: relative; }
   .hero-inner { display: grid; gap: var(--space-s); }
-  .hero-kicker { color: var(--magenta-300); text-shadow: 0 1px 12px rgb(18 1 14 / 0.9); }
-  .hero h1 {
-    font-size: var(--step-5);
-    max-width: 17ch;
-    font-weight: 600;
-    text-shadow: 0 2px 30px rgb(18 1 14 / 0.5);
-  }
-  .hero-lede { max-width: 52ch; font-size: var(--step-1); color: #ecdbe6; }
+  .hero h1 { font-weight: 600; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
-  .hero-ghost { color: #fbf1f7; border-color: rgb(255 255 255 / 0.3); background: rgb(255 255 255 / 0.08); backdrop-filter: blur(6px); }
-  .hero-ghost:hover { color: #fff; border-color: #fff; }
   .hero-scroll {
     position: absolute; left: 50%; bottom: 1.25rem; translate: -50% 0;
-    width: 1.5rem; height: 2.4rem; border: 1.5px solid rgb(255 255 255 / 0.5); border-radius: 1rem;
-    display: none;
+    width: 1.5rem; height: 2.4rem; border: 1.5px solid rgb(255 255 255 / 0.6); border-radius: 1rem;
   }
   .hero-scroll span { position: absolute; left: 50%; top: 0.45rem; width: 3px; height: 0.5rem; translate: -50% 0; border-radius: 2px; background: #fff; }
-  @media (min-width: 48rem) { .hero-scroll { display: block; } }
   @media (prefers-reduced-motion: no-preference) {
     .hero-scroll span { animation: nudge 2.2s ease-in-out infinite; }
     @keyframes nudge { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(0.7rem); opacity: 0; } }
   }
+
+  /* ---- Phones: photo first, then the pitch -------------------------- */
   @media (max-width: 47.99rem) {
-    .hero h1 { max-width: 14ch; }
+    .hero-window {
+      position: relative;
+      height: calc(100svh - var(--nav-h));
+      display: flex; align-items: flex-end;
+      padding: 0 1.25rem 4.5rem;
+    }
+    .hero-caption {
+      font-family: var(--font-tech); font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase;
+      color: #f3e3ee; text-shadow: 0 1px 10px rgb(18 1 14 / 0.9);
+    }
+    .hero-caption span { display: block; font-family: var(--font-display); text-transform: none; letter-spacing: 0; font-size: var(--step-2); color: #fff; }
+    .hero-inner { padding-block: var(--space-xl) var(--space-l); }
+    .hero h1 { font-size: var(--step-4); max-width: 15ch; }
+    .hero-lede { font-size: var(--step-1); color: var(--text-muted); }
+    html:not([data-js]) .hero-window {
+      margin-inline: 0;
+      background:
+        linear-gradient(to top, rgb(18 1 14 / 0.75) 0%, transparent 40%),
+        url('/hero-1100.webp') center 38% / cover no-repeat;
+    }
   }
-  /* Wide screens: keep the copy in the left column, clear of Alex's face. */
+
+  /* ---- Wide screens: copy over the photo, left of the face ---------- */
   @media (min-width: 48rem) {
-    .hero h1 { font-size: clamp(2.6rem, 1rem + 3.6vw, 4.6rem); max-width: 12.5ch; }
-    .hero-lede { max-width: 40ch; }
+    .hero {
+      min-height: calc(100svh - var(--nav-h));
+      display: grid; align-items: end;
+      padding-bottom: clamp(3rem, 8vh, 6rem);
+      color: #fbf1f7;
+    }
+    .hero-window { position: absolute; inset: 0; pointer-events: none; }
+    .hero-window .hero-scroll { pointer-events: auto; }
+    .hero-caption { display: none; }
+    .hero-kicker { color: var(--magenta-300); text-shadow: 0 1px 12px rgb(18 1 14 / 0.9); }
+    .hero h1 { font-size: clamp(2.6rem, 1rem + 3.6vw, 4.6rem); max-width: 12.5ch; text-shadow: 0 2px 30px rgb(18 1 14 / 0.5); }
+    .hero-lede { max-width: 40ch; font-size: var(--step-1); color: #ecdbe6; }
+    .hero-ghost { color: #fbf1f7; border-color: rgb(255 255 255 / 0.3); background: rgb(255 255 255 / 0.08); backdrop-filter: blur(6px); }
+    .hero-ghost:hover { color: #fff; border-color: #fff; }
+    html:not([data-js]) .hero {
+      background:
+        linear-gradient(to top, rgb(18 1 14 / 0.88) 0%, rgb(18 1 14 / 0.4) 45%, transparent 70%),
+        url('/hero-2000.webp') center 38% / cover no-repeat;
+    }
   }
 </style>

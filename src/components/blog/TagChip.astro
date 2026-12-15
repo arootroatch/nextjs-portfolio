@@ -26,7 +26,9 @@ const icon = techIcon(name);
 
 <style>
   .chip[hidden] { display: none; }
-  .chip { padding: 0.3em 0.75em; transition: border-color 0.2s, color 0.2s, background-color 0.2s; }
+  /* flex: none: Safari otherwise shrinks chips in the phone's one-line scroll
+     row and clips the count against the right edge. */
+  .chip { flex: none; padding: 0.3em 0.9em 0.3em 0.75em; transition: border-color 0.2s, color 0.2s, background-color 0.2s; }
   .chip-count { font-family: var(--font-tech); font-size: 0.85em; opacity: 0.7; }
   .chip[aria-current] { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 14%, transparent); }
   .chip:hover { border-color: var(--accent); color: var(--text); }
