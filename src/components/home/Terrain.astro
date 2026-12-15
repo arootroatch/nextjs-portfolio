@@ -46,7 +46,8 @@ const maxFt = levels[levels.length - 1].ft;
 
 <style>
   .terrain { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
-  .terrain-photo, .terrain-tint { position: absolute; inset: 0; }
+  /* Pre-promoted so the opening fade only composites, never repaints. */
+  .terrain-photo, .terrain-tint { position: absolute; inset: 0; will-change: opacity; }
   .terrain-photo { background: url('/hero-2000.webp') center 38% / cover no-repeat; }
   @media (max-width: 48rem) {
     .terrain-photo { background-image: url('/hero-1100.webp'); }

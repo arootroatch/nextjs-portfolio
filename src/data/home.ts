@@ -101,7 +101,6 @@ export const journey = {
       place: 'Nashville',
       ft: 476,
       route: 0,
-      illustration: '/line-array.svg',
       body:
         'For ten years I was a professional audio engineer in Nashville: local venues, commercial studios, *arena tours*. Building a sound system for 20,000 people teaches you that the details nobody notices are exactly the ones that make the night work.',
     },
@@ -109,7 +108,6 @@ export const journey = {
       place: 'Running my own shop',
       ft: 700,
       route: 0.25,
-      illustration: '/noun-guitar-4148724.svg',
       body:
         'In 2019 I started Sound Roots Productions, supplying audio and lighting crews to venues across three cities. I ran all of it: hiring, scheduling, payroll, invoicing. I built my own web apps and spreadsheet automations to keep it running and they saved real money every year. I know what it’s like to run a business on *too many tools that don’t talk to each other*.',
     },
@@ -117,7 +115,6 @@ export const journey = {
       place: 'Highland Rim',
       ft: 1000,
       route: 0.73,
-      illustration: '/noun-chisel-5271019.svg',
       body:
         'Then I went all-in on software. I trained as a software craftsman at Clean Coders, a bespoke development firm, and was promoted to senior engineer within six months, leading client work in payroll, accounting, drone traffic management, e-commerce, and online education. I rebuilt a stalled commerce backend *in three weeks* and wrote a library that made an app *six times faster*.',
     },
@@ -125,7 +122,6 @@ export const journey = {
       place: 'Cumberland Plateau',
       ft: 1852,
       route: 1,
-      illustration: '/noun-carpenter-5413964.svg',
       body:
         'Now I live on a homestead in the Tennessee countryside, where I serve at my local church, play classical guitar, and build software for the businesses around me the way a good carpenter builds a cabinet: *measured, fitted, and made to last*.',
     },

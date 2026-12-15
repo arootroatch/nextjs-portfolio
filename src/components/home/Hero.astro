@@ -51,44 +51,62 @@ import { hero } from '../../data/home';
 </section>
 
 <script>
+  /*
+   * Tracks which stop the visitor is at with a passive scroll check against
+   * positions measured up front (no layout reads while scrolling), and
+   * re-syncs whenever the page is shown again. An earlier version used
+   * IntersectionObserver, which iOS Safari can stop delivering after a tab
+   * is restored from the background, leaving the scene stuck on the photo.
+   */
   const root = document.documentElement;
   const scene = document.querySelector<HTMLElement>('[data-hero-scene]');
   const stage = scene?.querySelector<HTMLElement>('.hero-stage');
-  const photoStop = scene?.querySelector<HTMLElement>('.hero-stop-photo');
-  const exitStop = scene?.querySelector<HTMLElement>('.hero-stop-exit');
-  const cues = scene ? [...scene.querySelectorAll<HTMLElement>('[data-hero-cue]')] : [];
 
-  if (scene && stage && photoStop && exitStop) {
-    // Watch markers cross a line just under the sticky nav, without a scroll
-    // listener. The area reaches far below the window, so a marker counts
-    // as "below" until it has actually scrolled up past the line.
-    const navH = parseFloat(getComputedStyle(stage).top);
-    const watchLine = (offset: number, markers: Element[], onCross: (m: Element, below: boolean) => void) => {
-      const io = new IntersectionObserver(
-        (entries) => entries.forEach((e) => onCross(e.target, e.isIntersecting)),
-        { rootMargin: `${-(navH + offset)}px 0px 1000000px 0px` },
-      );
-      markers.forEach((m) => io.observe(m));
+  if (scene && stage) {
+    let top = 0; // scrollY at which the photo stop rests under the nav
+    let stageH = 0;
+    const measure = () => {
+      const navH = parseFloat(getComputedStyle(stage).top);
+      top = scene.getBoundingClientRect().top + scrollY - navH;
+      stageH = stage.offsetHeight;
     };
 
-    // Two cues of different heights: the change starts soon after leaving
-    // either stop, whichever way the visitor is going.
-    const setStage = (pitch: boolean) => {
-      const next = pitch ? 'pitch' : 'photo';
-      if (root.dataset.hero === next) return;
-      root.dataset.hero = next;
-      document.dispatchEvent(new CustomEvent('hero:stage', { detail: next }));
+    let pitch = false;
+    const setStage = (next: boolean) => {
+      if (root.dataset.hero && next === pitch) return;
+      pitch = next;
+      root.dataset.hero = pitch ? 'pitch' : 'photo';
+      document.dispatchEvent(new CustomEvent('hero:stage', { detail: root.dataset.hero }));
     };
-    watchLine(0, cues, (_cue, below) => setStage(!below));
 
-    // Mandatory snapping only from the photo stop until the scene's end.
-    let started = false;
-    let ended = false;
-    watchLine(2, [photoStop, exitStop], (m, below) => {
-      if (m === photoStop) started = !below;
-      else ended = !below;
-      root.toggleAttribute('data-hero-snap', started && !ended);
-    });
+    // Like a pair of tripwires: crossing 20% of the way down switches to
+    // the pitch, crossing back above 80% switches to the photo, so the change
+    // starts soon after leaving either stop. In between, the last crossing
+    // stands. A fresh sync (load, tab restore) goes by the nearer stop.
+    let last = NaN;
+    const sync = () => {
+      const into = scrollY - top;
+      if (Number.isNaN(last)) setStage(into > stageH * 0.5);
+      else if (last <= stageH * 0.2 && into > stageH * 0.2) setStage(true);
+      else if (last >= stageH * 0.8 && into < stageH * 0.8) setStage(false);
+      last = into;
+      // Mandatory snapping only between the photo stop and the scene's end.
+      root.toggleAttribute('data-hero-snap', into > -2 && into < stageH * 2 - 2);
+    };
+    const resync = () => { measure(); last = NaN; sync(); };
+
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; sync(); });
+    };
+
+    resync();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', resync);
+    addEventListener('pageshow', resync);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); });
   }
 </script>
 
@@ -113,7 +131,8 @@ import { hero } from '../../data/home';
   }
   .hero-pitch { padding-block: var(--space-2xl); }
 
-  .hero-caption { display: grid; gap: var(--space-2xs); color: #f6e9f1; text-shadow: 0 1px 14px rgb(18 1 14 / 0.85); }
+  .hero-caption { display: grid; gap: var(--space-2xs); color: #f6e9f1; text-shadow: 0 1px 14px rgb(18 1 14 / 0.85); transform-origin: left bottom; }
+  .hero-caption > * { transform-origin: left center; }
   .hero-name { font-family: var(--font-display); font-weight: 600; font-size: var(--step-4); line-height: 1.05; color: #fff; }
   .hero-blurb { font-size: var(--step-1); max-width: 34ch; line-height: 1.45; }
   .hero-place { font-family: var(--font-tech); font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; color: var(--magenta-300); margin-top: var(--space-2xs); }
@@ -143,31 +162,34 @@ import { hero } from '../../data/home';
   html[data-js] .hero-cue { top: 0; height: calc(var(--stage-h) * 0.2); }
   html[data-js] .hero-cue-returning { height: calc(var(--stage-h) * 0.8); }
 
-  html[data-js] .hero-stage { position: sticky; top: var(--nav-h); height: var(--stage-h); }
+  /* clip: whatever is tossed must never widen the page. */
+  html[data-js] .hero-stage { position: sticky; top: var(--nav-h); height: var(--stage-h); overflow: clip; }
   html[data-js] .hero-photo-screen { position: absolute; inset: 0; height: auto; }
   html[data-js] .hero-pitch { position: absolute; inset: 0; display: grid; align-items: center; padding-block: 0; }
 
   /* Photo stop -> pitch stop. Leaving: caption is tossed up and away. */
+  /* Returning: the caption settles back in once the photo is back. */
   html[data-js] .hero-caption > *, html[data-js] .hero-scroll {
     will-change: transform, opacity;
-    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.3s + var(--i, 0) * 0.07s), opacity 0.45s ease calc(0.3s + var(--i, 0) * 0.07s);
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.35s + var(--i, 0) * 0.07s), opacity 0.5s ease calc(0.35s + var(--i, 0) * 0.07s);
   }
   html[data-js] .hero-blurb { --i: 1; }
   html[data-js] .hero-place { --i: 2; }
   html[data-js][data-hero='pitch'] .hero-caption > * {
-    /* Tossed: moves fast from the start so the throw reads before it fades. */
-    transform: translateY(-14rem) rotate(-6deg);
+    /* Tossed: one easing arc up and away; the fade starts a third of the way
+       in, and it's gone before the pitch arrives. */
+    transform: translate3d(1.5rem, -38vh, 0) rotate(-7deg);
     opacity: 0;
     transition:
-      transform 0.75s cubic-bezier(0.25, 0.6, 0.3, 1) calc(var(--i, 0) * 0.08s),
-      opacity 0.4s ease-in calc(0.3s + var(--i, 0) * 0.08s);
+      transform 0.95s cubic-bezier(0.45, 0.05, 0.55, 0.95) calc(var(--i, 0) * 0.07s),
+      opacity 0.55s cubic-bezier(0.3, 0, 0.7, 1) calc(0.18s + var(--i, 0) * 0.07s);
   }
   html[data-js][data-hero='pitch'] .hero-scroll { opacity: 0; transition: opacity 0.2s; }
   html[data-js][data-hero='pitch'] .hero-photo-screen { pointer-events: none; }
 
   /* The pitch fades in where it sits, once the tint has covered the photo. */
   html[data-js] .hero-pitch { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
-  html[data-js][data-hero='pitch'] .hero-pitch { opacity: 1; visibility: visible; transition: opacity 0.8s ease 0.75s, visibility 0s 0.75s; }
+  html[data-js][data-hero='pitch'] .hero-pitch { opacity: 1; visibility: visible; transition: opacity 0.8s ease 0.95s, visibility 0s 0.95s; }
 
   @media (prefers-reduced-motion: reduce) {
     html[data-js][data-hero='pitch'] .hero-caption > * { transform: none; }

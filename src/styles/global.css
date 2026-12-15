@@ -68,7 +68,7 @@
   --card: rgb(255 255 255 / 0.035);
   --card-border: rgb(236 134 207 / 0.16);
   --graphite: #b9a9b4;
-  --nav-bg: rgb(27 1 22 / 0.72);
+  --nav-bg: rgb(27 1 22 / 0.94);
 }
 
 :root[data-theme='light'] {
@@ -84,7 +84,7 @@
   --card: rgb(255 255 255 / 0.7);
   --card-border: rgb(160 29 134 / 0.16);
   --graphite: #6f6470;
-  --nav-bg: rgb(251 246 249 / 0.78);
+  --nav-bg: rgb(251 246 249 / 0.95);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

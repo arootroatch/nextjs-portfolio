@@ -86,7 +86,13 @@ if (map) {
   };
 
   // --- Opening scene: once the photo has fallen away, sketch the basin. ---
-  const onStage = (stage: string | undefined) => { if (stage === 'pitch') drawTo(700); };
+  // Waits for the opening transition to finish: redrawing contour strokes
+  // repaints the whole map layer, which would compete with the caption toss.
+  let basin = 0;
+  const onStage = (stage: string | undefined) => {
+    clearTimeout(basin);
+    if (stage === 'pitch') basin = window.setTimeout(() => drawTo(700), 1300);
+  };
   document.addEventListener('hero:stage', (e) => onStage((e as CustomEvent<string>).detail));
   onStage(document.documentElement.dataset.hero);
 
