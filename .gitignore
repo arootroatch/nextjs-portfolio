@@ -10,9 +10,9 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
+# astro
+.astro/
+dist/
 
 # production
 /build
@@ -36,7 +36,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 .worktrees/
 .superpowers/
 
