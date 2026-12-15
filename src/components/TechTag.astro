@@ -1,0 +1,18 @@
+---
+import { techIcon } from '../lib/tech';
+
+interface Props {
+  name: string;
+  href?: string;
+}
+const { name, href } = Astro.props;
+const icon = techIcon(name);
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag class="tag" href={href}>
+  {icon && (
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} /></svg>
+  )}
+  {name}
+</Tag>

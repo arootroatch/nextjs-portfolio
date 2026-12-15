@@ -1,12 +1,18 @@
 ---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
 interface Props {
   title?: string;
   description?: string;
+  ogType?: 'website' | 'article';
 }
 
 const {
-  title = 'Alex Root-Roatch | Portfolio',
-  description = 'Alex Root-Roatch is a full-stack software engineer who builds test-driven, maintainable systems across industries — from drone traffic management to e-commerce to online education.',
+  title = 'Alex Root-Roatch | Custom software for Tennessee businesses',
+  description = 'Alex Root-Roatch builds custom websites, booking systems, and integrations by hand for businesses in the Upper Cumberland and across Tennessee.',
+  ogType = 'website',
 } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
@@ -20,11 +26,42 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta name="theme-color" content="#1b0116" />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      // Runs before paint: mark JS as available (enables enhanced, animated
+      // states) and restore a saved theme, else follow the OS.
+      (function () {
+        var d = document.documentElement;
+        d.setAttribute('data-js', '');
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        d.setAttribute('data-theme', t);
+      })();
+    </script>
+    <slot name="head" />
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      // Shared scroll reveal: one observer, each element revealed once.
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -10% 0px' });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
   </body>
 </html>
