@@ -91,7 +91,7 @@ if (map) {
   let basin = 0;
   const onStage = (stage: string | undefined) => {
     clearTimeout(basin);
-    if (stage === 'pitch') basin = window.setTimeout(() => drawTo(700), 1300);
+    if (stage === 'pitch') basin = window.setTimeout(() => drawTo(700), 800);
   };
   document.addEventListener('hero:stage', (e) => onStage((e as CustomEvent<string>).detail));
   onStage(document.documentElement.dataset.hero);
