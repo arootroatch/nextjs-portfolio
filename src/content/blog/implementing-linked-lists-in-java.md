@@ -1,14 +1,10 @@
 ---
-layout: blog
 title: Implementing Linked Lists in Java
-author: Alex Root-Roatch
 description: Learning how linked lists work and how they differ from arrays
 date: 2024-07-22T18:48:10-6:00
 updated: 2024-07-23T16:48:10-6:00
-thumbnail: /img/java-banner.png
-category:
-  - Algorithms
-  - Java
+tags: [Java, Algorithms]
+audience: [developers]
 ---
 
 ## What Is a Linked List? 

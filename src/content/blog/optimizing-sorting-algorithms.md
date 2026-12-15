@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Optimizing Sorting Algorithms
-author: Alex Root-Roatch
 description: Linked Lists may be slow to bubble sort, but that doesn't mean Array Lists are always better
 date: 2024-09-09T20:14:27-6:00
-updated: 2024-09-09T20:14:27-6:00
-thumbnail: /img/java-banner.png
-category: [ Java, Algorithms ]
+tags: [Java, Algorithms]
+audience: [developers]
 ---
 
 After doing my own implementations of an [Array List](https://arootroatch-blog.vercel.app/implementing-array-lists-in-java) and a [Linked List](https://arootroatch-blog.vercel.app/implementing-linked-lists-in-java), I implemented bubble sort, quick sort, and merge sort algorithms that would work with both data structures. 

@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: One Month as an Apprentice
-author: Alex Root-Roatch
 description: Reflecting on my first month as a Clean Coders Apprentice
 date: 2024-06-14T08:02:32-6:00
-updated: 2024-06-14T08:02:32-6:00
-thumbnail: /img/Apprenticeship.jpg
-category: 
-  - Uncategorized 
+tags: [Craft]
+audience: [developers]
 ---
 
 ## The Clean Coders Environment

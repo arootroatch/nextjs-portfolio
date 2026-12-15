@@ -1,0 +1,85 @@
+---
+/*
+ * Secondary filtering: tag chips plus a text search. Without JavaScript the
+ * chips are links to the static /blog/tag/<slug> pages and the search box
+ * stays hidden (it would do nothing); the filter script makes both work in
+ * place. Chip counts reflect the current audience; empty ones are hidden.
+ */
+import TagChip from './TagChip.astro';
+import { isTopic, type TagCount } from '../../lib/posts';
+
+interface Props {
+  tags: TagCount[]; // every tag, in display order
+  counts: Map<string, number>; // per slug, within the current audience
+  total: number;
+  current?: string;
+}
+const { tags, counts, total, current } = Astro.props;
+const groups = [
+  { label: 'Tools', tags: tags.filter((t) => !isTopic(t.name)), all: true },
+  { label: 'Topics', tags: tags.filter((t) => isTopic(t.name)), all: false },
+];
+---
+
+<div class="filter" data-filter>
+  <div class="filter-search" data-chip-group hidden={total === 0}>
+    <label for="post-search" class="filter-label">Search</label>
+    <input id="post-search" type="search" placeholder="minimax, JUnit, cookies…" autocomplete="off" data-search />
+  </div>
+  {groups.map((g) => (
+    <div class="filter-group" data-chip-group hidden={total === 0 || !g.tags.some((t) => counts.get(t.slug) || t.slug === current)}>
+      <span class="filter-label" id={`filter-${g.label}`}>{g.label}</span>
+      <nav class="filter-chips" aria-labelledby={`filter-${g.label}`}>
+        {g.all && <TagChip name="Any" href="/blog" count={total} current={!current} all />}
+        {g.tags.map((t) => {
+          const n = counts.get(t.slug) ?? 0;
+          return <TagChip name={t.name} href={`/blog/tag/${t.slug}`} count={n} current={t.slug === current} hidden={n === 0 && t.slug !== current} />;
+        })}
+      </nav>
+    </div>
+  ))}
+</div>
+
+<style>
+  .filter { display: grid; gap: var(--space-s); }
+  .filter-label {
+    font-family: var(--font-tech);
+    font-size: var(--step--1);
+    color: var(--graphite);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .filter [hidden] { display: none !important; }
+  .filter-group { display: grid; gap: var(--space-2xs); min-width: 0; }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  /* The search only exists when JS can run it. */
+  .filter-search { display: none; }
+  :global(html[data-js]) .filter-search { display: grid; gap: var(--space-2xs); }
+  .filter-search input {
+    width: 100%; max-width: 24rem;
+    font: inherit; font-size: var(--step--1);
+    color: var(--text);
+    background: transparent;
+    border: 0; border-bottom: 1px solid var(--card-border);
+    padding: 0.4rem 0.1rem;
+    border-radius: 0;
+  }
+  .filter-search input:focus { outline: none; border-bottom-color: var(--accent); }
+  .filter-search input::placeholder { color: var(--graphite); opacity: 0.8; }
+
+  /* Phones: each chip group is one swipeable line rather than a wall of chips. */
+  @media (max-width: 47.99rem) {
+    .filter-chips {
+      flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+      margin-inline: -1.25rem; padding: 2px 1.25rem;
+      scrollbar-width: none;
+      mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 2rem), transparent);
+    }
+    .filter-chips::-webkit-scrollbar { display: none; }
+  }
+  @media (min-width: 56rem) {
+    .filter { grid-template-columns: 5.5rem 1fr; column-gap: var(--space-m); align-items: baseline; }
+    .filter-group, :global(html[data-js]) .filter-search { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+  }
+</style>

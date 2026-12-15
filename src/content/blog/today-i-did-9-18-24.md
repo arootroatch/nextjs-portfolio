@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: "Today I Did: 9-18-24"
-author: Alex Root-Roatch
 description: Infrastructure and making buttons
 date: 2024-09-18T20:53:37-6:00
-updated: 2024-09-18T20:53:37-6:00
-thumbnail: /img/code-banner.jpg
-category: [Uncategorized]
+tags: [AWS, DevOps]
+audience: [developers]
 ---
 
 ## More AWS Infrastructure

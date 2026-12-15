@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Using SSH Key Pairs
-author: Alex Root-Roatch
 description: Accessing servers securely without username and password
 date: 2024-09-20T08:49:45-6:00
-updated: 2024-09-20T08:49:45-6:00
-thumbnail: /img/code-banner.jpg
-category: [Uncategorized]
+tags: [DevOps]
+audience: [developers]
 ---
 
 ## Introduction to Secure Shell

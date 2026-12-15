@@ -1,0 +1,41 @@
+---
+/*
+ * A shop-drawing dimension line: slash ticks at each end, a rule running
+ * between them, and the measurement written in the gap. The rules draw
+ * outward from the label once on load; with reduced motion they are simply
+ * there. Pure CSS, so it also works without JavaScript.
+ */
+interface Props {
+  class?: string;
+}
+---
+
+<p class:list={['dim', Astro.props.class]}>
+  <span class="dim-tick" aria-hidden="true"></span>
+  <span class="dim-rule dim-rule-l" aria-hidden="true"></span>
+  <span class="dim-label"><slot /></span>
+  <span class="dim-rule dim-rule-r" aria-hidden="true"></span>
+  <span class="dim-tick" aria-hidden="true"></span>
+</p>
+
+<style>
+  .dim {
+    display: flex; align-items: center; gap: 0.6rem;
+    color: var(--graphite);
+    font-family: var(--font-tech);
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+  }
+  .dim-rule { flex: 1; height: 1px; background: currentColor; opacity: 0.55; }
+  .dim-tick { width: 1px; height: 0.9rem; background: currentColor; transform: rotate(45deg); opacity: 0.8; }
+  .dim-label { white-space: nowrap; color: var(--text-muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dim-rule { animation: dim-draw 0.9s var(--ease-out) 0.15s both; }
+    .dim-rule-l { transform-origin: right; }
+    .dim-rule-r { transform-origin: left; }
+    .dim-tick { animation: dim-tick 0.3s ease-out 0.85s both; }
+  }
+  @keyframes dim-draw { from { transform: scaleX(0); } }
+  @keyframes dim-tick { from { opacity: 0; } }
+</style>

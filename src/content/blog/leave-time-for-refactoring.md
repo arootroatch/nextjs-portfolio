@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Leave Time for Refactoring!
-author: Alex Root-Roatch
 description: Implementing new features might not take very long, but what about making the code clean?
 date: 2024-06-20T21:24:49-6:00
-updated: 2024-06-20T21:24:49-6:00
-thumbnail: /img/editing.png
-category: 
-  - Uncategorized
+tags: [Clojure, Clean Code]
+audience: [developers]
 ---
 
 ## More Tic-Tac-Toe Features

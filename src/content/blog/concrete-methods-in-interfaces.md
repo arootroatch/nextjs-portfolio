@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Concrete Methods in Interfaces
-author: Alex Root-Roatch
 description: Interfaces can have more than abstract methods; `default` and `private` allow method bodies.
 date: 2024-08-19T20:48:45-6:00
-updated: 2024-08-19T20:48:45-6:00
-thumbnail: /img/java-banner.png
-category: [Java]
+tags: [Java]
+audience: [developers]
 ---
 
 ## Introduction

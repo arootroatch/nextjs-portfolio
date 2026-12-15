@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Conditionally Building Maps
-author: Alex Root-Roatch
 description: Leveraging Clojure's conditional threading macro to avoid empty key-value pairs
 date: 2024-10-16T21:48:50-6:00
-updated: 2024-10-16T21:48:50-6:00
-thumbnail: /img/clojure-banner.png
-category: [ Clojure ]
+tags: [Clojure]
+audience: [developers]
 ---
 
 ## Building Maps with Threading Macros

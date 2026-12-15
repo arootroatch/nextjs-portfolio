@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Fetch Requests in ClojureScript
-author: Alex Root-Roatch
 description: Dealing with asynchronous logic in ClojureScript
 date: 2024-10-23T23:29:14-6:00
-updated: 2024-10-23T23:29:14-6:00
-thumbnail: /img/cljs.png
-category: [ Clojure ]
+tags: [ClojureScript, Web]
+audience: [developers]
 ---
 
 ## Asynchronous Channels

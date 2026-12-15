@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Declaring Bindings While Destructuring
-author: Alex Root-Roatch
-description: Binding destructured values to variables inside function parameters is incredibly handy. 
+description: Binding destructured values to variables inside function parameters is incredibly handy.
 date: 2024-07-16T20:23:01-6:00
-updated: 2024-07-16T20:23:01-6:00
-thumbnail: /img/clojure-banner.png
-category: 
-  - Clojure
+tags: [Clojure]
+audience: [developers]
 ---
 
 ## Coordinating Coordinates

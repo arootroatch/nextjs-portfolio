@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Testing Print Output in JUnit
-author: Alex Root-Roatch
 description: Re-routing standard out from the console to a testable output stream.
 date: 2024-08-11T09:04:56-6:00
-updated: 2024-08-11T09:04:56-6:00
-thumbnail: /img/java-banner.png
-category: [Java]
+tags: [Java, JUnit, TDD]
+audience: [developers]
 ---
 
 ## Creating an Output Stream

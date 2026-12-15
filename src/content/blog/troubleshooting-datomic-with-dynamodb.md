@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Toubleshooting Datomic with DynamoDB
-author: Alex Root-Roatch
 description: Fixing the `read-transactor-location-failed` error
 date: 2024-09-24T08:55:49-6:00
-updated: 2024-09-24T08:55:49-6:00
-thumbnail: /img/code-banner.jpg
-category: [Uncategorized]
+tags: [Clojure, AWS, DevOps]
+audience: [developers]
 ---
 
 ## A Pain in the AWS

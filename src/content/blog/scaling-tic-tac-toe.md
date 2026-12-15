@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Scaling Up Tic-Tac-Toe
-author: Alex Root-Roatch
 description: Adding an option for a 4x4 board proved easier than I thought - but requires optimizing mini-max
 date: 2024-06-22T10:53:27-6:00
-updated: 2024-06-22T10:53:27-6:00
-thumbnail: /img/ttt-minmax.png
-category: 
-  - Uncategorized
+tags: [Clojure, Algorithms]
+audience: [developers]
 ---
 
 ## Great - Now Make It Bigger

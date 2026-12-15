@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: The Open-Closed Principle
-author: Alex Root-Roatch
 description: When it comes to structuring our code, there's something to be learned from the outlets in our homes.
 date: 2024-06-03T20:47:54-6:00
-updated: 2024-06-03T20:47:54-6:00
-thumbnail: /img/open-closed-post/power-strips.webp
-category: 
-  - Clean Code Practices
+tags: [Clojure, SOLID]
+audience: [developers]
 ---
 
 ## What Is the Open-Closed Principle?

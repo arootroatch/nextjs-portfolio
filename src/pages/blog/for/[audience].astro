@@ -1,0 +1,14 @@
+---
+// /blog/for/<audience>: the archive pre-filtered to one audience (works without JS).
+import BlogIndex from '../../../components/blog/BlogIndex.astro';
+import { AUDIENCES, AUDIENCE_KEYS, type Audience } from '../../../lib/posts';
+
+export function getStaticPaths() {
+  return AUDIENCE_KEYS.map((audience) => ({ params: { audience: AUDIENCES[audience].slug }, props: { audience } }));
+}
+
+const { audience } = Astro.props as { audience: Audience };
+const { label } = AUDIENCES[audience];
+---
+
+<BlogIndex audience={audience} title={`${label} | Blog | Alex Root-Roatch`} description={`Posts by Alex Root-Roatch, ${label.toLowerCase()}.`} />

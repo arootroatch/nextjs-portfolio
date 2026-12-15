@@ -1,41 +1,98 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, getPostsNewestFirst, type Post } from '../../lib/posts';
+import TechTag from '../../components/TechTag.astro';
+import DimensionLine from '../../components/blog/DimensionLine.astro';
+import InlineCode from '../../components/blog/InlineCode.astro';
+import Prose from '../../components/blog/Prose.astro';
+import PostNav from '../../components/blog/PostNav.astro';
+import PostCta from '../../components/blog/PostCta.astro';
+import { AUDIENCES, formatDate, getPostsNewestFirst, readingMinutes, type Post } from '../../lib/posts';
+import { slugifyTag } from '../../lib/tech';
 
 export async function getStaticPaths() {
   const posts = await getPostsNewestFirst();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
 }
 
 interface Props {
   post: Post;
+  newer?: Post;
+  older?: Post;
 }
 
-const { post } = Astro.props;
-const { title, description, author, date, updated, category } = post.data;
+const { post, newer, older } = Astro.props;
+const { title, description, date, updated, tags, audience } = post.data;
 const { Content } = await render(post);
+const minutes = readingMinutes(post.body);
 ---
 
-<BaseLayout title={`${title} | Alex Root-Roatch`} description={description}>
-  <main>
-    <article>
-      <header>
-        <h1>{title}</h1>
-        <p>
-          {author} · <time datetime={date.toISOString()}>{formatDate(date)}</time>
-          {
-            updated && updated.valueOf() !== date.valueOf() && (
-              <>
-                {' '}· Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
-              </>
-            )
-          }
-        </p>
-        {category.length > 0 && <ul>{category.map((c) => <li>{c}</li>)}</ul>}
-      </header>
-      <Content />
-    </article>
-    <p><a href="/blog">All posts</a></p>
-  </main>
+<BaseLayout title={`${title.replaceAll('`', '')} | Alex Root-Roatch`} description={description} ogType="article">
+  <div class="progress" aria-hidden="true"></div>
+  <article class="post wrap">
+    <header class="post-head">
+      <a class="post-back" href="/blog">← All posts</a>
+      <p class="post-meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {updated && <span>Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
+        {audience.map((a) => <a class="post-audience" href={`/blog/for/${AUDIENCES[a].slug}`}>{AUDIENCES[a].label}</a>)}
+      </p>
+      <h1 class="post-title"><InlineCode text={title} /></h1>
+      <p class="post-lede"><InlineCode text={description} /></p>
+      {tags.length > 0 && (
+        <ul class="post-tags" role="list" aria-label="Tags">
+          {tags.map((t) => <li><TechTag name={t} href={`/blog/tag/${slugifyTag(t)}`} /></li>)}
+        </ul>
+      )}
+      <DimensionLine>{minutes} min read</DimensionLine>
+    </header>
+
+    <Prose><Content /></Prose>
+
+    <footer class="post-foot">
+      <PostCta />
+      <PostNav older={older} newer={newer} />
+    </footer>
+  </article>
 </BaseLayout>
+
+<style>
+  .post {
+    display: grid; grid-template-columns: minmax(0, 68ch); justify-content: center;
+    gap: var(--space-l); padding-block: var(--space-l) var(--space-2xl);
+  }
+  .post-head { display: grid; gap: var(--space-s); }
+  .post-back { font-family: var(--font-tech); font-size: var(--step--1); text-decoration: none; justify-self: start; }
+  .post-meta {
+    display: flex; flex-wrap: wrap; gap: 0 1rem;
+    font-family: var(--font-tech); font-size: var(--step--1); color: var(--graphite); letter-spacing: 0.03em;
+  }
+  .post-title {
+    font-family: var(--font-tech); font-weight: 400; font-synthesis: none;
+    font-size: var(--step-4); line-height: 1.08; letter-spacing: -0.015em;
+  }
+  .post-audience { color: var(--accent); text-decoration: none; }
+  .post-audience::before { content: '· '; color: var(--graphite); }
+  .post-audience:hover { text-decoration: underline; }
+  .post-title :global(code), .post-lede :global(code) { font-family: var(--font-mono); font-size: 0.8em; color: var(--accent); }
+  .post-lede { color: var(--text-muted); font-size: var(--step-1); line-height: 1.5; }
+  .post-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .post-foot { display: grid; gap: var(--space-l); margin-top: var(--space-l); }
+
+  /* Reading progress: a magenta rule under the header, driven by scroll, no JS. */
+  .progress { display: none; }
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      display: block;
+      position: fixed; z-index: 49; left: 0; right: 0; top: var(--nav-h);
+      height: 2px; background: var(--accent);
+      transform-origin: left; transform: scaleX(0);
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @keyframes progress { to { transform: scaleX(1); } }
+</style>

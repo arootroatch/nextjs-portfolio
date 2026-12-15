@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Creating a JAR file
-author: Alex Root-Roatch
 description: Packaging my Java application to be able to use it as a dependency in other applications
 date: 2024-08-26T21:18:04-6:00
-updated: 2024-08-26T21:18:04-6:00
-thumbnail: /img/java-banner.png
-category: [ Java ]
+tags: [Java, Tooling]
+audience: [developers]
 ---
 
 ## Packaging JARs

@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Understanding Minimax in Tic-Tac-Toe
-author: Alex Root-Roatch
 description: The Minimax algorithm is a handy way to calculate the best possible next move in a two player game, but it can be tricky to implement.
 date: 2024-06-11T14:39:52-6:00
-updated: 2024-06-11T14:39:52-6:00
-thumbnail: /img/ttt-minmax.png
-category: 
-  - Algorithms
+tags: [Clojure, Algorithms]
+audience: [developers]
 ---
 
 ## Introduction to Minimax

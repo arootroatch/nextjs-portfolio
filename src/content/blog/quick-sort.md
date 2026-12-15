@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Quick Sort
-author: Alex Root-Roatch
 description: Like merge sort, but different.
 date: 2024-08-14T22:57:25-6:00
-updated: 2024-08-14T22:57:25-6:00
-thumbnail: /img/sorting.jpeg
-category: [Algorithms]
+tags: [Algorithms]
+audience: [developers]
 ---
 
 ## Divide and Conquer

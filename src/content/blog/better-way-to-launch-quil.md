@@ -1,14 +1,9 @@
 ---
-layout: blog
 title: A Better Way to Launch Quil
-author: Alex Root-Roatch
-description:
-  "TL;DR: wrap `defsketch` in a function. Once again, I overlooked the simplest solution."
+description: "TL;DR: wrap `defsketch` in a function. Once again, I overlooked the simplest solution."
 date: 2024-07-10T18:41:23-6:00
-updated: 2024-07-10T18:41:23-6:00
-thumbnail: /img/clojure-banner.png
-category: 
-  - Clojure
+tags: [Clojure, Quil]
+audience: [developers]
 ---
 
 ## `defsketch` Is the One Who Knocks

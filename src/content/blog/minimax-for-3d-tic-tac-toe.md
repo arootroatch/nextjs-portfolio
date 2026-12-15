@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Minimax for 3D Tic-Tac-Toe
-author: Alex Root-Roatch
 description: Getting minimax to not be unusably slow on a 3D board required a variety of tweaks
 date: 2024-07-03T20:06:35-6:00
-updated: 2024-07-03T20:06:35-6:00
-thumbnail: /img/3d-ttt.webp
-category: 
-  - Algorithms
+tags: [Clojure, Algorithms]
+audience: [developers]
 ---
 
 ## 3D Tic-Tac-Toe

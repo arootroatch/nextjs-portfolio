@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Compiling ClojureScript for Production
-author: Alex Root-Roatch
 description: Care for a game of tic-tac-toe?
 date: 2024-09-11T01:57:22-6:00
-updated: 2024-09-11T01:57:22-6:00
-thumbnail: /img/cljs.png
-category: [Clojure]
+tags: [ClojureScript, Tooling]
+audience: [developers]
 ---
 
 

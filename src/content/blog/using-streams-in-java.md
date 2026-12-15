@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Using Streams in Java
-author: Alex Root-Roatch
 description: Processing collections without for loops
 date: 2024-08-17T10:47:47-6:00
-updated: 2024-08-17T10:47:47-6:00
-thumbnail: /img/java-banner.png
-category: [Java]
+tags: [Java]
+audience: [developers]
 ---
 
 ## What's a Stream? 

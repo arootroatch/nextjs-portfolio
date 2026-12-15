@@ -1,0 +1,94 @@
+---
+/*
+ * The featured strip at the top of /blog: drawing sheets with crop marks,
+ * no images. External pieces are marked with where they live.
+ */
+import TechTag from '../TechTag.astro';
+import InlineCode from './InlineCode.astro';
+import { formatDate, type Writing } from '../../lib/posts';
+import { slugifyTag } from '../../lib/tech';
+
+interface Props {
+  items: Writing[];
+}
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="featured" aria-labelledby="featured-h">
+    <div class="featured-head">
+      <h2 id="featured-h" class="kicker">Featured</h2>
+      <p class="featured-note" aria-hidden="true">start here</p>
+    </div>
+    <ul class="sheets" role="list">
+      {items.map((item, i) => (
+        <li class="sheet reveal" style={`--i: ${i}`}>
+          <p class="sheet-meta">
+            <time datetime={item.date.toISOString()}>{formatDate(item.date)}</time>
+            {item.external && <span class="sheet-ext">on Clean Coders<span aria-hidden="true"> ↗</span></span>}
+          </p>
+          <h3 class="sheet-title">
+            <a href={item.href} rel={item.external ? 'noopener' : undefined}><InlineCode text={item.title} /></a>
+          </h3>
+          <p class="sheet-desc"><InlineCode text={item.description} /></p>
+          <ul class="sheet-tags" role="list" aria-label="Tags">
+            {item.tags.map((t) => <li><TechTag name={t} href={`/blog/tag/${slugifyTag(t)}`} /></li>)}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .featured { display: grid; gap: var(--space-s); }
+  .featured-head { display: flex; align-items: baseline; gap: var(--space-s); }
+  .featured-head .kicker { font-size: var(--step--1); font-weight: 400; }
+  .featured-note { font-family: var(--font-hand); color: var(--graphite); transform: rotate(-3deg) translateY(-2px); }
+  .featured-note::after { content: ' ↓'; }
+
+  .sheets { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-s); grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); }
+  .sheet {
+    position: relative;
+    display: flex; flex-direction: column; gap: var(--space-2xs);
+    padding: var(--space-m) var(--space-m) var(--space-s);
+    background: var(--card);
+    border: 1px solid var(--card-border);
+  }
+  /* Crop marks at two corners, like a sheet pulled from a drawing set. */
+  .sheet::before, .sheet::after {
+    content: ''; position: absolute; width: 0.9rem; height: 0.9rem;
+    border: 0 solid var(--line);
+    pointer-events: none;
+  }
+  .sheet::before { top: -5px; left: -5px; border-top-width: 1px; border-left-width: 1px; }
+  .sheet::after { bottom: -5px; right: -5px; border-bottom-width: 1px; border-right-width: 1px; }
+  .sheet-meta {
+    display: flex; flex-wrap: wrap; gap: 0 0.75rem; align-items: baseline;
+    font-family: var(--font-tech); font-size: var(--step--1); color: var(--graphite);
+  }
+  .sheet-ext { font-family: var(--font-hand); color: var(--accent); }
+  .sheet-title { font-family: var(--font-tech); font-weight: 400; font-size: var(--step-1); line-height: 1.25; }
+  .sheet-title a { color: var(--text); text-decoration: none; }
+  /* The whole sheet is the click target. */
+  .sheet-title a::after { content: ''; position: absolute; inset: 0; }
+  .sheet-desc :global(code), .sheet-title :global(code) { font-family: var(--font-mono); font-size: 0.85em; color: var(--accent); }
+  .sheet-desc {
+    color: var(--text-muted); font-size: var(--step--1); line-height: 1.5;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+  }
+  .sheet-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: auto 0 0; padding: var(--space-2xs) 0 0; }
+  /* Tags sit above the stretched title link so they stay clickable. */
+  .sheet-tags :global(.tag) { position: relative; z-index: 1; font-size: 0.78rem; padding: 0.1em 0.55em; }
+  .sheet:hover, .sheet:focus-within { border-color: var(--accent); }
+  .sheet:hover .sheet-title a { color: var(--accent-strong); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet { transition: transform 0.3s var(--ease-out), border-color 0.2s; }
+    .sheet::before, .sheet::after { transition: transform 0.3s var(--ease-out); }
+    .sheet:hover { transform: translateY(-3px); }
+    .sheet:hover::before { transform: translate(-3px, -3px); }
+    .sheet:hover::after { transform: translate(3px, 3px); }
+    :global(html[data-js]) .sheet.reveal.is-visible { transition-delay: calc(var(--i) * 70ms); }
+  }
+</style>

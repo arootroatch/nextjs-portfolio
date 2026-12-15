@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Interacting with SQL in IntelliJ
-author: Alex Root-Roatch
 description: Interacting with SQL in the terminal can be cumbersome. InitelliJ provides a snazzy GUI to make things easier.
 date: 2024-08-01T20:35:19-6:00
-updated: 2024-08-01T20:35:19-6:00
-thumbnail: /img/intellij-logo.png
-category: [ Workflows, SQL ]
+tags: [SQL, IntelliJ, Tooling]
+audience: [developers]
 ---
 
 ## Connecting IntelliJ to SQL

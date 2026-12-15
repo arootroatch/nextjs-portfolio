@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Implementing Java Interfaces with Deftype
-author: Alex Root-Roatch
 description: Clojure's `deftype` macro allows for easy interop with Java interfaces
 date: 2024-08-29T20:28:30-6:00
-updated: 2024-08-29T20:28:30-6:00
-thumbnail: /img/clojure-banner.png
-category: [ Clojure ]
+tags: [Clojure, Java]
+audience: [developers]
 ---
 
 ## Let's Get Some Java

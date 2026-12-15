@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: The Single Responsibility Principle
-author: Alex Root-Roatch
 description: Make your software easy to maintain and understand by separating different responsibilities.
 date: 2024-05-23T18:49:20-6:00
-updated: 2024-05-23T18:49:20-6:00
-thumbnail: /img/hand-up.jpeg
-category: 
-  - Clean Code Practices
+tags: [SOLID]
+audience: [developers]
 ---
 
 ## What is the Single Responsibility Principle?

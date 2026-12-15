@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Increasing Readability with Threading Macros
-author: Alex Root-Roatch
 description: Ever feel like you're crawling out of hole trying to make sense of deeply nested code? Clojure's threading macros can help.
 date: 2024-05-17T00:17:49.057Z
-updated: 2024-05-17T00:17:49.057Z
-thumbnail: /img/crawl-out-of-hole.jpeg
-category: 
-  - Clojure
+tags: [Clojure, Clean Code]
+audience: [developers]
 ---
 
 ## Someone Get Me a Ladder!

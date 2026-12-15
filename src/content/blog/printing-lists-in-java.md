@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Printing Lists in Java
-author: Alex Root-Roatch
 description: A look at what happens under the hood when printing ArrayLists and LinkedLists to standard out
 date: 2024-08-06T17:49:57-6:00
-updated: 2024-08-06T17:49:57-6:00
-thumbnail: /img/java-banner.png
-category: [Java]
+tags: [Java]
+audience: [developers]
 ---
 
 ## What the Hash Code?

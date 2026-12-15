@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Functions Should Return One Type!
-author: Alex Root-Roatch
 description: Dynamically-type doesn't mean we shouldn't have good type discipline
 date: 2024-08-30T20:18:13-6:00
-updated: 2024-08-30T20:18:13-6:00
-thumbnail: /img/clojure-banner.png
-category: [ Clojure ]
+tags: [Clojure, Clean Code]
+audience: [developers]
 ---
 
 ## Dealing with Inconsistencies

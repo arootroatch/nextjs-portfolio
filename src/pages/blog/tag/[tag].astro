@@ -1,0 +1,13 @@
+---
+// /blog/tag/<tag>: the archive pre-filtered to one tag, so the chips work without JS.
+import BlogIndex from '../../../components/blog/BlogIndex.astro';
+import { countTags, getAllWriting, type TagCount } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  return countTags(await getAllWriting()).map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
+}
+
+const { tag } = Astro.props as { tag: TagCount };
+---
+
+<BlogIndex tag={tag.slug} title={`${tag.name} | Blog | Alex Root-Roatch`} description={`Posts about ${tag.name} by Alex Root-Roatch.`} />

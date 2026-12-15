@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: IntelliJ Remote Host
-author: Alex Root-Roatch
 description: Speed up development by editing files directly on the server
 date: 2024-09-27T19:07:45-6:00
-updated: 2024-09-27T19:07:45-6:00
-thumbnail: /img/intellij-logo.png
-category: [Workflows]
+tags: [IntelliJ, Tooling]
+audience: [developers]
 ---
 
 ## Epic-Jira Integration

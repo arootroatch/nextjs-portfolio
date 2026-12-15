@@ -1,0 +1,102 @@
+---
+/*
+ * Reading typography for rendered Markdown. Styles are global but scoped
+ * under .prose because the Markdown HTML carries no Astro scope.
+ * Code blocks: Shiki emits dark colors inline plus --shiki-light variables
+ * (see astro.config.mjs); light theme swaps to those.
+ */
+---
+
+<div class="prose"><slot /></div>
+
+<style is:global>
+  .prose {
+    --prose-code-bg: #16010f;
+    max-width: 68ch;
+    font-size: var(--step-0);
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+  :root[data-theme='light'] .prose { --prose-code-bg: #fff; }
+
+  .prose > * + * { margin-top: 1.15em; }
+  .prose h2, .prose h3, .prose h4 {
+    font-family: var(--font-tech);
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.2;
+    letter-spacing: 0;
+    scroll-margin-top: calc(var(--nav-h) + 1rem);
+  }
+  .prose h2 { font-size: var(--step-2); margin-top: 2.2em; padding-top: 0.6em; border-top: 1px solid var(--rule); }
+  .prose h3 { font-size: var(--step-1); margin-top: 1.8em; }
+  .prose h4 { font-size: var(--step-0); margin-top: 1.6em; color: var(--text-muted); }
+  .prose > :first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+  .prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0.6em; }
+
+  .prose a { text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+  .prose a:hover { text-decoration-color: currentColor; }
+  .prose strong { color: var(--text); font-weight: 650; }
+
+  .prose ul, .prose ol { padding-left: 1.4em; }
+  .prose li + li { margin-top: 0.35em; }
+  .prose li > ul, .prose li > ol { margin-top: 0.35em; }
+  .prose ul > li::marker { color: var(--accent); }
+  .prose ol > li::marker { color: var(--accent); font-family: var(--font-tech); }
+
+  .prose blockquote {
+    margin-inline: 0;
+    padding: 0.2em 0 0.2em 1.1em;
+    border-left: 2px solid var(--line);
+    color: var(--text-muted);
+  }
+  .prose blockquote > * + * { margin-top: 0.8em; }
+
+  .prose hr { border: 0; height: 1px; background: var(--rule); margin-block: 2.5em; }
+
+  .prose img {
+    height: auto;
+    margin-inline: auto;
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+  }
+
+  .prose table {
+    display: block; max-width: 100%; overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+  .prose th, .prose td { padding: 0.5em 0.9em; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  .prose th { font-family: var(--font-tech); font-weight: 400; color: var(--text-muted); border-bottom-color: var(--card-border); }
+
+  .prose :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    padding: 0.12em 0.36em;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--text);
+  }
+  .prose pre {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    padding: 1em 1.2em;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    overflow-x: auto;
+    tab-size: 2;
+    -webkit-text-size-adjust: none;
+  }
+  .prose pre code { font-family: inherit; }
+  /* Plain fences (no language) still get the code-block look. */
+  .prose pre:not(.astro-code) { background: var(--prose-code-bg); color: var(--text); }
+  .prose pre.astro-code { background-color: var(--prose-code-bg) !important; }
+  :root[data-theme='light'] .prose .astro-code,
+  :root[data-theme='light'] .prose .astro-code span {
+    color: var(--shiki-light) !important;
+    font-style: var(--shiki-light-font-style) !important;
+    font-weight: var(--shiki-light-font-weight) !important;
+  }
+</style>

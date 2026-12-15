@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Refactoring with `for`
-author: Alex Root-Roatch
 description: This list comprehension is very handy for iterating through multiple values
 date: 2024-07-07T21:39:32-6:00
-updated: 2024-07-07T21:39:32-6:00
-thumbnail: /img/clojure-banner.png
-category: 
-  - Clojure
+tags: [Clojure, Clean Code]
+audience: [developers]
 ---
 
 ## Double Map

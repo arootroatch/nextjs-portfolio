@@ -1,12 +1,9 @@
 ---
-layout: blog
 title: Break Large Tasks into Subtasks
-author: Alex Root-Roatch
 description: When the big picture feels too big, sometimes I don't know where to start
 date: 2024-07-29T20:47:05-6:00
-updated: 2024-07-29T20:47:05-6:00
-thumbnail: /img/overwhelm.jpg
-category: [Workflows]
+tags: [SQL, Craft]
+audience: [developers]
 ---
 
 ## Where Do I Even Begin?

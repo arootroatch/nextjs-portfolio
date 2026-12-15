@@ -1,13 +1,9 @@
 ---
-layout: blog
 title: Merge Sort and Bubble Sort
-author: Alex Root-Roatch
 description: Two basic sorting algorithms all developers should know
 date: 2024-06-04T22:54:31-6:00
-updated: 2024-06-04T22:54:31-6:00
-thumbnail: /img/sorting.jpeg
-category:
-  - Algorithms
+tags: [Algorithms]
+audience: [developers]
 ---
 
 ## Introduction

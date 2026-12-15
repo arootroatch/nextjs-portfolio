@@ -1,0 +1,199 @@
+---
+/*
+ * The blog archive. /blog, /blog/for/<audience> and /blog/tag/<tag> are all
+ * this page with a different starting filter, rendered server-side so each
+ * URL is right without JavaScript. With JavaScript, the audience tabs, tag
+ * chips and search re-filter in place and keep the URL in step.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DimensionLine from './DimensionLine.astro';
+import FeaturedWriting from './FeaturedWriting.astro';
+import AudienceTabs from './AudienceTabs.astro';
+import TagFilter from './TagFilter.astro';
+import PostList from './PostList.astro';
+import {
+  AUDIENCES, AUDIENCE_KEYS, countTags, getAllWriting, getFeaturedWriting, yearOf, type Audience,
+} from '../../lib/posts';
+import type { FilterState } from '../../lib/filter';
+
+interface Props {
+  audience?: Audience;
+  tag?: string; // slug
+  title: string;
+  description: string;
+}
+const { audience, tag, title, description } = Astro.props;
+
+const all = await getAllWriting();
+const featured = !audience && !tag ? await getFeaturedWriting() : [];
+const inAudience = audience ? all.filter((w) => w.audience.includes(audience)) : all;
+const tagCounts = new Map(countTags(inAudience).map((t) => [t.slug, t.count]));
+const audienceCounts = Object.fromEntries([
+  ['all', all.length],
+  ...AUDIENCE_KEYS.map((a) => [a, all.filter((w) => w.audience.includes(a)).length]),
+]) as Record<Audience | 'all', number>;
+const state: FilterState = { audience: audience ?? '', tag: tag ?? '', query: '' };
+const span = `${yearOf(all.at(-1)!.date)}–${yearOf(all[0].date)}`;
+const emptyNote = audience && audienceCounts[audience] === 0
+  ? `Posts ${AUDIENCES[audience].label.toLowerCase()} are still on the workbench. Check back soon.`
+  : 'Nothing on the bench matches that.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="blog wrap" data-blog data-audience={state.audience} data-tag={state.tag}>
+    <header class="blog-head">
+      <p class="kicker reveal">Blog</p>
+      <h1 class="blog-title reveal">Notes from the bench</h1>
+      <p class="blog-lede reveal">
+        What I've learned building software by hand, written for the people who build it and the people who need it built.
+      </p>
+      <DimensionLine class="blog-dim">{all.length} posts · {span}</DimensionLine>
+    </header>
+
+    <FeaturedWriting items={featured} />
+
+    <section class="archive" aria-labelledby="archive-h">
+      <h2 id="archive-h" class="visually-hidden">All posts</h2>
+      <div class="archive-controls">
+        <AudienceTabs current={audience} counts={audienceCounts} />
+        <TagFilter tags={countTags(all)} counts={tagCounts} total={inAudience.length} current={tag} />
+        <p class="archive-status" role="status" data-status></p>
+      </div>
+      <PostList items={all} state={state} emptyNote={emptyNote} />
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { matches, type FilterState } from '../../lib/filter';
+
+  const root = document.querySelector<HTMLElement>('[data-blog]');
+  if (root) {
+    const $$ = <T extends Element>(sel: string) => [...root.querySelectorAll<T>(sel)];
+    const rows = $$<HTMLElement>('[data-entry]').map((el) => ({
+      el,
+      item: { audience: el.dataset.audience!.split(' '), tags: el.dataset.tags!.split(' '), text: el.dataset.text! },
+    }));
+    const groups = $$<HTMLElement>('[data-year-group]');
+    const tabs = $$<HTMLAnchorElement>('[data-tabs] a');
+    const chips = $$<HTMLAnchorElement>('[data-filter] a.chip');
+    const controls = root.querySelector<HTMLElement>('.archive-controls')!;
+    const search = root.querySelector<HTMLInputElement>('[data-search]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const emptyNote = root.querySelector<HTMLElement>('[data-empty-note]')!;
+    const tagOf = (a: HTMLAnchorElement) => (a.hasAttribute('data-tag-all') ? '' : a.pathname.match(/^\/blog\/tag\/([^/]+)/)?.[1]);
+    const plural = (n: number) => `${n} post${n === 1 ? '' : 's'}`;
+    const baseTitle = 'Blog | Alex Root-Roatch';
+
+    const state: FilterState = {
+      audience: root.dataset.audience ?? '',
+      tag: new URLSearchParams(location.search).get('tag') ?? root.dataset.tag ?? '',
+      query: '',
+    };
+
+    const apply = () => {
+      const inAudience = rows.filter((r) => matches(r.item, { ...state, tag: '', query: '' }));
+      let shown = 0;
+      for (const r of rows) {
+        r.el.hidden = !matches(r.item, state);
+        if (!r.el.hidden) shown++;
+      }
+      for (const g of groups) {
+        const n = g.querySelectorAll('[data-entry]:not([hidden])').length;
+        g.hidden = n === 0;
+        const count = g.querySelector<HTMLElement>('[data-year-count]')!;
+        const total = Number(count.dataset.total);
+        count.textContent = n === total ? plural(total) : `${n} of ${total}`;
+      }
+      const activeTab = tabs.find((t) => t.dataset.audience === state.audience)!;
+      tabs.forEach((t) => (t === activeTab ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
+      for (const c of chips) {
+        const slug = tagOf(c);
+        const n = slug ? inAudience.filter((r) => r.item.tags.includes(slug)).length : inAudience.length;
+        c.querySelector('[data-count]')!.textContent = String(n);
+        c.hidden = n === 0 && slug !== state.tag;
+        c.toggleAttribute('aria-current', slug === state.tag);
+        if (slug === state.tag) c.setAttribute('aria-current', 'true');
+      }
+      // An audience with no posts yet gets no tag or search controls.
+      // A chip group with nothing left to pick is hidden too.
+      root.querySelectorAll<HTMLElement>('[data-chip-group]').forEach((g) => {
+        const chipsIn = [...g.querySelectorAll<HTMLElement>('a.chip:not([data-tag-all])')];
+        g.hidden = inAudience.length === 0 || (chipsIn.length > 0 && chipsIn.every((c) => c.hidden));
+      });
+      const tagName = state.tag ? chips.find((c) => tagOf(c) === state.tag)?.dataset.name : '';
+      const filtered = state.audience || state.tag || state.query.trim();
+      status.textContent = filtered && shown > 0 ? `Showing ${plural(shown)} of ${rows.length}` : '';
+      empty.hidden = shown > 0;
+      emptyNote.textContent = state.audience && inAudience.length === 0
+        ? `Posts ${activeTab.dataset.label!.toLowerCase()} are still on the workbench. Check back soon.`
+        : 'Nothing on the bench matches that.';
+
+      // Keep the address shareable: audience in the path, tag in the path or query.
+      const url = new URL(activeTab.href);
+      if (state.tag) {
+        if (state.audience) url.searchParams.set('tag', state.tag);
+        else url.pathname = `/blog/tag/${state.tag}`;
+      }
+      if (url.href !== location.href) history.replaceState(null, '', url);
+      const label = [tagName, state.audience ? activeTab.dataset.label : ''].filter(Boolean).join(' · ');
+      document.title = label ? `${label} | ${baseTitle}` : baseTitle;
+    };
+
+    root.addEventListener('click', (ev) => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      const a = (ev.target as Element).closest<HTMLAnchorElement>('a');
+      if (!a) return;
+      if (a.closest('[data-tabs]')) {
+        state.audience = a.dataset.audience ?? '';
+        // Keep the tag only if it still has posts for the new audience.
+        if (state.tag && !rows.some((r) => matches(r.item, { ...state, query: '' }))) state.tag = '';
+      } else if (a.hasAttribute('data-reset')) {
+        Object.assign(state, { audience: '', tag: '', query: '' });
+        search.value = '';
+      } else {
+        const slug = tagOf(a);
+        if (slug === undefined) return;
+        // Clicking the active chip again clears it.
+        state.tag = slug === state.tag && a.closest('[data-filter]') ? '' : slug;
+      }
+      ev.preventDefault();
+      apply();
+      // Clicked from further down the page: bring the controls (and results) into view.
+      if (!a.closest('.archive-controls') && controls.getBoundingClientRect().top < 0) {
+        const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        controls.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      }
+    });
+    search.addEventListener('input', () => {
+      state.query = search.value;
+      apply();
+    });
+    if (state.tag !== (root.dataset.tag ?? '')) apply();
+  }
+</script>
+
+<style>
+  .blog { display: grid; gap: var(--space-xl); padding-block: var(--space-xl) var(--space-2xl); }
+  .blog-head { display: grid; gap: var(--space-s); max-width: 46rem; }
+  .blog-title {
+    font-family: var(--font-tech);
+    font-weight: 400;
+    font-synthesis: none;
+    font-size: var(--step-5);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .blog-lede { color: var(--text-muted); font-size: var(--step-1); line-height: 1.5; max-width: 42ch; }
+  .blog-head :global(.blog-dim) { margin-top: var(--space-xs); }
+  .archive { display: grid; min-width: 0; }
+  .archive-controls {
+    display: grid; gap: var(--space-m);
+    padding-block: var(--space-m);
+    border-bottom: 1px solid var(--rule);
+    scroll-margin-top: calc(var(--nav-h) + 0.5rem);
+  }
+  .archive-status { font-family: var(--font-tech); font-size: var(--step--1); color: var(--text-muted); }
+  .archive-status:empty { display: none; }
+</style>
