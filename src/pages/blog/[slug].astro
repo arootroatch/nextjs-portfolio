@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getPostsNewestFirst, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPostsNewestFirst();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, author, date, updated, category } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${title} | Alex Root-Roatch`} description={description}>
+  <main>
+    <article>
+      <header>
+        <h1>{title}</h1>
+        <p>
+          {author} · <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          {
+            updated && updated.valueOf() !== date.valueOf() && (
+              <>
+                {' '}· Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+              </>
+            )
+          }
+        </p>
+        {category.length > 0 && <ul>{category.map((c) => <li>{c}</li>)}</ul>}
+      </header>
+      <Content />
+    </article>
+    <p><a href="/blog">All posts</a></p>
+  </main>
+</BaseLayout>

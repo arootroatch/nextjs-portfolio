@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getPostsNewestFirst } from '../../lib/posts';
+
+const posts = await getPostsNewestFirst();
+---
+
+<BaseLayout title="Blog | Alex Root-Roatch" description="Posts on Clojure, Java, clean code, and software craftsmanship.">
+  <main>
+    <h1>Blog</h1>
+    <ul>
+      {
+        posts.map((post) => (
+          <li>
+            <a href={`/blog/${post.id}`}>{post.data.title}</a>
+            {' — '}
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            <p>{post.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</BaseLayout>
