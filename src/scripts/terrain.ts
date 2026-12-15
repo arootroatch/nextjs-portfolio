@@ -35,7 +35,13 @@ if (map) {
       c.style.transitionDelay = reduced.matches ? '0s' : `${i++ * 0.12}s`;
       c.classList.add('is-on');
     }
-    for (const t of towns) t.classList.toggle('is-on', Number(t.dataset.ft) <= ft + 60);
+    showTowns();
+  };
+  // Town markers belong to the About story: hidden until it begins, then
+  // each appears once the climb reaches it.
+  let storyStarted = false;
+  const showTowns = () => {
+    for (const t of towns) t.classList.toggle('is-on', storyStarted && Number(t.dataset.ft) <= drawnTo + 60);
   };
 
   // --- Pan: put a point on the route under the story's side of the screen.
@@ -107,6 +113,8 @@ if (map) {
   const activate = (stop: HTMLElement) => {
     const ft = Number(stop.dataset.ft);
     stops.forEach((s) => s.classList.toggle('is-active', s === stop));
+    storyStarted = true;
+    showTowns();
     drawTo(Math.max(700, Math.ceil(ft / 100) * 100 + 300));
     panTo(Number(stop.dataset.route));
     countTo(ft);
