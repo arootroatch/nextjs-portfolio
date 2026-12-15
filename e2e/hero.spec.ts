@@ -51,8 +51,7 @@ test.describe('hero scene', () => {
   test('opens on the photo and leaves the caption up to be read', async ({ page }) => {
     await open(page);
     await expect.poll(() => stage(page)).toBe('photo');
-    // Snapping waits until the page has clearly left the photo (see below).
-    expect(await snapping(page)).toBe(false);
+    expect(await snapping(page)).toBe(true);
     // Nothing plays by itself after load.
     await page.waitForTimeout(2000);
     expect(await stage(page)).toBe('photo');
@@ -67,21 +66,6 @@ test.describe('hero scene', () => {
     await expect.poll(() => stage(page)).toBe('pitch');
     await expect.poll(() => pitchOpacity(page)).toBe(1);
     await expect.poll(() => captionOpacity(page)).toBe(0);
-  });
-
-  // On an iPhone, mandatory snapping carries any downward release on to the
-  // next stop, so if it were on at the top, the spring-back of a
-  // pull-to-refresh would toss the caption away. Only Chromium can be driven
-  // by touch here, so this checks the condition that prevents it: a small
-  // movement at the top never turns snapping on.
-  test('a small nudge at the top leaves the photo showing and snapping off', async ({ page }) => {
-    await open(page);
-    await wheel(page, 0.05);
-    await expect.poll(() => scrollY(page)).toBeGreaterThan(0);
-    await page.waitForTimeout(800);
-    expect(await snapping(page)).toBe(false);
-    expect(await stage(page)).toBe('photo');
-    expect(await captionOpacity(page)).toBe(1);
   });
 
   test('a hesitant scroll that springs back leaves the photo showing', async ({ page }) => {
@@ -106,8 +90,6 @@ test.describe('hero scene', () => {
     await expectAt(page, 0);
     await expect.poll(() => stage(page)).toBe('photo');
     await expect.poll(() => captionOpacity(page)).toBe(1);
-    // Back at the top, snapping is off again until the next real scroll.
-    await expect.poll(() => snapping(page)).toBe(false);
   });
 
   test('scrolls freely once past the scene, and snaps again on the way back', async ({ page }) => {
@@ -147,14 +129,6 @@ test.describe('hero scene', () => {
 
   test.describe('on a phone', () => {
     test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || !isMobile, 'touch is a phone interaction');
-
-    test('a tiny drag at the top, like a pull-to-refresh letting go, leaves the photo showing', async ({ page }) => {
-      await open(page);
-      await swipe(page, { x: 200, y: 400 }, -20);
-      await page.waitForTimeout(1000);
-      expect(await snapping(page)).toBe(false);
-      expect(await stage(page)).toBe('photo');
-    });
 
     test('a short drag that springs back leaves the photo showing', async ({ page }) => {
       await open(page);

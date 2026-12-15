@@ -25,7 +25,6 @@ import { hero } from '../../data/home';
   <span class="hero-stop hero-stop-exit" aria-hidden="true"></span>
   <span class="hero-cue hero-cue-leaving" aria-hidden="true" data-hero-cue></span>
   <span class="hero-cue hero-cue-returning" aria-hidden="true" data-hero-cue></span>
-  <span class="hero-cue hero-cue-arm" aria-hidden="true" data-hero-arm></span>
 
   <div class="hero-stage">
     <div class="hero-photo-screen">
@@ -68,9 +67,8 @@ import { hero } from '../../data/home';
   const firstStop = document.querySelector<HTMLElement>('.hero-stop-photo');
   const sceneEnd = document.querySelector<HTMLElement>('.hero-stop-exit');
   const cues = [...document.querySelectorAll<HTMLElement>('[data-hero-cue]')];
-  const armCue = document.querySelector<HTMLElement>('[data-hero-arm]');
 
-  if (stage && firstStop && sceneEnd && armCue) {
+  if (stage && firstStop && sceneEnd) {
     const setStage = (pitch: boolean) => {
       const next = pitch ? 'pitch' : 'photo';
       if (root.dataset.hero === next) return;
@@ -91,19 +89,16 @@ import { hero } from '../../data/home';
 
     watchLine(0, cues, (_cue, below) => setStage(!below));
 
-    // Mandatory snapping only once the page has clearly left the photo
-    // (the arm cue, a tenth of the way down, has gone above the line) until
-    // it is back at the top or past the scene's end. On an iPhone, mandatory
-    // snapping carries any downward release on to the next stop, so if it
-    // were on at the top, the spring-back of a pull-to-refresh or a small
-    // nudge would toss the caption away. The lines sit 2px either side of the
-    // nav so a stop resting under it, give or take a rounding pixel, counts.
-    let armed = false;
+    // Mandatory snapping only from the photo stop to just before the scene's
+    // end. The line sits 2px down so a stop resting right under the nav,
+    // give or take a rounding pixel, counts as reached.
+    let started = false;
     let ended = false;
-    const snap = () => root.toggleAttribute('data-hero-snap', armed && !ended);
-    watchLine(0, [armCue], (_cue, below) => { if (!below) { armed = true; snap(); } });
-    watchLine(-2, [firstStop], (_stop, below) => { if (below) { armed = false; snap(); } });
-    watchLine(2, [sceneEnd], (_stop, below) => { ended = !below; snap(); });
+    watchLine(2, [firstStop, sceneEnd], (marker, below) => {
+      if (marker === firstStop) started = !below;
+      else ended = !below;
+      root.toggleAttribute('data-hero-snap', started && !ended);
+    });
   }
 </script>
 
@@ -158,7 +153,6 @@ import { hero } from '../../data/home';
   html[data-js] .hero-stop-exit { top: calc(2 * var(--stage-h)); }
   html[data-js] .hero-cue { top: 0; height: calc(var(--stage-h) * 0.2); }
   html[data-js] .hero-cue-returning { height: calc(var(--stage-h) * 0.8); }
-  html[data-js] .hero-cue-arm { height: calc(var(--stage-h) * 0.1); }
 
   /* clip: whatever is tossed must never widen the page. */
   html[data-js] .hero-stage { position: sticky; top: var(--nav-h); height: var(--stage-h); overflow: clip; }
