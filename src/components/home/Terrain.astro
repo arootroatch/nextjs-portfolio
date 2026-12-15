@@ -1,0 +1,121 @@
+---
+/*
+ * The fixed backdrop behind the home page: Alex's photo, which fades into
+ * the magenta tint as the visitor scrolls, and a contour map of the real
+ * terrain between Nashville and the Cumberland Plateau (USGS-derived, see
+ * scripts/generate-contours.mjs).
+ *
+ * Without JavaScript the map simply sits fully drawn behind the content.
+ * With it, src/scripts/terrain.ts fades the photo, draws contour levels as
+ * the About story climbs, and pans between towns.
+ */
+import contours from '../../data/contours.json';
+
+const { width, height, levels, towns } = contours;
+const maxFt = levels[levels.length - 1].ft;
+---
+
+<div class="terrain" aria-hidden="true" data-terrain>
+  <div class="terrain-photo"></div>
+  <div class="terrain-tint"></div>
+  <svg
+    class="terrain-map"
+    viewBox={`0 0 ${width} ${height}`}
+    preserveAspectRatio="xMinYMin meet"
+    data-terrain-map
+    data-width={width}
+    data-height={height}
+  >
+    {levels.map((level) => (
+      <path
+        class="contour"
+        d={level.d}
+        pathLength="1"
+        data-ft={level.ft}
+        style={`--k: ${(level.ft - 400) / (maxFt - 400)}`}
+      />
+    ))}
+    {towns.map((town) => (
+      <g class="town" data-ft={town.ft} data-town={town.name} data-x={town.x} data-y={town.y}>
+        <circle cx={town.x} cy={town.y} r="1.6" />
+        <circle class="town-ring" cx={town.x} cy={town.y} r="4" />
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .terrain { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
+  .terrain-photo, .terrain-tint { position: absolute; inset: 0; }
+  .terrain-photo {
+    background: url('/hero-2000.webp') center 38% / cover no-repeat;
+    will-change: opacity;
+  }
+  /* Darken the lower half so the hero copy reads over the grass. */
+  .terrain-photo::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgb(18 1 14 / 0.88) 0%, rgb(18 1 14 / 0.45) 38%, transparent 65%);
+  }
+  @media (min-width: 48rem) {
+    .terrain-photo::after {
+      background:
+        linear-gradient(to right, rgb(18 1 14 / 0.7) 0%, rgb(18 1 14 / 0.35) 38%, transparent 58%),
+        linear-gradient(to top, rgb(18 1 14 / 0.7) 0%, transparent 45%);
+    }
+  }
+  @media (max-width: 48rem) {
+    .terrain-photo { background-image: url('/hero-1100.webp'); }
+  }
+  /* No JS: nothing can fade the fixed photo, so it steps aside and the hero
+     section carries the photo itself (see Hero.astro). */
+  html:not([data-js]) .terrain-photo { display: none; }
+  html:not([data-js]) .terrain-tint { opacity: 1; }
+  .terrain-tint {
+    opacity: 0;
+    background: radial-gradient(ellipse at 50% 30%, var(--plum-700) 0%, var(--plum-900) 60%, var(--plum-950) 100%);
+    will-change: opacity;
+  }
+  :global(:root[data-theme='light']) .terrain-tint {
+    background: radial-gradient(ellipse at 50% 30%, #f6dcee 0%, var(--paper) 65%);
+  }
+
+  .terrain-map {
+    position: absolute; top: 0; left: 0;
+    height: max(115lvh, 100vw * 256 / 597);
+    width: auto;
+    aspect-ratio: 597 / 256;
+    max-width: none;
+    opacity: 0;
+    /* No-JS / pre-JS: centered on the Highland Rim. */
+    transform: translate3d(calc(50vw - 55%), calc(50lvh - 55%), 0);
+    will-change: transform, opacity;
+  }
+  html:not([data-js]) .terrain-map { opacity: 0.32; }
+
+  .contour {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: calc(0.35 + var(--k) * 0.65);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  /* With JS, levels start undrawn; terrain.ts marks them on as you climb. */
+  html[data-js] .contour { stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s var(--ease-out); }
+  html[data-js] .contour.is-on { stroke-dashoffset: 0; }
+
+  /* Markers only: the Journey readout names the place, so labels here would
+     just collide with the story text. */
+  .town { fill: var(--text); }
+  .town-ring { fill: none; stroke: var(--accent); stroke-width: 0.5; }
+  html[data-js] .town { opacity: 0; transition: opacity 0.8s ease 1s; }
+  html[data-js] .town.is-on { opacity: 1; }
+
+  /* Reduced motion: no drawing strokes, levels fade in instead. */
+  @media (prefers-reduced-motion: reduce) {
+    html[data-js] .contour { stroke-dashoffset: 0; opacity: 0; transition: opacity 0.6s ease; }
+    html[data-js] .contour.is-on { opacity: calc(0.35 + var(--k) * 0.65); }
+    html[data-js] .town { transition-delay: 0s; }
+  }
+</style>

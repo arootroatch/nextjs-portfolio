@@ -1,0 +1,115 @@
+---
+/*
+ * About, as a normal scrolling article. Each stop is a step up the map:
+ * the sticky readout and the contour backdrop follow along (terrain.ts).
+ * The old site's scroll-jacked illustrations return as quiet side art that
+ * slides in with each stop.
+ */
+import { journey } from '../../data/home';
+import { inline } from '../../lib/inline';
+
+const first = journey.stops[0];
+---
+
+<section id="about" class="journey" aria-labelledby="journey-heading">
+  <div class="wrap journey-grid">
+    <div class="journey-aside">
+      <div class="readout" aria-hidden="true">
+        <p class="readout-label">Elevation</p>
+        <p class="readout-value"><span data-readout-ft>{first.ft.toLocaleString('en-US')}</span><small> ft</small></p>
+        <p class="readout-place" data-readout-place>{first.place}</p>
+      </div>
+    </div>
+
+    <div class="journey-story">
+      <header class="journey-header">
+        <p class="kicker">{journey.kicker}</p>
+        <h2 id="journey-heading">{journey.heading}</h2>
+      </header>
+
+      {journey.stops.map((stop, i) => (
+        <article
+          class="stop"
+          data-stop
+          data-ft={stop.ft}
+          data-route={stop.route}
+          data-place={stop.place}
+        >
+          <p class="stop-meta">
+            <span class="stop-place">{stop.place}</span>
+            <span class="stop-ft">{stop.ft.toLocaleString('en-US')} ft</span>
+          </p>
+          <p class="stop-body" set:html={inline(stop.body)} />
+          <img class={`stop-art ${i % 2 ? 'from-left' : 'from-right'}`} src={stop.illustration} alt="" loading="lazy" decoding="async" />
+        </article>
+      ))}
+    </div>
+  </div>
+  <span data-journey-end></span>
+</section>
+
+<style>
+  .journey { padding-block: var(--space-2xl); position: relative; }
+  .journey-grid { display: grid; gap: var(--space-l); }
+  .journey-header { display: grid; gap: var(--space-s); margin-bottom: var(--space-xl); }
+  .journey-header h2 { font-size: var(--step-4); max-width: 16ch; }
+
+  .journey-aside { position: sticky; top: var(--nav-h); z-index: 2; }
+  .readout {
+    display: flex; align-items: baseline; gap: var(--space-s);
+    padding: var(--space-xs) var(--space-s);
+    margin-inline: -0.25rem;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-family: var(--font-tech);
+  }
+  .readout-label { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
+  .readout-value { font-size: var(--step-2); color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+  .readout-value small { font-size: 0.5em; color: var(--text-muted); }
+  .readout-place { margin-left: auto; color: var(--text); font-size: var(--step--1); text-align: right; }
+
+  .stop {
+    position: relative;
+    display: grid; gap: var(--space-s);
+    padding-block: var(--space-xl);
+    border-top: 1px solid var(--rule);
+    max-width: 38rem;
+  }
+  .stop-meta { display: flex; justify-content: space-between; gap: var(--space-s); font-family: var(--font-tech); font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; }
+  .stop-place { color: var(--accent); }
+  .stop-ft { color: var(--text-muted); }
+  .stop-body { font-size: var(--step-1); line-height: 1.6; }
+  .stop-body :global(em) { font-style: normal; color: var(--accent-strong); }
+  .stop-art {
+    position: absolute; z-index: -1; top: 50%;
+    width: min(46vw, 22rem); height: auto;
+    opacity: 0.08;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  :global(:root:not([data-theme='light'])) .stop-art { filter: invert(1); }
+  .stop-art.from-right { right: -12%; }
+  .stop-art.from-left { right: -12%; }
+  html[data-js] .stop-art { transition: opacity 0.9s ease, transform 1.1s var(--ease-out); opacity: 0; transform: translateX(3rem); }
+  html[data-js] .stop.is-active .stop-art { opacity: 0.1; transform: none; }
+  html[data-js] .stop .stop-body { transition: opacity 0.6s ease; opacity: 0.55; }
+  html[data-js] .stop.is-active .stop-body { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-js] .stop-art { transform: none; }
+  }
+
+  @media (min-width: 60rem) {
+    .journey-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
+    .journey-story { grid-column: 2; grid-row: 1; }
+    .journey-aside { grid-column: 1; grid-row: 1; top: calc(var(--nav-h) + 30vh); align-self: start; }
+    .readout { flex-direction: column; align-items: flex-start; gap: var(--space-2xs); padding: var(--space-m); width: fit-content; min-width: 16rem; }
+    .readout-value { font-size: var(--step-4); }
+    .readout-place { margin-left: 0; text-align: left; font-size: var(--step-0); }
+    .stop-art.from-left { right: auto; left: -60%; }
+    html[data-js] .stop-art.from-left { transform: translateX(-3rem); }
+    html[data-js] .stop.is-active .stop-art.from-left { transform: none; }
+  }
+</style>

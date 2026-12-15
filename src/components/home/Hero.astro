@@ -1,0 +1,64 @@
+---
+import { hero } from '../../data/home';
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-inner wrap">
+    <p class="kicker hero-kicker">{hero.kicker}</p>
+    <h1 id="hero-heading">{hero.heading}</h1>
+    <p class="hero-lede">{hero.lede}</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#contact">Start a project</a>
+      <a class="button button-ghost hero-ghost" href="#build">See what I build</a>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#build" aria-label="Scroll to what I build"><span></span></a>
+</section>
+
+<style>
+  .hero {
+    /* The photo lives in the fixed Terrain layer; this is a transparent window onto it. */
+    min-height: calc(100svh - var(--nav-h));
+    display: grid;
+    align-items: end;
+    padding-bottom: clamp(3rem, 8vh, 6rem);
+    position: relative;
+    color: #fbf1f7;
+  }
+  html:not([data-js]) .hero {
+    background:
+      linear-gradient(to top, rgb(18 1 14 / 0.88) 0%, rgb(18 1 14 / 0.4) 45%, transparent 70%),
+      url('/hero-1100.webp') center 38% / cover no-repeat;
+  }
+  .hero-inner { display: grid; gap: var(--space-s); }
+  .hero-kicker { color: var(--magenta-300); text-shadow: 0 1px 12px rgb(18 1 14 / 0.9); }
+  .hero h1 {
+    font-size: var(--step-5);
+    max-width: 17ch;
+    font-weight: 600;
+    text-shadow: 0 2px 30px rgb(18 1 14 / 0.5);
+  }
+  .hero-lede { max-width: 52ch; font-size: var(--step-1); color: #ecdbe6; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
+  .hero-ghost { color: #fbf1f7; border-color: rgb(255 255 255 / 0.3); background: rgb(255 255 255 / 0.08); backdrop-filter: blur(6px); }
+  .hero-ghost:hover { color: #fff; border-color: #fff; }
+  .hero-scroll {
+    position: absolute; left: 50%; bottom: 1.25rem; translate: -50% 0;
+    width: 1.5rem; height: 2.4rem; border: 1.5px solid rgb(255 255 255 / 0.5); border-radius: 1rem;
+    display: none;
+  }
+  .hero-scroll span { position: absolute; left: 50%; top: 0.45rem; width: 3px; height: 0.5rem; translate: -50% 0; border-radius: 2px; background: #fff; }
+  @media (min-width: 48rem) { .hero-scroll { display: block; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-scroll span { animation: nudge 2.2s ease-in-out infinite; }
+    @keyframes nudge { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(0.7rem); opacity: 0; } }
+  }
+  @media (max-width: 47.99rem) {
+    .hero h1 { max-width: 14ch; }
+  }
+  /* Wide screens: keep the copy in the left column, clear of Alex's face. */
+  @media (min-width: 48rem) {
+    .hero h1 { font-size: clamp(2.6rem, 1rem + 3.6vw, 4.6rem); max-width: 12.5ch; }
+    .hero-lede { max-width: 40ch; }
+  }
+</style>

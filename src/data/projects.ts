@@ -1,60 +1,50 @@
-export enum ImagePlacement {
-  Right = "right",
-  Left = "left",
-}
+// Selected work shown on the home page. Content is a placeholder carried
+// over from the old portfolio; swap in client projects as they ship.
+export type Project = {
+  title: string;
+  description: string;
+  tags: string[];
+  image: string;
+  links: { label: string; href: string }[];
+};
 
-export const projectsData = [
-  {
-    title: "Clean Coders' Odyssey",
-    description: "An interactive online learning platform for developers with integrated CLI test-runner and real-time chat. I was project lead and also created video content.",
-    tags: ["Clojure", "WebSockets", "TDD", "Datomic"],
-    imageUrl: "/odyssey-screenshot.png",
-    url: undefined,
-    githubUrl: undefined,
-    videoUrl: "https://youtu.be/fFAGSLOcbxk",
-    imagePlacement: ImagePlacement.Right,
-  },
-  {
-    title: "Full Stack Tic-Tac-Toe",
-    description: "Postgres or EDN database? Terminal, desktop, or web? Easy, medium, or hard? 3x3, 4x4, or 3x3x3? It's the most fully-architected Tic-Tac-Toe you've ever seen.",
-    tags: ["Clojure", "Speclj", "TDD", "SQL"],
-    imageUrl: "/ticTacToe.png",
-    url: "https://tic-tac-toe-clojure.vercel.app/",
-    githubUrl: "https://github.com/arootroatch/tic-tac-toe-clojure",
-    videoUrl: undefined,
-    imagePlacement: ImagePlacement.Right,
-  },
+export const projects: Project[] = [
   {
     title: "Gift Exchange Generator",
     description:
-      "Secret Santa for the digital age. Framework-free; I built my own state-centered, event-driven architecture. 46,000+ organic users and over 70,000 gift exchange participants to date.",
-    tags: ["JS", "MongoDB", "PostMark", "Serverless", "Vitest"],
-    imageUrl: "/GiftExchange.png",
-    url: "https://giftexchangegenerator.netlify.app/",
-    githubUrl: "https://github.com/arootroatch/ChristmasGiftExchange",
-    videoUrl: undefined,
-    imagePlacement: ImagePlacement.Right,
+      "Secret Santa for the digital age, built framework-free on my own event-driven architecture. 46,000+ organic users and over 70,000 gift exchange participants to date.",
+    tags: ["JavaScript", "MongoDB", "Netlify"],
+    image: "/GiftExchange.png",
+    links: [
+      { label: "Visit site", href: "https://giftexchangegenerator.netlify.app/" },
+      { label: "Code", href: "https://github.com/arootroatch/ChristmasGiftExchange" },
+    ],
   },
   {
-    title: "Java HTTP Server",
+    title: "Clean Coders' Odyssey",
     description:
-      "A multi-threaded HTTP Server written with no external dependencies. Includes session management, static file serving, and multipart file uploads. Routes can be added extensibly.",
-    tags: ["Java", "JUnit"],
-    imageUrl: "/httpServer.png",
-    url: undefined,
-    githubUrl: "https://github.com/arootroatch/http-server-java",
-    videoUrl: undefined,
-    imagePlacement: ImagePlacement.Right,
+      "An interactive online learning platform for developers with an integrated CLI test runner and real-time chat. I led the project and created video content.",
+    tags: ["Clojure", "ClojureScript", "Datomic"],
+    image: "/odyssey-screenshot.png",
+    links: [{ label: "Watch demo", href: "https://youtu.be/fFAGSLOcbxk" }],
   },
   {
     title: "Sound Roots Productions",
     description:
-      "Website for my production company. Includes engaging scrolling effects and a custom scrollbar that resembles an audio console fader.",
-    tags: ["JavaScript", "lax.js", "Netlify"],
-    imageUrl: "/Sound Roots Shorter.gif",
-    url: "https://www.soundrootsproductions.com/",
-    githubUrl: undefined,
-    videoUrl: undefined,
-    imagePlacement: ImagePlacement.Left,
+      "The website for my own production company, with a custom scrollbar that looks like an audio console fader.",
+    tags: ["JavaScript", "Netlify"],
+    image: "/sound-roots.gif",
+    links: [{ label: "Visit site", href: "https://www.soundrootsproductions.com/" }],
   },
-] as const;
+  {
+    title: "Full Stack Tic-Tac-Toe",
+    description:
+      "Postgres or EDN database? Terminal, desktop, or web? 3x3, 4x4, or 3x3x3? The most fully-architected Tic-Tac-Toe you've ever seen.",
+    tags: ["Clojure", "SQL"],
+    image: "/ticTacToe.png",
+    links: [
+      { label: "Play it", href: "https://tic-tac-toe-clojure.vercel.app/" },
+      { label: "Code", href: "https://github.com/arootroatch/tic-tac-toe-clojure" },
+    ],
+  },
+];
