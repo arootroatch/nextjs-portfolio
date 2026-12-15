@@ -14,6 +14,24 @@ const stageHeight = (page: Page) =>
   page.locator('.hero-stage').evaluate((el) => Math.round(el.getBoundingClientRect().height));
 const captionOpacity = (page: Page) =>
   page.locator('.hero-name').evaluate((el) => Number(getComputedStyle(el).opacity));
+const tintOpacity = (page: Page) =>
+  page.locator('.terrain-tint').evaluate((el) => Number(getComputedStyle(el).opacity));
+// Counts transform transitions started on the caption, i.e. throws begun.
+const countThrows = (page: Page) =>
+  page.evaluate(() => {
+    const w = window as unknown as { throws: number };
+    w.throws = 0;
+    document.querySelector('.hero-name')!.addEventListener('transitionrun', (e) => {
+      if ((e as TransitionEvent).propertyName === 'transform') w.throws++;
+    });
+  });
+const throws = (page: Page) => page.evaluate(() => (window as unknown as { throws: number }).throws);
+// Holds the page anywhere, with snapping overridden, to inspect a moment mid-swipe.
+const holdAt = (page: Page, y: number) =>
+  page.evaluate((top) => {
+    document.documentElement.style.scrollSnapType = 'none';
+    window.scrollTo({ top, behavior: 'instant' });
+  }, y);
 const pitchOpacity = (page: Page) =>
   page.locator('.hero-pitch').evaluate((el) => Number(getComputedStyle(el).opacity));
 
@@ -72,6 +90,52 @@ test.describe('hero scene', () => {
     await open(page);
     await wheel(page, 0.35);
     await expectSettledConsistently(page);
+  });
+
+  test('heading for the pitch tints the photo at once but holds the throw until landing', async ({ page }) => {
+    await open(page);
+    await countThrows(page);
+    const h = await stageHeight(page);
+    // Partway there: the tint is on its way, the caption hasn't moved.
+    await holdAt(page, Math.round(h * 0.6));
+    await expect.poll(() => stage(page)).toBe('leaving');
+    await expect.poll(() => tintOpacity(page)).toBeGreaterThan(0.5);
+    await expect(page.locator('.hero-name')).toHaveCSS('transform', 'none');
+    expect(await captionOpacity(page)).toBe(1);
+    expect(await pitchOpacity(page)).toBe(0);
+    expect(await throws(page)).toBe(0);
+    // Landed: now the throw plays, and the pitch follows it in.
+    await holdAt(page, h);
+    await expect.poll(() => stage(page)).toBe('pitch');
+    await expect.poll(() => throws(page)).toBe(1);
+    await expect.poll(() => captionOpacity(page)).toBe(0);
+    await expect.poll(() => pitchOpacity(page)).toBe(1);
+  });
+
+  test('snapping back before landing never starts the throw', async ({ page }) => {
+    await open(page);
+    await countThrows(page);
+    // Held there rather than scrolled: Safari's engine would carry a short
+    // scroll on to the pitch instead of springing back.
+    const h = await stageHeight(page);
+    await holdAt(page, Math.round(h * 0.35));
+    await expect.poll(() => stage(page)).toBe('leaving');
+    await holdAt(page, 0);
+    await expect.poll(() => stage(page)).toBe('photo');
+    await page.waitForTimeout(500);
+    expect(await throws(page)).toBe(0);
+    await expect.poll(() => tintOpacity(page)).toBe(0);
+  });
+
+  test('a bounce past the pitch and back keeps the pitch showing', async ({ page }) => {
+    await open(page);
+    const h = await stageHeight(page);
+    await holdAt(page, h);
+    await expect.poll(() => stage(page)).toBe('pitch');
+    await holdAt(page, Math.round(h * 1.5));
+    await holdAt(page, h);
+    await page.waitForTimeout(300);
+    expect(await stage(page)).toBe('pitch');
   });
 
   test('a hesitant scroll back up from the pitch leaves the pitch showing', async ({ page }) => {

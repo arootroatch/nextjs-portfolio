@@ -85,16 +85,16 @@ const maxFt = levels[levels.length - 1].ft;
 
   /*
    * The opening scene (Hero.astro sets html[data-hero]). At the photo stop
-   * the photo shows and the map waits; at the pitch stop the photo falls
-   * away under the tint and the map surfaces. No JS: no photo here at all
+   * the photo shows and the map waits. Once the visitor heads for the pitch
+   * the photo falls away under the tint, and on landing the map surfaces. No JS: no photo here at all
    * (the hero carries its own), tint and map simply shown.
    */
   html:not([data-js]) .terrain-photo { display: none; }
   html[data-js] .terrain-photo { transition: opacity 0.9s ease 0.15s; }
   html[data-js] .terrain-tint { opacity: 0; transition: opacity 0.9s ease 0.15s; }
   html[data-js] .terrain-map { opacity: 0; }
-  html[data-js][data-hero='pitch'] .terrain-photo { opacity: 0; transition-delay: 0s; }
-  html[data-js][data-hero='pitch'] .terrain-tint { opacity: 1; transition-delay: 0s; }
+  html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .terrain-photo { opacity: 0; transition-delay: 0s; }
+  html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .terrain-tint { opacity: 1; transition-delay: 0s; }
   html[data-js][data-hero='pitch'] .terrain-map { opacity: var(--map-o); }
   /* While panning with reduced motion, the map dips out instead of travelling. */
   html[data-js][data-hero='pitch'] .terrain-map.is-hopping { opacity: 0; }

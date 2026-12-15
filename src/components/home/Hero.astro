@@ -6,9 +6,15 @@ import { hero } from '../../data/home';
   A two-stop opening scene.
 
   Stop 1, "photo": Alex's photo (in the fixed Terrain layer) with a short
-  caption along the bottom. Stop 2, "pitch": the caption is tossed away,
-  the magenta tint covers the photo, and the pitch fades in where it sits.
-  Then the page scrolls normally.
+  caption along the bottom. Stop 2, "pitch": the caption is tossed away and
+  the pitch fades in where it sits. Then the page scrolls normally.
+
+  Going down it plays in two steps. As soon as the visitor heads for the
+  pitch ("leaving"), the magenta tint starts to cover the photo, so the
+  swipe gets an answer. The throw waits until the page has landed on the
+  pitch, so it always plays out whole on a still screen; while the page is
+  still gliding (or bouncing past the stop) the caption would be carried
+  off early. Coming back up, the photo returns as soon as they head back.
 
   The scene is two stage-heights tall with a sticky stage. Invisible stops
   are the snap points; mandatory snapping is on only while the visitor is
@@ -57,20 +63,25 @@ import { hero } from '../../data/home';
    * is no scroll listener and no position bookkeeping.
    *
    * Two cues end 20% and 80% of the way down the scene. Whichever cue crossed
-   * the line last, in either direction, decides the stage: leaving the photo,
-   * the short cue goes above the line (pitch); snapped back, it comes below
-   * again (photo). Observing also reports every marker's current side right
+   * the line last, in either direction, says which way the visitor is
+   * heading: leaving the photo, the short cue goes above the line; snapped
+   * back, it comes below again. Heading for the pitch is "leaving" until
+   * the pitch stop reaches the line, then "pitch", which holds until they
+   * head back. Observing also reports every marker's current side right
    * away, so a fresh load or a restored tab starts in the right stage.
    */
   const root = document.documentElement;
   const stage = document.querySelector<HTMLElement>('.hero-stage');
   const firstStop = document.querySelector<HTMLElement>('.hero-stop-photo');
+  const pitchStop = document.querySelector<HTMLElement>('.hero-stop-pitch');
   const sceneEnd = document.querySelector<HTMLElement>('.hero-stop-exit');
   const cues = [...document.querySelectorAll<HTMLElement>('[data-hero-cue]')];
 
-  if (stage && firstStop && sceneEnd) {
-    const setStage = (pitch: boolean) => {
-      const next = pitch ? 'pitch' : 'photo';
+  if (stage && firstStop && pitchStop && sceneEnd) {
+    let heading = false; // toward the pitch
+    let landed = false; // on (or past) the pitch since heading there
+    const update = () => {
+      const next = !heading ? 'photo' : landed ? 'pitch' : 'leaving';
       if (root.dataset.hero === next) return;
       root.dataset.hero = next;
       document.dispatchEvent(new CustomEvent('hero:stage', { detail: next }));
@@ -87,7 +98,16 @@ import { hero } from '../../data/home';
       markers.forEach((marker) => observer.observe(marker));
     };
 
-    watchLine(0, cues, (_cue, below) => setStage(!below));
+    watchLine(0, cues, (_cue, below) => {
+      heading = !below;
+      if (!heading) landed = false;
+      update();
+    });
+    // Landed: the pitch stop has reached the line (2px of slack for rounding).
+    watchLine(2, [pitchStop], (_stop, below) => {
+      if (!below) landed = true;
+      update();
+    });
 
     // Mandatory snapping only from the photo stop to just before the scene's
     // end. The line sits 2px down so a stop resting right under the nav,
@@ -177,8 +197,8 @@ import { hero } from '../../data/home';
       transform 1s cubic-bezier(0.3, 0.1, 0.3, 1) calc(var(--i, 0) * 0.07s),
       opacity 0.45s cubic-bezier(0.4, 0, 1, 1) calc(0.45s + var(--i, 0) * 0.07s);
   }
-  html[data-js][data-hero='pitch'] .hero-scroll { opacity: 0; transition: opacity 0.2s; }
-  html[data-js][data-hero='pitch'] .hero-photo-screen { pointer-events: none; }
+  html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .hero-scroll { opacity: 0; transition: opacity 0.2s; }
+  html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .hero-photo-screen { pointer-events: none; }
 
   /* The pitch fades in where it sits, once the tint has covered the photo. */
   html[data-js] .hero-pitch { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
