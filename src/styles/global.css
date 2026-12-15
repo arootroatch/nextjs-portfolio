@@ -10,6 +10,7 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource/architects-daughter';
+@import '@fontsource/syne-mono';
 
 :root {
   --plum-950: #12010e;
@@ -29,7 +30,8 @@
 
   --font-display: 'Fraunces Variable', Georgia, serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace; /* code */
+  --font-tech: 'Syne Mono', ui-monospace, monospace; /* labels, readouts, blog headings */
   --font-hand: 'Architects Daughter', 'Comic Sans MS', cursive;
 
   /* Fluid type and space scales. */
@@ -128,7 +130,7 @@ a:hover { color: var(--accent-strong); }
 .skip-link:focus { top: 1rem; }
 
 .kicker {
-  font-family: var(--font-mono);
+  font-family: var(--font-tech);
   font-size: var(--step--1);
   letter-spacing: 0.14em;
   text-transform: uppercase;
