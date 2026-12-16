@@ -29,8 +29,10 @@ import { contact } from '../../data/home';
 </section>
 
 <script>
-  // Load hCaptcha only when the form gets close, so it costs nothing for
-  // visitors who never scroll this far.
+  // Load hCaptcha only once the form is on screen and the visitor has
+  // stopped scrolling (or reaches for the form), so it costs nothing for
+  // visitors who never get this far, and its ~100ms of script never lands
+  // mid-scroll.
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const status = document.querySelector<HTMLElement>('[data-contact-status]');
   if (form && status) {
@@ -45,9 +47,16 @@ import { contact } from '../../data/home';
       s.async = true;
       document.head.append(s);
     };
+    let settle = 0;
+    const whenStill = () => { clearTimeout(settle); settle = window.setTimeout(load, 400); };
     new IntersectionObserver((entries, io) => {
-      if (entries.some((e) => e.isIntersecting)) { load(); io.disconnect(); }
-    }, { rootMargin: '600px 0px' }).observe(form);
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      whenStill();
+      addEventListener('scroll', () => { if (!loaded) whenStill(); }, { passive: true });
+    }).observe(form);
+    form.addEventListener('focusin', load, { once: true });
+    form.addEventListener('pointerover', load, { once: true });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
