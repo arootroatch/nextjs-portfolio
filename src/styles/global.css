@@ -154,7 +154,7 @@ a:hover { color: var(--accent-strong); }
   .button:hover { transform: translateY(-2px); }
 }
 
-/* Tag chip with an optional technology logo; shared by home and blog. */
+/* Tag chip, shared by home and blog. */
 .tag {
   display: inline-flex; align-items: center; gap: 0.4em;
   padding: 0.2em 0.65em;
@@ -166,7 +166,6 @@ a:hover { color: var(--accent-strong); }
   white-space: nowrap;
   text-decoration: none;
 }
-.tag svg { width: 1em; height: 1em; fill: currentColor; flex: none; }
 a.tag:hover, .tag[aria-pressed='true'] { border-color: var(--accent); color: var(--text); }
 
 /* Reveal-on-scroll: content is visible by default (no JS, reduced motion). */

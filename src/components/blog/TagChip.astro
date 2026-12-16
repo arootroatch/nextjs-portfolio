@@ -1,10 +1,9 @@
 ---
 /*
- * A filter chip: the shared .tag look (with logo) plus a post count. It is a
+ * A filter chip: the shared .tag look plus a post count. It is a
  * plain link to the tag's static page; on /blog a script intercepts the click
  * and filters in place instead.
  */
-import { techIcon } from '../../lib/tech';
 
 interface Props {
   name: string;
@@ -15,11 +14,9 @@ interface Props {
   hidden?: boolean;
 }
 const { name, href, count, current = false, all = false, hidden = false } = Astro.props;
-const icon = techIcon(name);
 ---
 
 <a class="tag chip" href={href} aria-current={current ? 'true' : undefined} data-tag-all={all ? '' : undefined} data-name={name} hidden={hidden}>
-  {icon && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} /></svg>}
   {name}
   {count != null && <span class="chip-count" data-count>{count}</span>}
 </a>
@@ -28,7 +25,7 @@ const icon = techIcon(name);
   .chip[hidden] { display: none; }
   /* flex: none: Safari otherwise shrinks chips in the phone's one-line scroll
      row and clips the count against the right edge. */
-  .chip { flex: none; padding: 0.3em 0.9em 0.3em 0.75em; transition: border-color 0.2s, color 0.2s, background-color 0.2s; }
+  .chip { flex: none; padding: 0.3em 0.9em; transition: border-color 0.2s, color 0.2s, background-color 0.2s; }
   .chip-count { font-family: var(--font-tech); font-size: 0.85em; opacity: 0.7; }
   .chip[aria-current] { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 14%, transparent); }
   .chip:hover { border-color: var(--accent); color: var(--text); }
