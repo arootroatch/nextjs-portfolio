@@ -90,38 +90,42 @@ export const process = {
   verse: { text: 'And whatsoever ye do, do it heartily, as to the Lord, and not unto men.', ref: 'Colossians 3:23' },
 };
 
-// The About story climbs from Nashville to the Cumberland Plateau. Each stop
-// carries its elevation and how far along the Nashville → Crossville route
-// (0..1) the contour map should pan to while it's being read.
+// The About story: three chapters of work in Nashville, then the one real
+// move, up to the Cumberland Plateau. Each stop names where Alex was (and its
+// elevation) and the towns the contour map should frame while it's read.
 export const journey = {
   kicker: 'About me',
   heading: 'From the Nashville basin to the Cumberland Plateau.',
   stops: [
     {
+      chapter: 'Audio engineer',
       place: 'Nashville',
       ft: 476,
-      route: 0,
+      focus: ['Nashville'],
       body:
         'For ten years I was a professional audio engineer in Nashville: local venues, commercial studios, *arena tours*. Building a sound system for 20,000 people teaches you that the details nobody notices are exactly the ones that make the night work.',
     },
     {
-      place: 'Running my own shop',
-      ft: 700,
-      route: 0.25,
+      chapter: 'Running my own shop',
+      place: 'Nashville',
+      ft: 476,
+      focus: ['Nashville'],
       body:
         'In 2019 I started Sound Roots Productions, supplying audio and lighting crews to venues across three cities. I ran all of it: hiring, scheduling, payroll, invoicing. I built my own web apps and spreadsheet automations to keep it running and they saved real money every year. I know what it’s like to run a business on *too many tools that don’t talk to each other*.',
     },
     {
-      place: 'Highland Rim',
-      ft: 1000,
-      route: 0.73,
+      chapter: 'All-in on software',
+      place: 'Nashville',
+      ft: 476,
+      focus: ['Nashville'],
       body:
         'Then I went all-in on software. I trained as a software craftsman at Clean Coders, a bespoke development firm, and was promoted to senior engineer within six months, leading client work in payroll, accounting, drone traffic management, e-commerce, and online education. I rebuilt a stalled commerce backend *in three weeks* and wrote a library that made an app *six times faster*.',
     },
     {
+      chapter: 'Home',
       place: 'Cumberland Plateau',
       ft: 1852,
-      route: 1,
+      focus: ['Cookeville', 'Crossville'],
       body:
         'Now I live on a homestead in the Tennessee countryside, where I serve at my local church, play classical guitar, and build software for the businesses around me the way a good carpenter builds a cabinet: *measured, fitted, and made to last*.',
     },

@@ -1,7 +1,8 @@
 ---
 /*
- * About, as a normal scrolling article. Each stop is a step up the map:
- * the sticky readout and the contour backdrop follow along (terrain.ts).
+ * About, as a normal scrolling article. The sticky readout shows where Alex
+ * was for each stop, and the contour backdrop frames that place beside it
+ * (terrain.ts): Nashville for three chapters, then the climb to the plateau.
  */
 import { journey } from '../../data/home';
 import { inline } from '../../lib/inline';
@@ -16,7 +17,7 @@ const first = journey.stops[0];
       <h2 id="journey-heading">{journey.heading}</h2>
     </header>
 
-    <div class="journey-aside">
+    <div class="journey-aside" data-map-anchor>
       <div class="readout" aria-hidden="true">
         <p class="readout-label">Elevation</p>
         <p class="readout-value"><span data-readout-ft>{first.ft.toLocaleString('en-US')}</span><small> ft</small></p>
@@ -30,19 +31,18 @@ const first = journey.stops[0];
           class="stop"
           data-stop
           data-ft={stop.ft}
-          data-route={stop.route}
+          data-focus={stop.focus.join(',')}
           data-place={stop.place}
         >
           <p class="stop-meta">
-            <span class="stop-place">{stop.place}</span>
-            <span class="stop-ft">{stop.ft.toLocaleString('en-US')} ft</span>
+            <span class="stop-chapter">{stop.chapter}</span>
+            <span class="stop-ft">{stop.place} · {stop.ft.toLocaleString('en-US')} ft</span>
           </p>
           <p class="stop-body" set:html={inline(stop.body)} />
         </article>
       ))}
     </div>
   </div>
-  <span data-journey-end></span>
 </section>
 
 <style>
@@ -80,7 +80,8 @@ const first = journey.stops[0];
     max-width: 38rem;
   }
   .stop-meta { display: flex; justify-content: space-between; gap: var(--space-s); font-family: var(--font-tech); font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; }
-  .stop-place { color: var(--accent); }
+  .stop-chapter { color: var(--accent); }
+  .stop-ft { text-align: right; }
   .stop-ft { color: var(--text-muted); }
   .stop-body { font-size: var(--step-1); line-height: 1.6; }
   .stop-body :global(em) { font-style: normal; color: var(--accent-strong); }
@@ -90,7 +91,9 @@ const first = journey.stops[0];
     .journey-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: var(--space-l); align-items: start; }
     .journey-header { grid-column: 2; grid-row: 1; padding-bottom: var(--space-xl); border-bottom: 0; }
     .journey-story { grid-column: 2; grid-row: 2; }
-    .journey-aside { grid-column: 1; grid-row: 1 / span 2; margin-top: 0; top: calc(var(--nav-h) + 30vh); align-self: start; }
+    /* High in its column: the contour map frames the place in the space
+       below it (terrain.ts). */
+    .journey-aside { grid-column: 1; grid-row: 1 / span 2; margin-top: 0; top: calc(var(--nav-h) + var(--space-l)); align-self: start; }
     .stop:first-child { border-top: 1px solid var(--rule); }
     .readout { flex-direction: column; align-items: flex-start; gap: var(--space-2xs); padding: var(--space-m); width: fit-content; min-width: 16rem; }
     .readout-value { font-size: var(--step-4); }

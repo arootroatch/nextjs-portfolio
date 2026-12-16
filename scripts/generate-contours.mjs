@@ -3,7 +3,7 @@ import { PNG } from 'pngjs';
 import { contours } from 'd3-contour';
 
 const [tileDir, out] = process.argv.slice(2);
-const Z = 10, X0 = 264, X1 = 270, Y0 = 400, Y1 = 402, T = 256;
+const Z = 10, X0 = 264, X1 = 272, Y0 = 400, Y1 = 402, T = 256;
 const W = (X1 - X0 + 1) * T, H = (Y1 - Y0 + 1) * T;
 const elev = new Float32Array(W * H);
 for (let tx = X0; tx <= X1; tx++) for (let ty = Y0; ty <= Y1; ty++) {

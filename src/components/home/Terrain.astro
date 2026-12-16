@@ -6,42 +6,52 @@
  * scripts/generate-contours.mjs).
  *
  * Without JavaScript the map simply sits fully drawn behind the content.
- * With it, src/scripts/terrain.ts fades the photo, draws contour levels as
- * the About story climbs, and pans between towns.
+ * With it, the photo gives way to the map when the opening scene reaches the
+ * pitch, and src/scripts/terrain.ts pans it to frame the town the
+ * About story is in.
+ *
+ * The map is always fully drawn. It is a large layer (well over a screen
+ * wide, at retina resolution), so anything that repaints it per frame, such
+ * as contour lines drawing themselves in, janks scrolling on slower
+ * machines. Only compositor work happens here: opacity and transform.
  */
 import contours from '../../data/contours.json';
 
 const { width, height, levels, towns } = contours;
 const maxFt = levels[levels.length - 1].ft;
+// Labels sit beside the dot; the easternmost town's goes on its west side,
+// so framed towns keep their names between them, inside the readout column.
+const eastmost = Math.max(...towns.map((t) => t.x));
+const labelLeft = (x: number) => x === eastmost;
 ---
 
 <div class="terrain" aria-hidden="true" data-terrain>
   <div class="terrain-photo"></div>
   <div class="terrain-tint"></div>
-  <svg
-    class="terrain-map"
-    viewBox={`0 0 ${width} ${height}`}
-    preserveAspectRatio="xMinYMin meet"
-    data-terrain-map
-    data-width={width}
-    data-height={height}
-  >
-    {levels.map((level) => (
-      <path
-        class="contour"
-        d={level.d}
-        pathLength="1"
-        data-ft={level.ft}
-        style={`--k: ${(level.ft - 400) / (maxFt - 400)}`}
-      />
-    ))}
-    {towns.map((town) => (
-      <g class="town" data-ft={town.ft} data-town={town.name} data-x={town.x} data-y={town.y}>
-        <circle cx={town.x} cy={town.y} r="1.6" />
-        <circle class="town-ring" cx={town.x} cy={town.y} r="4" />
-      </g>
-    ))}
-  </svg>
+  <div class="terrain-map" data-terrain-map data-height={height} style={`--map-ratio: ${width / height}`}>
+    <svg class="terrain-layer" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMinYMin meet">
+      {levels.map((level) => (
+        <path class="contour" d={level.d} style={`--k: ${(level.ft - 400) / (maxFt - 400)}`} />
+      ))}
+    </svg>
+    <!-- Towns in their own layer: their fades repaint only this small drawing,
+         never the contours. -->
+    <svg class="terrain-layer terrain-towns" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMinYMin meet">
+      {towns.map((town) => (
+        <g class="town" data-town={town.name} data-x={town.x} data-y={town.y}>
+          <circle cx={town.x} cy={town.y} r="1.6" />
+          <circle class="town-ring" cx={town.x} cy={town.y} r="4" />
+          <text
+            class="town-label"
+            x={labelLeft(town.x) ? town.x - 6 : town.x + 6}
+            y={town.y}
+            text-anchor={labelLeft(town.x) ? 'end' : 'start'}
+            dominant-baseline="central"
+          >{town.name}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
 </div>
 
 <style>
@@ -68,15 +78,15 @@ const maxFt = levels[levels.length - 1].ft;
   .terrain-map {
     --map-o: 0.36;
     position: absolute; top: 0; left: 0;
-    height: max(115lvh, 100vw * 256 / 597);
+    height: max(115lvh, 100vw / var(--map-ratio));
     width: auto;
-    aspect-ratio: 597 / 256;
+    aspect-ratio: var(--map-ratio);
     max-width: none;
     /* No-JS / pre-JS: centered on the Highland Rim. */
     transform: translate3d(calc(50vw - 55%), calc(50lvh - 55%), 0);
     opacity: var(--map-o);
     will-change: transform, opacity;
-    transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.9s ease;
+    transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease;
   }
   @media (prefers-reduced-motion: reduce) {
     .terrain-map { transition: opacity 0.35s ease; }
@@ -90,8 +100,8 @@ const maxFt = levels[levels.length - 1].ft;
    * (the hero carries its own), tint and map simply shown.
    */
   html:not([data-js]) .terrain-photo { display: none; }
-  html[data-js] .terrain-photo { transition: opacity 0.9s ease 0.15s; }
-  html[data-js] .terrain-tint { opacity: 0; transition: opacity 0.9s ease 0.15s; }
+  html[data-js] .terrain-photo { transition: opacity 0.6s ease 0.15s; }
+  html[data-js] .terrain-tint { opacity: 0; transition: opacity 0.6s ease 0.15s; }
   html[data-js] .terrain-map { opacity: 0; }
   html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .terrain-photo { opacity: 0; transition-delay: 0s; }
   html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .terrain-tint { opacity: 1; transition-delay: 0s; }
@@ -99,30 +109,30 @@ const maxFt = levels[levels.length - 1].ft;
   /* While panning with reduced motion, the map dips out instead of travelling. */
   html[data-js][data-hero='pitch'] .terrain-map.is-hopping { opacity: 0; }
 
+  .terrain-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .contour {
     fill: none;
     stroke: var(--line);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
     opacity: calc(0.35 + var(--k) * 0.65);
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
   }
-  /* With JS, levels start undrawn; terrain.ts marks them on as you climb. */
-  html[data-js] .contour { stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s var(--ease-out); }
-  html[data-js] .contour.is-on { stroke-dashoffset: 0; }
 
-  /* Markers only: the Journey readout names the place, so labels here would
-     just collide with the story text. */
+  /* Town dots belong to the About story: terrain.ts shows them once it
+     begins. On the two-column layout the framed towns sit in the readout's
+     column, clear of the story text, so they are also named there.
+     --label-size is set by terrain.ts, in map units, to read as ~0.8rem. */
   .town { fill: var(--text); }
   .town-ring { fill: none; stroke: var(--accent); stroke-width: 0.5; }
-  html[data-js] .town { opacity: 0; transition: opacity 0.8s ease 1s; }
+  .town-label {
+    font-family: var(--font-tech); font-size: var(--label-size, 3px); letter-spacing: 0.08em;
+    fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: calc(var(--label-size, 3px) * 0.25);
+    opacity: 0;
+  }
+  html[data-js] .town { opacity: 0; transition: opacity 0.6s ease; }
   html[data-js] .town.is-on { opacity: 1; }
-
-  /* Reduced motion: no drawing strokes, levels fade in instead. */
-  @media (prefers-reduced-motion: reduce) {
-    html[data-js] .contour { stroke-dashoffset: 0; opacity: 0; transition: opacity 0.6s ease; }
-    html[data-js] .contour.is-on { opacity: calc(0.35 + var(--k) * 0.65); }
-    html[data-js] .town { transition-delay: 0s; }
+  .town-label { transition: opacity 0.4s ease; }
+  @media (min-width: 60rem) {
+    .town.is-focus .town-label { opacity: 1; }
   }
 </style>
