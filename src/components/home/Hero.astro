@@ -11,7 +11,7 @@ import { hero } from '../../data/home';
 
   Going down it plays in two steps. As soon as the visitor heads for the
   pitch ("leaving"), the magenta tint starts to cover the photo, so the
-  swipe gets an answer. The throw waits until the page is nine tenths of
+  swipe gets an answer. The throw waits until the page is 85% of
   the way to the pitch, where a snap has all but stopped, so it plays out
   whole on a still screen without waiting out the snap's slow last pixels;
   started earlier, the page is still gliding (or bouncing past the stop)
@@ -68,7 +68,7 @@ import { hero } from '../../data/home';
    * the line last, in either direction, says which way the visitor is
    * heading: leaving the photo, the short cue goes above the line; snapped
    * back, it comes below again. Heading for the pitch is "leaving" until
-   * the landing cue (90% of the way) goes above the line, then "pitch",
+   * the landing cue (85% of the way) goes above the line, then "pitch",
    * which holds until they head back. Observing also reports every marker's current side right
    * away, so a fresh load or a restored tab starts in the right stage.
    */
@@ -86,7 +86,6 @@ import { hero } from '../../data/home';
       const next = !heading ? 'photo' : landed ? 'pitch' : 'leaving';
       if (root.dataset.hero === next) return;
       root.dataset.hero = next;
-      document.dispatchEvent(new CustomEvent('hero:stage', { detail: next }));
     };
 
     // The area reaches far below the window, so a marker counts as "below"
@@ -174,7 +173,7 @@ import { hero } from '../../data/home';
   html[data-js] .hero-stop-exit { top: calc(2 * var(--stage-h)); }
   html[data-js] .hero-cue { top: 0; height: calc(var(--stage-h) * 0.2); }
   html[data-js] .hero-cue-returning { height: calc(var(--stage-h) * 0.8); }
-  html[data-js] .hero-cue-land { height: calc(var(--stage-h) * 0.9); }
+  html[data-js] .hero-cue-land { height: calc(var(--stage-h) * 0.85); }
 
   /* clip: whatever is tossed must never widen the page. */
   html[data-js] .hero-stage { position: sticky; top: var(--nav-h); height: var(--stage-h); overflow: clip; }
@@ -196,15 +195,15 @@ import { hero } from '../../data/home';
     transform: translate3d(1.5rem, -38vh, 0) rotate(-7deg);
     opacity: 0;
     transition:
-      transform 0.7s cubic-bezier(0.2, 0.45, 0.3, 1) calc(var(--i, 0) * 0.05s),
-      opacity 0.3s cubic-bezier(0.4, 0, 1, 1) calc(0.3s + var(--i, 0) * 0.05s);
+      transform 0.5s cubic-bezier(0.2, 0.45, 0.3, 1) calc(var(--i, 0) * 0.04s),
+      opacity 0.22s cubic-bezier(0.4, 0, 1, 1) calc(0.22s + var(--i, 0) * 0.04s);
   }
   html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .hero-scroll { opacity: 0; transition: opacity 0.2s; }
   html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .hero-photo-screen { pointer-events: none; }
 
   /* The pitch fades in where it sits, once the tint has covered the photo. */
   html[data-js] .hero-pitch { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
-  html[data-js][data-hero='pitch'] .hero-pitch { opacity: 1; visibility: visible; transition: opacity 0.6s ease 0.55s, visibility 0s 0.55s; }
+  html[data-js][data-hero='pitch'] .hero-pitch { opacity: 1; visibility: visible; transition: opacity 0.45s ease 0.35s, visibility 0s 0.35s; }
 
   @media (prefers-reduced-motion: reduce) {
     html[data-js][data-hero='pitch'] .hero-caption > * { transform: none; }
