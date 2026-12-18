@@ -45,3 +45,6 @@ docs/superpowers/
 # playwright
 /test-results/
 /playwright-report/
+
+# business card PDFs (npm run cards)
+/print-output/

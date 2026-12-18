@@ -1,0 +1,75 @@
+---
+/*
+ * Business card back: 2 x 3.5 in, portrait. A paper side to write on: the
+ * same blueprint grid as the front (fainter, so pen shows), ruled lines,
+ * and the web address on a shop-drawing dimension line at the foot.
+ * Print it on an uncoated or matte stock so it takes ink.
+ */
+import BlueprintGrid from './BlueprintGrid.astro';
+import { card } from '../../data/card';
+const lines = 9;
+---
+
+<div class="print-sheet back">
+  <!--<BlueprintGrid major="rgb(160 29 134 / 0.15)" minor="rgb(160 29 134 / 0.07)" />-->
+
+  <div class="back-content">
+    <div class="back-head">
+      <p class="back-title">Notes</p>
+      <p class="back-date">Date <span></span></p>
+    </div>
+    <div class="back-lines" aria-hidden="true">
+      {Array.from({ length: lines }, () => <span></span>)}
+    </div>
+    <p class="back-dim">
+      <span class="dim-tick"></span><span class="dim-rule"></span>
+      <span class="dim-label">{card.footer}</span>
+      <span class="dim-rule"></span><span class="dim-tick"></span>
+    </p>
+  </div>
+
+  <!--<div class="print-guides" aria-hidden="true"></div>-->
+</div>
+
+<style>
+  .back {
+    width: calc(2in + 2 * var(--bleed));
+    height: calc(3.5in + 2 * var(--bleed));
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .back-content {
+    position: absolute;
+    inset: calc(var(--bleed) + 0.19in) calc(var(--bleed) + 0.18in) calc(var(--bleed) + 0.17in);
+    display: flex;
+    flex-direction: column;
+  }
+  .back-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .back-title { font-family: var(--font-hand); font-size: 13pt; line-height: 1; color: var(--magenta-600); }
+  .back-date {
+    display: flex;
+    align-items: baseline;
+    gap: 0.05in;
+    font-family: var(--font-tech);
+    font-size: 5.4pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+  .back-date span { width: 0.55in; border-bottom: 0.6pt solid rgb(111 100 112 / 0.6); }
+
+  /* Writing lines fill the space between the heading and the foot. */
+  .back-lines { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; margin-block: 0.06in 0.1in; }
+  .back-lines span { border-bottom: 0.5pt solid rgb(111 100 112 / 0.4); }
+
+  .back-dim { display: flex; align-items: center; gap: 0.05in; color: var(--graphite); }
+  .dim-rule { flex: 1; height: 0; border-top: 0.5pt solid currentColor; opacity: 0.6; }
+  .dim-tick { width: 0; height: 0.09in; border-left: 0.5pt solid currentColor; transform: rotate(45deg); }
+  .dim-label {
+    font-family: var(--font-tech);
+    font-size: 5pt;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    color: var(--magenta-600);
+  }
+</style>

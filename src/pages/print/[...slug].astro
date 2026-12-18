@@ -1,0 +1,40 @@
+---
+/*
+ * Print pages for the business card. Dev only: getStaticPaths returns
+ * nothing in a production build, so none of this ships with the site.
+ *
+ *   /print             both sides side by side, large, with guides
+ *   /print/card-front  the front alone, sized for PDF export
+ *   /print/card-back   the back alone, sized for PDF export
+ *
+ * `npm run cards` (scripts/print-cards.mjs) saves the last two as PDFs.
+ * Sizes include 0.125 in bleed on every edge.
+ */
+import PrintPage from '../../components/print/PrintPage.astro';
+import CardFront from '../../components/print/CardFront.astro';
+import CardBack from '../../components/print/CardBack.astro';
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return [{ params: { slug: undefined } }, { params: { slug: 'card-front' } }, { params: { slug: 'card-back' } }];
+}
+
+const { slug } = Astro.params;
+---
+
+{!slug && (
+  <PrintPage title="Business card">
+    <CardFront />
+    <CardBack />
+  </PrintPage>
+)}
+{slug === 'card-front' && (
+  <PrintPage title="Business card, front" size="3.75in 2.25in">
+    <CardFront />
+  </PrintPage>
+)}
+{slug === 'card-back' && (
+  <PrintPage title="Business card, back" size="2.25in 3.75in">
+    <CardBack />
+  </PrintPage>
+)}

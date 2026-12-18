@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "cards": "node scripts/print-cards.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

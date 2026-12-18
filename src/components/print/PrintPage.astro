@@ -1,0 +1,80 @@
+---
+/*
+ * Shell for the print pages in src/pages/print.
+ *
+ * On screen (`npm run dev`, then /print): the cards drawn large on a dark
+ * table, with the trim line (solid) and the safe area (dashed) marked.
+ * In print, which is what `npm run cards` exports: one card per page at
+ * actual size, bleed included, guides hidden.
+ *
+ * Sizes are in real units (in, pt) so what you see is what prints.
+ * --bleed is the extra artwork past the trim that the printer cuts off;
+ * keep text inside the dashed safe line.
+ */
+import '../../styles/global.css';
+
+interface Props {
+  title: string;
+  /** CSS @page size for PDF export, e.g. '3.75in 2.25in'. Omit for the preview page. */
+  size?: string;
+}
+const { title, size } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    {size && <style is:inline set:html={`@page { size: ${size}; margin: 0; }`} />}
+  </head>
+  <body class="print-body">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bleed: 0.125in;
+    --safe: 0.125in;
+    --preview-zoom: 2.4;
+  }
+  .print-sheet {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    line-height: 1.3;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  :where(.print-sheet) p { margin: 0; }
+  /* Astro's dev toolbar must not end up in the PDFs. */
+  astro-dev-toolbar { display: none !important; }
+
+  .print-guides { position: absolute; inset: 0; z-index: 100; pointer-events: none; }
+  .print-guides::before,
+  .print-guides::after { content: ''; position: absolute; }
+  .print-guides::before { inset: var(--bleed); outline: 0.5pt solid rgb(0 230 190 / 0.9); }
+  .print-guides::after { inset: calc(var(--bleed) + var(--safe)); outline: 0.5pt dashed rgb(0 190 255 / 0.9); }
+
+  @media screen {
+    .print-body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      background: #2b2328;
+    }
+    .print-sheet { zoom: var(--preview-zoom); box-shadow: 0 4px 14px rgb(0 0 0 / 0.5); }
+  }
+  @media print {
+    html, body { margin: 0; padding: 0; background: none; }
+    .print-guides { display: none; }
+  }
+</style>

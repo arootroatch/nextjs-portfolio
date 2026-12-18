@@ -1,0 +1,131 @@
+---
+/*
+ * Business card front: 3.5 x 2 in, landscape. A dark plum field with a
+ * blueprint grid and the contact details on the left; Alex's photo on the
+ * right behind a hard edge marked like a ruler, 2 1/4 in from the trim.
+ */
+import BlueprintGrid from './BlueprintGrid.astro';
+import { card } from '../../data/card';
+
+// Ruler along the photo's edge, in CSS px (96 per inch) from the card's top
+// edge, bleed included. Ticks sit on the 1/8 in grid, squared to the trim.
+const BLEED = 12;
+const H = 216;
+const ticks = Array.from({ length: H / 12 + 1 }, (_, i) => ({
+  y: BLEED + i * 12,
+  major: i % 4 === 0,
+})).filter((t) => t.y <= H);
+---
+
+<div class="print-sheet front">
+  <div class="front-photo" aria-hidden="true"><img src="/img/hero-portrait.jpg" alt="" /></div>
+  <BlueprintGrid class="front-grid" major="rgb(236 134 207 / 0.26)" minor="rgb(236 134 207 / 0.13)" />
+
+  <svg class="front-ruler" viewBox="0 0 360 216" aria-hidden="true">
+    <path class="front-ruler-edge" d="M228 0 V216" />
+    {ticks.map((t) => <path d={`M${t.major ? 220 : 224} ${t.y} H228`} />)}
+  </svg>
+
+  <div class="front-content">
+    <div>
+      <p class="front-name">{card.name}</p>
+      <p class="front-trade">{card.trade}</p>
+      <p class="front-place">{card.place}</p>
+    </div>
+    <p class="front-services">{card.services.join(' · ')}</p>
+    <dl class="front-contacts">
+      {card.contacts.map((c) => (
+        <div>
+          <dt>{c.label}</dt>
+          <dd>{c.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <!--<div class="print-guides" aria-hidden="true"></div>-->
+</div>
+
+<style>
+  .front {
+    --field: var(--plum-900);
+    /* The photo starts on a grid line 2 1/4 in from the trim. Keep this in
+       step with the ruler's x (228 = 12 + 216) in the markup above. */
+    --photo-edge: calc(var(--bleed) + 2.25in);
+    /* Photo framing in real units: how wide the whole photo is drawn, and
+       where its top-left corner sits relative to the photo window. Larger
+       width = closer in; less negative left = Alex moves right. */
+    --photo-width: 7in;
+    --photo-left: -3.72in;
+    --photo-top: -0.85in;
+    width: calc(3.5in + 2 * var(--bleed));
+    height: calc(2in + 2 * var(--bleed));
+    background: var(--field);
+    color: var(--text);
+  }
+
+  .front :global(.front-grid) { z-index: 1; }
+
+  .front-photo {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: var(--photo-edge);
+    overflow: hidden;
+  }
+  .front-photo img {
+    position: absolute;
+    left: var(--photo-left);
+    top: var(--photo-top);
+    width: var(--photo-width);
+    max-width: none;
+    height: auto;
+  }
+
+  .front-ruler { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; }
+  .front-ruler path { stroke: var(--magenta-300); stroke-width: 0.6; fill: none; }
+  .front-ruler .front-ruler-edge { stroke-width: 0.9; }
+
+  .front-content {
+    position: absolute;
+    z-index: 3;
+    top: calc(var(--bleed) + 0.2in);
+    bottom: calc(var(--bleed) + 0.18in);
+    left: calc(var(--bleed) + 0.2in);
+    width: 1.95in;
+    display: flex;
+    flex-direction: column;
+  }
+  .front-name {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-variation-settings: 'SOFT' 50, 'WONK' 0;
+    font-size: 15.5pt;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  .front-trade { margin-top: 0.02in; font-family: var(--font-hand); font-size: 9pt; color: var(--magenta-300); }
+  .front-place {
+    margin-top: 0.08in;
+    font-family: var(--font-tech);
+    font-size: 5.4pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--magenta-100);
+    opacity: 0.85;
+  }
+  .front-services { margin-top: auto; max-width: 1.55in; font-size: 6.4pt; line-height: 1.45; color: var(--text-muted); }
+  .front-contacts { margin: 0.1in 0 0; display: grid; gap: 0.04in; }
+  .front-contacts div { display: grid; grid-template-columns: 0.42in auto; align-items: baseline; }
+  .front-contacts dt {
+    font-family: var(--font-tech);
+    font-size: 6pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--magenta-300);
+  }
+  .front-contacts dd { margin: 0; font-size: 9pt; color: #fff; }
+</style>
