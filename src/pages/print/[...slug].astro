@@ -3,11 +3,12 @@
  * Print pages for the business card. Dev only: getStaticPaths returns
  * nothing in a production build, so none of this ships with the site.
  *
- *   /print             both sides side by side, large
+ *   /print             both fronts and the shared back, large
  *   /print/card-front  the front alone, sized for PDF export
+ *   /print/card-front-light  the light-theme front, sized for PDF export
  *   /print/card-back   the back alone, sized for PDF export
  *
- * `npm run cards` (scripts/print-cards.mjs) saves the last two as PDFs.
+ * `npm run cards` (scripts/print-cards.mjs) saves the last three as PDFs.
  * Sizes include 0.125 in bleed on every edge.
  */
 import PrintPage from '../../components/print/PrintPage.astro';
@@ -16,7 +17,7 @@ import CardBack from '../../components/print/CardBack.astro';
 
 export function getStaticPaths() {
   if (!import.meta.env.DEV) return [];
-  return [{ params: { slug: undefined } }, { params: { slug: 'card-front' } }, { params: { slug: 'card-back' } }];
+  return [{ params: { slug: undefined } }, { params: { slug: 'card-front' } }, { params: { slug: 'card-front-light' } }, { params: { slug: 'card-back' } }];
 }
 
 const { slug } = Astro.params;
@@ -25,12 +26,18 @@ const { slug } = Astro.params;
 {!slug && (
   <PrintPage title="Business card">
     <CardFront />
+    <CardFront theme="light" />
     <CardBack />
   </PrintPage>
 )}
 {slug === 'card-front' && (
   <PrintPage title="Business card, front" size="3.75in 2.25in">
     <CardFront />
+  </PrintPage>
+)}
+{slug === 'card-front-light' && (
+  <PrintPage title="Business card, light front" size="3.75in 2.25in">
+    <CardFront theme="light" />
   </PrintPage>
 )}
 {slug === 'card-back' && (
