@@ -13,4 +13,6 @@ export const card = {
   ],
   // Printed small along the foot of the notes side.
   footer: 'arootroatch.dev',
+  // Where the QR code on the notes side goes.
+  qrUrl: 'https://arootroatch.dev',
 };

@@ -2,12 +2,14 @@
 /*
  * Business card back: 2 x 3.5 in, portrait. A paper side to write on: the
  * same blueprint grid as the front (fainter, so pen shows), ruled lines,
- * and the web address on a shop-drawing dimension line at the foot.
+ * a QR code to the site, and the web address on a shop-drawing dimension line at the foot.
  * Print it on an uncoated or matte stock so it takes ink.
  */
 import BlueprintGrid from './BlueprintGrid.astro';
+import QrCode from './QrCode.astro';
 import { card } from '../../data/card';
-const lines = 9;
+const lines = 6; // full width
+const shortLines = 3; // beside the QR code
 ---
 
 <div class="print-sheet back">
@@ -20,6 +22,12 @@ const lines = 9;
     </div>
     <div class="back-lines" aria-hidden="true">
       {Array.from({ length: lines }, () => <span></span>)}
+    </div>
+    <div class="back-foot">
+      <div class="back-lines" aria-hidden="true">
+        {Array.from({ length: shortLines }, () => <span></span>)}
+      </div>
+      <QrCode url={card.qrUrl} class="back-qr" />
     </div>
     <p class="back-dim">
       <span class="dim-tick"></span><span class="dim-rule"></span>
@@ -59,8 +67,13 @@ const lines = 9;
   .back-date span { width: 0.55in; border-bottom: 0.6pt solid rgb(111 100 112 / 0.6); }
 
   /* Writing lines fill the space between the heading and the foot. */
-  .back-lines { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; margin-block: 0.06in 0.1in; }
+  .back-lines { flex: 1; display: flex; flex-direction: column; justify-content: space-around; }
   .back-lines span { border-bottom: 0.5pt solid rgb(111 100 112 / 0.4); }
+
+  .back-content > .back-lines { margin-top: 0.06in; }
+  /* The gaps are the QR code's required clear space (4 modules = 0.12in). */
+  .back-foot { display: flex; gap: 0.13in; margin-block: 0.08in 0.13in; }
+  .back-foot :global(.back-qr) { flex: none; display: block; width: 0.75in; height: 0.75in; color: var(--plum-900); }
 
   .back-dim { display: flex; align-items: center; gap: 0.05in; color: var(--graphite); }
   .dim-rule { flex: 1; height: 0; border-top: 0.5pt solid currentColor; opacity: 0.6; }
