@@ -16,7 +16,7 @@ import { chromium } from '@playwright/test';
 const PORT = 4323;
 const BASE = `http://localhost:${PORT}`;
 const OUT = fileURLToPath(new URL('../print-output/', import.meta.url));
-const ASTRO = fileURLToPath(new URL('../node_modules/astro/astro.js', import.meta.url));
+const ASTRO = fileURLToPath(new URL('../node_modules/astro/bin/astro.mjs', import.meta.url));
 const PAGES = [
   { path: '/print/card-front', file: 'business-card-front.pdf' },
   { path: '/print/card-back', file: 'business-card-back.pdf' },

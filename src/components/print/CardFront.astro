@@ -1,30 +1,28 @@
 ---
 /*
  * Business card front: 3.5 x 2 in, landscape. A dark plum field with a
- * blueprint grid and the contact details on the left; Alex's photo on the
- * right behind a hard edge marked like a ruler, 2 1/4 in from the trim.
+ * blueprint grid, the contact details on the left, and Alex cut out of the
+ * photo and standing on the grid at the right. The cutout was made from
+ * public/img/hero-portrait.jpg.
  */
 import BlueprintGrid from './BlueprintGrid.astro';
 import { card } from '../../data/card';
+// Color graded toward the card's plum; alex-cutout-smiling.png is the ungraded cutout.
+import smiling from '../../assets/print/alex-cutout-smiling-graded.png';
+// Sticker-style outline, traced from the cutout: redo it if the cutout changes.
+import outline from '../../assets/print/alex-outline.json';
 
-// Ruler along the photo's edge, in CSS px (96 per inch) from the card's top
-// edge, bleed included. Ticks sit on the 1/8 in grid, squared to the trim.
-const BLEED = 12;
-const H = 216;
-const ticks = Array.from({ length: H / 12 + 1 }, (_, i) => ({
-  y: BLEED + i * 12,
-  major: i % 4 === 0,
-})).filter((t) => t.y <= H);
+// Framing in inches: how wide the cutout is drawn (larger = closer in), and
+// where its top-left corner sits from the sheet's corner, bleed included.
+const portrait = { src: smiling.src, width: 2.35, left: 1.69, top: 0.125 };
 ---
 
 <div class="print-sheet front">
-  <div class="front-photo" aria-hidden="true"><img src="/img/hero-portrait.jpg" alt="" /></div>
   <BlueprintGrid class="front-grid" major="rgb(236 134 207 / 0.26)" minor="rgb(236 134 207 / 0.13)" />
-
-  <svg class="front-ruler" viewBox="0 0 360 216" aria-hidden="true">
-    <path class="front-ruler-edge" d="M228 0 V216" />
-    {ticks.map((t) => <path d={`M${t.major ? 220 : 224} ${t.y} H228`} />)}
-  </svg>
+  <div class="front-portrait" style={`width: ${portrait.width}in; left: ${portrait.left}in; top: ${portrait.top}in;`}>
+    <svg viewBox={outline.viewBox} aria-hidden="true"><path d={outline.d} fill-rule="evenodd" /></svg>
+    <img src={portrait.src} alt="" />
+  </div>
 
   <div class="front-content">
     <div>
@@ -49,15 +47,6 @@ const ticks = Array.from({ length: H / 12 + 1 }, (_, i) => ({
 <style>
   .front {
     --field: var(--plum-900);
-    /* The photo starts on a grid line 2 1/4 in from the trim. Keep this in
-       step with the ruler's x (228 = 12 + 216) in the markup above. */
-    --photo-edge: calc(var(--bleed) + 2.25in);
-    /* Photo framing in real units: how wide the whole photo is drawn, and
-       where its top-left corner sits relative to the photo window. Larger
-       width = closer in; less negative left = Alex moves right. */
-    --photo-width: 7in;
-    --photo-left: -3.72in;
-    --photo-top: -0.85in;
     width: calc(3.5in + 2 * var(--bleed));
     height: calc(2in + 2 * var(--bleed));
     background: var(--field);
@@ -66,27 +55,17 @@ const ticks = Array.from({ length: H / 12 + 1 }, (_, i) => ({
 
   .front :global(.front-grid) { z-index: 1; }
 
-  .front-photo {
+  .front-portrait { position: absolute; z-index: 2; }
+  .front-portrait img { position: relative; display: block; width: 100%; max-width: none; height: auto; }
+  .front-portrait svg {
     position: absolute;
-    z-index: 2;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: var(--photo-edge);
-    overflow: hidden;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    /* The grid lines' own pink-on-plum mix (about 13%), a bit stronger. */
+    fill: color-mix(in srgb, var(--magenta-300) 22%, var(--field));
   }
-  .front-photo img {
-    position: absolute;
-    left: var(--photo-left);
-    top: var(--photo-top);
-    width: var(--photo-width);
-    max-width: none;
-    height: auto;
-  }
-
-  .front-ruler { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; }
-  .front-ruler path { stroke: var(--magenta-300); stroke-width: 0.6; fill: none; }
-  .front-ruler .front-ruler-edge { stroke-width: 0.9; }
 
   .front-content {
     position: absolute;
