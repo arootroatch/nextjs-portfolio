@@ -371,9 +371,11 @@ import {hero} from '../../data/home';
     }
 
     @media (min-width: 48rem) {
+        /* Syne Mono: 1ch is a whole character, so the measure is in letters.
+           Height caps the size too, so short laptop screens fit the pitch. */
         .hero-pitch h1 {
-            font-size: clamp(2.8rem, 1rem + 4vw, 5.25rem);
-            max-width: 14ch;
+            font-size: clamp(2.4rem, min(1rem + 3.2vw, 7.5svh), 4.5rem);
+            max-width: 22ch;
         }
     }
 </style>

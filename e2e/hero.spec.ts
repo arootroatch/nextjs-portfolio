@@ -86,6 +86,18 @@ test.describe('hero scene', () => {
     await expect.poll(() => captionOpacity(page)).toBe(0);
   });
 
+  test('the whole pitch fits on its stop', async ({ page }) => {
+    await open(page);
+    await wheel(page, 0.6);
+    await expect.poll(() => stage(page)).toBe('pitch');
+    await expect.poll(() => pitchOpacity(page)).toBe(1);
+    const overflow = await page.evaluate(() => {
+      const last = document.querySelector('.hero-pitch-inner')!.lastElementChild!;
+      return Math.round(last.getBoundingClientRect().bottom - window.innerHeight);
+    });
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
   test('a hesitant scroll that springs back leaves the photo showing', async ({ page }) => {
     await open(page);
     await wheel(page, 0.35);
