@@ -70,7 +70,7 @@ const path = Astro.url.pathname;
   }
   .site-header-inner { height: 100%; display: flex; align-items: center; gap: var(--space-m); }
   .wordmark { display: grid; line-height: 1.05; text-decoration: none; color: var(--text); margin-right: auto; }
-  .wordmark-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; }
+  .wordmark-name { font-family: var(--font-tech); font-size: 1.2rem; }
   .wordmark-trade { font-family: var(--font-hand); font-size: 0.85rem; color: var(--accent); }
   .nav-desktop { display: none; align-items: center; gap: var(--space-m); }
   .nav-desktop a:not(.button) { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; }
@@ -100,7 +100,7 @@ const path = Astro.url.pathname;
     display: grid; gap: var(--space-xs); padding: var(--space-m) 1.25rem var(--space-l);
     background: var(--bg); border-bottom: 1px solid var(--rule);
   }
-  .nav-mobile nav a:not(.button) { color: var(--text); text-decoration: none; font-family: var(--font-display); font-size: var(--step-2); }
+  .nav-mobile nav a:not(.button) { color: var(--text); text-decoration: none; font-family: var(--font-tech); font-size: var(--step-2); }
   .nav-mobile nav .button { justify-self: start; margin-top: var(--space-s); }
 
   @media (min-width: 56rem) {

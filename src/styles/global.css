@@ -3,10 +3,10 @@
  *
  * One brand thread runs through both: deep plum and magenta (carried over
  * from the old blog nav and the old portfolio's dark overlay), fine
- * magenta linework, Fraunces for display type, Inter for reading, and a
- * hand-lettered face reserved for drawing annotations.
+ * magenta linework, Syne Mono for display type and labels, Inter for
+ * reading, JetBrains Mono only inside code, and a hand-lettered face
+ * reserved for drawing annotations.
  */
-@import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource/architects-daughter';
@@ -28,10 +28,9 @@
   --paper-2: #f3e9ef;
   --ink: #1d0a18;
 
-  --font-display: 'Fraunces Variable', Georgia, serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace; /* code */
-  --font-tech: 'Syne Mono', ui-monospace, monospace; /* labels, readouts, blog headings */
+  --font-tech: 'Syne Mono', ui-monospace, monospace; /* display, labels, readouts; one regular face only */
   --font-hand: 'Architects Daughter', 'Comic Sans MS', cursive;
 
   /* Fluid type and space scales. */
@@ -104,11 +103,9 @@ body {
 }
 img, svg, video { max-width: 100%; display: block; }
 h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-weight: 560;
+  font-family: var(--font-tech);
+  font-weight: 400;
   line-height: 1.1;
-  letter-spacing: -0.01em;
-  font-variation-settings: 'SOFT' 50, 'WONK' 0;
   margin: 0;
   text-wrap: balance;
 }
