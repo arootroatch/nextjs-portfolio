@@ -35,9 +35,10 @@ const groups = [
                         <TagChip name="Any" href="/blog" count={total} current={!current} all/>}
                 {g.tags.map((t) => {
                   const n = counts.get(t.slug) ?? 0;
-                  return
+                  return (
                           <TagChip name={t.name} href={`/blog/tag/${t.slug}`} count={n} current={t.slug === current}
-                                   hidden={n === 0 && t.slug !== current}/>;
+                                   hidden={n === 0 && t.slug !== current}/>
+                  );
                 })}
               </nav>
           </div>
