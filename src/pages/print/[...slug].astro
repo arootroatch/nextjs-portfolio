@@ -3,41 +3,42 @@
  * Print pages for the business card. Dev only: getStaticPaths returns
  * nothing in a production build, so none of this ships with the site.
  *
- *   /print             both fronts and the shared back, large
- *   /print/card-front  the front alone, sized for PDF export
- *   /print/card-front-light  the light-theme front, sized for PDF export
- *   /print/card-back   the back alone, sized for PDF export
+ *   /print                    every front and the shared back, large
+ *   /print/card-front         a front alone, sized for PDF export; the others
+ *   /print/card-front-light   are card-front-<photo>[-light], listed in
+ *   ...                       src/data/card-fronts.mjs
+ *   /print/card-back          the back alone, sized for PDF export
  *
- * `npm run cards` (scripts/print-cards.mjs) saves the last three as PDFs.
+ * `npm run cards` (scripts/print-cards.mjs) saves all but /print as PDFs.
  * Sizes include 0.125 in bleed on every edge.
  */
 import PrintPage from '../../components/print/PrintPage.astro';
 import CardFront from '../../components/print/CardFront.astro';
 import CardBack from '../../components/print/CardBack.astro';
+import { fronts } from '../../data/card-fronts.mjs';
 
 export function getStaticPaths() {
   if (!import.meta.env.DEV) return [];
-  return [{ params: { slug: undefined } }, { params: { slug: 'card-front' } }, { params: { slug: 'card-front-light' } }, { params: { slug: 'card-back' } }];
+  return [
+    { params: { slug: undefined } },
+    ...fronts.map((front) => ({ params: { slug: front.slug }, props: { front } })),
+    { params: { slug: 'card-back' } },
+  ];
 }
 
 const { slug } = Astro.params;
+const { front } = Astro.props;
 ---
 
 {!slug && (
   <PrintPage title="Business card">
-    <CardFront />
-    <CardFront theme="light" />
+    {fronts.map((f) => <CardFront photo={f.photo} theme={f.theme} />)}
     <CardBack />
   </PrintPage>
 )}
-{slug === 'card-front' && (
-  <PrintPage title="Business card, front" size="3.75in 2.25in">
-    <CardFront />
-  </PrintPage>
-)}
-{slug === 'card-front-light' && (
-  <PrintPage title="Business card, light front" size="3.75in 2.25in">
-    <CardFront theme="light" />
+{front && (
+  <PrintPage title={`Business card, ${front.photo} front, ${front.theme}`} size="3.75in 2.25in">
+    <CardFront photo={front.photo} theme={front.theme} />
   </PrintPage>
 )}
 {slug === 'card-back' && (

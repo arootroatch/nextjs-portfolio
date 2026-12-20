@@ -12,14 +12,14 @@ import { spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
+import { fronts } from '../src/data/card-fronts.mjs';
 
 const PORT = 4323;
 const BASE = `http://localhost:${PORT}`;
 const OUT = fileURLToPath(new URL('../print-output/', import.meta.url));
 const ASTRO = fileURLToPath(new URL('../node_modules/astro/bin/astro.mjs', import.meta.url));
 const PAGES = [
-  { path: '/print/card-front', file: 'business-card-front.pdf' },
-  { path: '/print/card-front-light', file: 'business-card-front-light.pdf' },
+  ...fronts.map(({ slug, file }) => ({ path: `/print/${slug}`, file })),
   { path: '/print/card-back', file: 'business-card-back.pdf' },
 ];
 

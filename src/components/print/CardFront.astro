@@ -2,37 +2,33 @@
 /*
  * Business card front: 3.5 x 2 in, landscape, in the site's dark (plum) or
  * light (paper) theme. A blueprint grid, the contact details on the left, and
- * Alex cut out of the photo and standing on the grid at the right. The cutout
- * was made from public/img/hero-portrait.jpg.
+ * Alex cut out of a photo and standing on the grid at the right (the photos
+ * are in portraits.ts).
  */
 import BlueprintGrid from './BlueprintGrid.astro';
 import { card } from '../../data/card';
-// Color graded toward the card's plum; alex-cutout-smiling.png is the ungraded cutout.
-import smiling from '../../assets/print/alex-cutout-smiling-graded.png';
-// Sticker-style outline, traced from the cutout: redo it if the cutout changes.
-import outline from '../../assets/print/alex-outline.json';
+import { portraits, type Photo } from './portraits';
 
 interface Props {
   theme?: 'dark' | 'light';
+  photo?: Photo;
 }
-const { theme = 'dark' } = Astro.props;
+const { theme = 'dark', photo = 'smiling' } = Astro.props;
+const portrait = portraits[photo];
+const { outline } = portrait;
 // The site's accent pink on each background: magenta-300 on plum, magenta-600
 // on paper, where the lines stand out more and so are drawn fainter.
 const grid =
   theme === 'light'
     ? { major: 'rgb(160 29 134 / 0.17)', minor: 'rgb(160 29 134 / 0.09)' }
     : { major: 'rgb(236 134 207 / 0.26)', minor: 'rgb(236 134 207 / 0.13)' };
-
-// Framing in inches: how wide the cutout is drawn (larger = closer in), and
-// where its top-left corner sits from the sheet's corner, bleed included.
-const portrait = { src: smiling.src, width: 2.35, left: 1.69, top: 0.125 };
 ---
 
 <div class:list={['print-sheet', 'front', theme]}>
   <BlueprintGrid class="front-grid" {...grid} />
   <div class="front-portrait" style={`width: ${portrait.width}in; left: ${portrait.left}in; top: ${portrait.top}in;`}>
     <svg viewBox={outline.viewBox} aria-hidden="true"><path d={outline.d} fill-rule="evenodd" /></svg>
-    <img src={portrait.src} alt="" />
+    <img src={portrait.image.src} alt="" />
   </div>
 
   <div class="front-content">
