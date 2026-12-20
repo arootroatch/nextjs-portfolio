@@ -17,7 +17,7 @@
  */
 import contours from '../../data/contours.json';
 
-const { width, height, levels, towns } = contours;
+const {width, height, levels, towns} = contours;
 const maxFt = levels[levels.length - 1].ft;
 // Labels sit beside the dot; the easternmost town's goes on its west side,
 // so framed towns keep their names between them, inside the readout column.
@@ -26,113 +26,204 @@ const labelLeft = (x: number) => x === eastmost;
 ---
 
 <div class="terrain" aria-hidden="true" data-terrain>
-  <div class="terrain-photo"></div>
-  <div class="terrain-tint"></div>
-  <div class="terrain-map" data-terrain-map data-height={height} style={`--map-ratio: ${width / height}`}>
-    <svg class="terrain-layer" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMinYMin meet">
-      {levels.map((level) => (
-        <path class="contour" d={level.d} style={`--k: ${(level.ft - 400) / (maxFt - 400)}`} />
-      ))}
-    </svg>
-    <!-- Towns in their own layer: their fades repaint only this small drawing,
-         never the contours. -->
-    <svg class="terrain-layer terrain-towns" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMinYMin meet">
-      {towns.map((town) => (
-        <g class="town" data-town={town.name} data-x={town.x} data-y={town.y}>
-          <circle cx={town.x} cy={town.y} r="1.6" />
-          <circle class="town-ring" cx={town.x} cy={town.y} r="4" />
-          <text
-            class="town-label"
-            x={labelLeft(town.x) ? town.x - 6 : town.x + 6}
-            y={town.y}
-            text-anchor={labelLeft(town.x) ? 'end' : 'start'}
-            dominant-baseline="central"
-          >{town.name}</text>
-        </g>
-      ))}
-    </svg>
-  </div>
+    <div class="terrain-photo"></div>
+    <div class="terrain-tint"></div>
+    <div class="terrain-map" data-terrain-map data-height={height} style={`--map-ratio: ${width / height}`}>
+        <svg class="terrain-layer" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMinYMin meet">
+          {levels.map((level) => (
+                  <path class="contour" d={level.d} style={`--k: ${(level.ft - 400) / (maxFt - 400)}`}/>
+          ))}
+        </svg>
+        <!-- Towns in their own layer: their fades repaint only this small drawing,
+             never the contours. -->
+        <svg class="terrain-layer terrain-towns" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMinYMin meet">
+          {towns.map((town) => (
+                  <g class="town" data-town={town.name} data-x={town.x} data-y={town.y}>
+                      <circle cx={town.x} cy={town.y} r="1.6"/>
+                      <circle class="town-ring" cx={town.x} cy={town.y} r="4"/>
+                      <text
+                              class="town-label"
+                              x={labelLeft(town.x) ? town.x - 6 : town.x + 6}
+                              y={town.y}
+                              text-anchor={labelLeft(town.x) ? 'end' : 'start'}
+                              dominant-baseline="central"
+                      >{town.name}</text>
+                  </g>
+          ))}
+        </svg>
+    </div>
 </div>
 
 <style>
-  .terrain { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
-  /* Pre-promoted so the opening fade only composites, never repaints. */
-  .terrain-photo, .terrain-tint { position: absolute; inset: 0; will-change: opacity; }
-  .terrain-photo { background: url('/hero-2000.webp') center 38% / cover no-repeat; }
-  @media (max-width: 48rem) {
-    .terrain-photo { background-image: url('/hero-1100.webp'); }
-  }
-  /* A vignette that pulls the eye to Alex's face, plus a darker foot for
-     the caption. */
-  .terrain-photo::after {
-    content: ''; position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse 55% 65% at 50% 32%, transparent 35%, rgb(18 1 14 / 0.5) 100%),
-      linear-gradient(to top, rgb(18 1 14 / 0.85) 0%, rgb(18 1 14 / 0.3) 30%, transparent 50%);
-  }
-  .terrain-tint { background: radial-gradient(ellipse at 50% 30%, var(--plum-700) 0%, var(--plum-900) 60%, var(--plum-950) 100%); }
-  :global(:root[data-theme='light']) .terrain-tint {
-    background: radial-gradient(ellipse at 50% 30%, #f6dcee 0%, var(--paper) 65%);
-  }
+    .terrain {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+        background: var(--bg);
+    }
 
-  .terrain-map {
-    --map-o: 0.36;
-    position: absolute; top: 0; left: 0;
-    height: max(115lvh, 100vw / var(--map-ratio));
-    width: auto;
-    aspect-ratio: var(--map-ratio);
-    max-width: none;
-    /* No-JS / pre-JS: centered on the Highland Rim. */
-    transform: translate3d(calc(50vw - 55%), calc(50lvh - 55%), 0);
-    opacity: var(--map-o);
-    will-change: transform, opacity;
-    transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .terrain-map { transition: opacity 0.35s ease; }
-  }
-  :global(:root[data-theme='light']) .terrain-map { --map-o: 0.42; }
+    /* Pre-promoted so the opening fade only composites, never repaints. */
+    .terrain-photo, .terrain-tint {
+        position: absolute;
+        inset: 0;
+        will-change: opacity;
+    }
 
-  /*
-   * The opening scene (Hero.astro sets html[data-hero]). At the photo stop
-   * the photo shows and the map waits. Once the visitor heads for the pitch
-   * the photo falls away under the tint, and on landing the map surfaces. No JS: no photo here at all
-   * (the hero carries its own), tint and map simply shown.
-   */
-  html:not([data-js]) .terrain-photo { display: none; }
-  html[data-js] .terrain-photo { transition: opacity 0.6s ease 0.15s; }
-  html[data-js] .terrain-tint { opacity: 0; transition: opacity 0.6s ease 0.15s; }
-  html[data-js] .terrain-map { opacity: 0; }
-  html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .terrain-photo { opacity: 0; transition-delay: 0s; }
-  html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .terrain-tint { opacity: 1; transition-delay: 0s; }
-  html[data-js][data-hero='pitch'] .terrain-map { opacity: var(--map-o); }
-  /* While panning with reduced motion, the map dips out instead of travelling. */
-  html[data-js][data-hero='pitch'] .terrain-map.is-hopping { opacity: 0; }
+    .terrain-photo {
+        background: url('/hero-2000.webp') center 38% / cover no-repeat;
+    }
 
-  .terrain-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .contour {
-    fill: none;
-    stroke: var(--line);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-    opacity: calc(0.35 + var(--k) * 0.65);
-  }
+    @media (max-width: 48rem) {
+        .terrain-photo {
+            background-image: url('/hero-1100.webp');
+        }
+    }
 
-  /* Town dots belong to the About story: terrain.ts shows them once it
-     begins. On the two-column layout the framed towns sit in the readout's
-     column, clear of the story text, so they are also named there.
-     --label-size is set by terrain.ts, in map units, to read as ~0.8rem. */
-  .town { fill: var(--text); }
-  .town-ring { fill: none; stroke: var(--accent); stroke-width: 0.5; }
-  .town-label {
-    font-family: var(--font-tech); font-size: var(--label-size, 3px); letter-spacing: 0.08em;
-    fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: calc(var(--label-size, 3px) * 0.25);
-    opacity: 0;
-  }
-  html[data-js] .town { opacity: 0; transition: opacity 0.6s ease; }
-  html[data-js] .town.is-on { opacity: 1; }
-  .town-label { transition: opacity 0.4s ease; }
-  @media (min-width: 60rem) {
-    .town.is-focus .town-label { opacity: 1; }
-  }
+    /* A vignette that pulls the eye to Alex's face, plus a darker foot for
+       the caption. */
+    .terrain-photo::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 55% 65% at 50% 32%, transparent 35%, rgb(18 1 14 / 0.5) 100%),
+        linear-gradient(to top, rgb(18 1 14 / 0.85) 0%, rgb(18 1 14 / 0.3) 30%, transparent 50%);
+    }
+
+    .terrain-tint {
+        background: radial-gradient(ellipse at 50% 30%, var(--plum-700) 0%, var(--plum-900) 60%, var(--plum-950) 100%);
+    }
+
+    :global(:root[data-theme='light']) .terrain-tint {
+        background: radial-gradient(ellipse at 50% 30%, #f6dcee 0%, var(--paper) 65%);
+    }
+
+    .terrain-map {
+        --map-o: 0.36;
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: max(115lvh, 100vw / var(--map-ratio));
+        width: auto;
+        aspect-ratio: var(--map-ratio);
+        max-width: none;
+        /* No-JS / pre-JS: centered on the Highland Rim. */
+        transform: translate3d(calc(50vw - 55%), calc(50lvh - 55%), 0);
+        opacity: var(--map-o);
+        will-change: transform, opacity;
+        transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .terrain-map {
+            transition: opacity 0.35s ease;
+        }
+    }
+
+    :global(:root[data-theme='light']) .terrain-map {
+        --map-o: 0.42;
+    }
+
+    /*
+     * The opening scene (Hero.astro sets html[data-hero]). At the photo stop
+     * the photo shows and the map waits. Once the visitor heads for the pitch
+     * the photo falls away under the tint, and on landing the map surfaces. No JS: no photo here at all
+     * (the hero carries its own), tint and map simply shown.
+     */
+    html:not([data-js]) .terrain-photo {
+        display: none;
+    }
+
+    html[data-js] .terrain-photo {
+        transition: opacity 0.6s ease 0.15s;
+    }
+
+    html[data-js] .terrain-tint {
+        opacity: 0;
+        transition: opacity 0.6s ease 0.15s;
+    }
+
+    html[data-js] .terrain-map {
+        opacity: 0;
+    }
+
+    html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .terrain-photo {
+        opacity: 0;
+        transition-delay: 0s;
+    }
+
+    html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .terrain-tint {
+        opacity: 1;
+        transition-delay: 0s;
+    }
+
+    html[data-js][data-hero='pitch'] .terrain-map {
+        opacity: var(--map-o);
+    }
+
+    /* While panning with reduced motion, the map dips out instead of travelling. */
+    html[data-js][data-hero='pitch'] .terrain-map.is-hopping {
+        opacity: 0;
+    }
+
+    .terrain-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
+    .contour {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 1;
+        vector-effect: non-scaling-stroke;
+        opacity: calc(0.35 + var(--k) * 0.65);
+    }
+
+    /* Town dots belong to the About story: terrain.ts shows them once it
+       begins. On the two-column layout the framed towns sit in the readout's
+       column, clear of the story text, so they are also named there.
+       --label-size is set by terrain.ts, in map units, to read as ~0.8rem. */
+    .town {
+        fill: var(--text);
+    }
+
+    .town-ring {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 0.5;
+    }
+
+    .town-label {
+        font-family: var(--font-tech);
+        font-size: var(--label-size, 3px);
+        letter-spacing: 0.08em;
+        fill: var(--text);
+        paint-order: stroke;
+        stroke: var(--bg);
+        stroke-width: calc(var(--label-size, 3px) * 0.25);
+        opacity: 0;
+    }
+
+    html[data-js] .town {
+        opacity: 0;
+        transition: opacity 0.6s ease;
+    }
+
+    html[data-js] .town.is-on {
+        opacity: 1;
+    }
+
+    .town-label {
+        transition: opacity 0.4s ease;
+    }
+
+    @media (min-width: 60rem) {
+        .town.is-focus .town-label {
+            opacity: 1;
+        }
+    }
 </style>

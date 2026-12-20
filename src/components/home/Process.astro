@@ -3,73 +3,153 @@
  * How a project works, laid out along a carpenter's rule: each step is a
  * marked inch. The rule's ticks are plain CSS; steps use the shared reveal.
  */
-import { process } from '../../data/home';
+import {process} from '../../data/home';
 ---
 
 <section id="process" class="process" aria-labelledby="process-heading">
-  <div class="wrap">
-    <header class="process-header">
-      <p class="kicker">{process.kicker}</p>
-      <h2 id="process-heading">{process.heading}</h2>
-    </header>
+    <div class="wrap">
+        <header class="process-header">
+            <p class="kicker">{process.kicker}</p>
+            <h2 id="process-heading">{process.heading}</h2>
+        </header>
 
-    <ol class="steps" role="list">
-      {process.steps.map((step, i) => (
-        <li class="step reveal" style={`--i: ${i}`}>
-          <span class="step-mark" aria-hidden="true">{i + 1}</span>
-          <div class="step-copy">
-            <h3>{step.title}</h3>
-            <p>{step.body}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+        <ol class="steps" role="list">
+          {process.steps.map((step, i) => (
+                  <li class="step reveal" style={`--i: ${i}`}>
+                      <span class="step-mark" aria-hidden="true">{i + 1}</span>
+                      <div class="step-copy">
+                          <h3>{step.title}</h3>
+                          <p>{step.body}</p>
+                      </div>
+                  </li>
+          ))}
+        </ol>
 
-    <blockquote class="process-verse reveal">
-      <p>“{process.verse.text}”</p>
-      <cite>{process.verse.ref}</cite>
-    </blockquote>
-  </div>
+        <blockquote class="process-verse reveal">
+            <p>“{process.verse.text}”</p>
+            <cite>{process.verse.ref}</cite>
+        </blockquote>
+    </div>
 </section>
 
 <style>
-  .process { padding-block: var(--space-2xl); }
-  .process-header { display: grid; gap: var(--space-s); margin-bottom: var(--space-xl); }
-  .process-header h2 { font-size: var(--step-4); }
+    .process {
+        padding-block: var(--space-2xl);
+    }
 
-  .steps {
-    list-style: none; margin: 0; padding: 0 0 0 3.25rem;
-    display: grid; gap: var(--space-l);
-    position: relative;
-  }
-  /* The rule: a magenta edge with inch and half-inch ticks. */
-  .steps::before {
-    content: ''; position: absolute; left: 1rem; top: 0; bottom: 0; width: 1.25rem;
-    border-left: 2px solid var(--accent);
-    background:
-      repeating-linear-gradient(to bottom, var(--accent) 0 1.5px, transparent 1.5px 24px) left / 100% 100% no-repeat,
-      repeating-linear-gradient(to bottom, var(--graphite) 0 1px, transparent 1px 6px) left / 45% 100% no-repeat;
-    opacity: 0.7;
-  }
-  .step { display: grid; grid-template-columns: auto 1fr; gap: var(--space-m); align-items: start; position: relative; }
-  .step-mark {
-    position: absolute; left: -3.25rem; top: -0.1rem;
-    width: 2.25rem; height: 2.25rem; display: grid; place-items: center;
-    border-radius: 50%; background: var(--bg); border: 1.5px solid var(--accent);
-    font-family: var(--font-tech); color: var(--accent);
-  }
-  .step-copy { grid-column: 1 / -1; display: grid; gap: var(--space-2xs); max-width: 40rem; }
-  .step h3 { font-size: var(--step-2); }
-  .step p { color: var(--text-muted); }
-  :global(html[data-js]) .step.reveal.is-visible { transition-delay: calc(var(--i) * 60ms); }
+    .process-header {
+        display: grid;
+        gap: var(--space-s);
+        margin-bottom: var(--space-xl);
+    }
 
-  .process-verse { margin: var(--space-xl) 0 0; padding-top: var(--space-l); border-top: 1px solid var(--rule); max-width: 40rem; }
-  .process-verse p { font-family: var(--font-display); font-style: italic; font-size: var(--step-3); line-height: 1.2; }
-  .process-verse cite { display: block; margin-top: var(--space-xs); font-style: normal; font-family: var(--font-hand); color: var(--accent); font-size: var(--step-1); }
+    .process-header h2 {
+        font-size: var(--step-4);
+    }
 
-  @media (min-width: 60rem) {
-    .process .wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: var(--space-xl); }
-    .process-header { position: sticky; top: calc(var(--nav-h) + var(--space-l)); align-self: start; }
-    .process-verse { grid-column: 2; }
-  }
+    .steps {
+        list-style: none;
+        margin: 0;
+        padding: 0 0 0 3.25rem;
+        display: grid;
+        gap: var(--space-l);
+        position: relative;
+    }
+
+    /* The rule: a magenta edge with inch and half-inch ticks. */
+    .steps::before {
+        content: '';
+        position: absolute;
+        left: 1rem;
+        top: 0;
+        bottom: 0;
+        width: 1.25rem;
+        border-left: 2px solid var(--accent);
+        background: repeating-linear-gradient(to bottom, var(--accent) 0 1.5px, transparent 1.5px 24px) left / 100% 100% no-repeat,
+        repeating-linear-gradient(to bottom, var(--graphite) 0 1px, transparent 1px 6px) left / 45% 100% no-repeat;
+        opacity: 0.7;
+    }
+
+    .step {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: var(--space-m);
+        align-items: start;
+        position: relative;
+    }
+
+    .step-mark {
+        position: absolute;
+        left: -3.25rem;
+        top: -0.1rem;
+        width: 2.25rem;
+        height: 2.25rem;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 1.5px solid var(--accent);
+        font-family: var(--font-tech);
+        color: var(--accent);
+    }
+
+    .step-copy {
+        grid-column: 1 / -1;
+        display: grid;
+        gap: var(--space-2xs);
+        max-width: 40rem;
+    }
+
+    .step h3 {
+        font-size: var(--step-2);
+    }
+
+    .step p {
+        color: var(--text-muted);
+    }
+
+    :global(html[data-js]) .step.reveal.is-visible {
+        transition-delay: calc(var(--i) * 60ms);
+    }
+
+    .process-verse {
+        margin: var(--space-xl) 0 0;
+        padding-top: var(--space-l);
+        border-top: 1px solid var(--rule);
+        max-width: 40rem;
+    }
+
+    .process-verse p {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: var(--step-3);
+        line-height: 1.2;
+    }
+
+    .process-verse cite {
+        display: block;
+        margin-top: var(--space-xs);
+        font-style: normal;
+        font-family: var(--font-hand);
+        color: var(--accent);
+        font-size: var(--step-1);
+    }
+
+    @media (min-width: 60rem) {
+        .process .wrap {
+            display: grid;
+            grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+            column-gap: var(--space-xl);
+        }
+
+        .process-header {
+            position: sticky;
+            top: calc(var(--nav-h) + var(--space-l));
+            align-self: start;
+        }
+
+        .process-verse {
+            grid-column: 2;
+        }
+    }
 </style>

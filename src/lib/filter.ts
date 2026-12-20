@@ -16,7 +16,7 @@ export interface FilterState {
   query: string;
 }
 
-export function matches(item: Filterable, { audience, tag, query }: FilterState): boolean {
+export function matches(item: Filterable, {audience, tag, query}: FilterState): boolean {
   if (audience && !item.audience.includes(audience)) return false;
   if (tag && !item.tags.includes(tag)) return false;
   return query.toLowerCase().split(/\s+/).filter(Boolean).every((w) => item.text.includes(w));

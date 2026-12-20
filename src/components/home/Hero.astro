@@ -1,5 +1,5 @@
 ---
-import { hero } from '../../data/home';
+import {hero} from '../../data/home';
 ---
 
 <!--
@@ -27,35 +27,35 @@ import { hero } from '../../data/home';
   stack in normal flow.
 -->
 <section class="hero" aria-labelledby="hero-heading" data-hero-scene>
-  <span class="hero-stop hero-stop-photo" aria-hidden="true"></span>
-  <span class="hero-stop hero-stop-pitch" id="intro" aria-hidden="true"></span>
-  <span class="hero-stop hero-stop-exit" aria-hidden="true"></span>
-  <span class="hero-cue hero-cue-leaving" aria-hidden="true" data-hero-cue></span>
-  <span class="hero-cue hero-cue-returning" aria-hidden="true" data-hero-cue></span>
-  <span class="hero-cue hero-cue-land" aria-hidden="true" data-hero-land></span>
+    <span class="hero-stop hero-stop-photo" aria-hidden="true"></span>
+    <span class="hero-stop hero-stop-pitch" id="intro" aria-hidden="true"></span>
+    <span class="hero-stop hero-stop-exit" aria-hidden="true"></span>
+    <span class="hero-cue hero-cue-leaving" aria-hidden="true" data-hero-cue></span>
+    <span class="hero-cue hero-cue-returning" aria-hidden="true" data-hero-cue></span>
+    <span class="hero-cue hero-cue-land" aria-hidden="true" data-hero-land></span>
 
-  <div class="hero-stage">
-    <div class="hero-photo-screen">
-      <div class="hero-caption wrap">
-        <p class="hero-name">{hero.name}</p>
-        <p class="hero-blurb">{hero.blurb}</p>
-        <p class="hero-place">{hero.place}</p>
-      </div>
-      <a class="hero-scroll" href="#intro" aria-label="Continue"><span></span></a>
-    </div>
-
-    <div class="hero-pitch">
-      <div class="wrap hero-pitch-inner">
-        <p class="kicker">{hero.kicker}</p>
-        <h1 id="hero-heading">{hero.heading}</h1>
-        <p class="hero-lede">{hero.lede}</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#contact">Start a project</a>
-          <a class="button button-ghost" href="#build">See what I build</a>
+    <div class="hero-stage">
+        <div class="hero-photo-screen">
+            <div class="hero-caption wrap">
+                <p class="hero-name">{hero.name}</p>
+                <p class="hero-blurb">{hero.blurb}</p>
+                <p class="hero-place">{hero.place}</p>
+            </div>
+            <a class="hero-scroll" href="#intro" aria-label="Continue"><span></span></a>
         </div>
-      </div>
+
+        <div class="hero-pitch">
+            <div class="wrap hero-pitch-inner">
+                <p class="kicker">{hero.kicker}</p>
+                <h1 id="hero-heading">{hero.heading}</h1>
+                <p class="hero-lede">{hero.lede}</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#contact">Start a project</a>
+                    <a class="button button-ghost" href="#build">See what I build</a>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
 </section>
 
 <script>
@@ -94,7 +94,7 @@ import { hero } from '../../data/home';
     const watchLine = (offset: number, markers: Element[], onCross: (marker: Element, below: boolean) => void) => {
       const observer = new IntersectionObserver(
         (entries) => entries.forEach((entry) => onCross(entry.target, entry.isIntersecting)),
-        { rootMargin: `${-(navHeight + offset)}px 0px 1000000px 0px` },
+        {rootMargin: `${-(navHeight + offset)}px 0px 1000000px 0px`},
       );
       markers.forEach((marker) => observer.observe(marker));
     };
@@ -123,99 +123,271 @@ import { hero } from '../../data/home';
 </script>
 
 <style>
-  .hero { position: relative; --stage-h: calc(100svh - var(--nav-h)); }
-  .hero-stop, .hero-cue { display: none; }
+    .hero {
+        position: relative;
+        --stage-h: calc(100svh - var(--nav-h));
+    }
 
-  /* ---- Static layout (no JS): photo screen, then the pitch ---------- */
-  .hero-photo-screen {
-    position: relative;
-    height: var(--stage-h);
-    display: flex; align-items: flex-end;
-    padding-bottom: clamp(4.5rem, 10vh, 7rem);
-  }
-  html:not([data-js]) .hero-photo-screen {
-    background:
-      linear-gradient(to top, rgb(18 1 14 / 0.8) 0%, transparent 45%),
-      url('/hero-1100.webp') center 38% / cover no-repeat;
-  }
-  @media (min-width: 48rem) {
-    html:not([data-js]) .hero-photo-screen { background-image: linear-gradient(to top, rgb(18 1 14 / 0.8) 0%, transparent 45%), url('/hero-2000.webp'); }
-  }
-  .hero-pitch { padding-block: var(--space-2xl); }
+    .hero-stop, .hero-cue {
+        display: none;
+    }
 
-  .hero-caption { display: grid; gap: var(--space-2xs); color: #f6e9f1; text-shadow: 0 1px 14px rgb(18 1 14 / 0.85); transform-origin: left bottom; }
-  .hero-caption > * { transform-origin: left center; }
-  .hero-name { font-family: var(--font-display); font-weight: 600; font-size: var(--step-4); line-height: 1.05; color: #fff; }
-  .hero-blurb { font-size: var(--step-1); max-width: 34ch; line-height: 1.45; }
-  .hero-place { font-family: var(--font-tech); font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; color: var(--magenta-300); margin-top: var(--space-2xs); }
+    /* ---- Static layout (no JS): photo screen, then the pitch ---------- */
+    .hero-photo-screen {
+        position: relative;
+        height: var(--stage-h);
+        display: flex;
+        align-items: flex-end;
+        padding-bottom: clamp(4.5rem, 10vh, 7rem);
+    }
 
-  .hero-pitch-inner { display: grid; gap: var(--space-s); }
-  .hero-pitch h1 { font-size: var(--step-5); font-weight: 600; max-width: 15ch; }
-  .hero-lede { max-width: 48ch; font-size: var(--step-1); color: var(--text-muted); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
+    html:not([data-js]) .hero-photo-screen {
+        background: linear-gradient(to top, rgb(18 1 14 / 0.8) 0%, transparent 45%),
+        url('/hero-1100.webp') center 38% / cover no-repeat;
+    }
 
-  .hero-scroll {
-    position: absolute; left: 50%; bottom: 1.25rem; translate: -50% 0;
-    width: 1.5rem; height: 2.4rem; border: 1.5px solid rgb(255 255 255 / 0.6); border-radius: 1rem;
-  }
-  .hero-scroll span { position: absolute; left: 50%; top: 0.45rem; width: 3px; height: 0.5rem; translate: -50% 0; border-radius: 2px; background: #fff; }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-scroll span { animation: nudge 2.2s ease-in-out infinite; }
-    @keyframes nudge { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(0.7rem); opacity: 0; } }
-  }
+    @media (min-width: 48rem) {
+        html:not([data-js]) .hero-photo-screen {
+            background-image: linear-gradient(to top, rgb(18 1 14 / 0.8) 0%, transparent 45%), url('/hero-2000.webp');
+        }
+    }
 
-  /* ---- The scene (JS) ------------------------------------------------ */
-  html[data-js] .hero { height: calc(2 * var(--stage-h)); }
-  html[data-js] .hero-stop, html[data-js] .hero-cue { display: block; position: absolute; left: 0; width: 1px; }
-  html[data-js] .hero-stop { height: 1px; top: 0; }
-  html[data-js] .hero-stop-photo, html[data-js] .hero-stop-pitch { scroll-snap-align: start; scroll-snap-stop: always; }
-  html[data-js] .hero-stop-pitch { top: var(--stage-h); }
-  html[data-js] .hero-stop-exit { top: calc(2 * var(--stage-h)); }
-  html[data-js] .hero-cue { top: 0; height: calc(var(--stage-h) * 0.2); }
-  html[data-js] .hero-cue-returning { height: calc(var(--stage-h) * 0.8); }
-  html[data-js] .hero-cue-land { height: calc(var(--stage-h) * 0.85); }
+    .hero-pitch {
+        padding-block: var(--space-2xl);
+    }
 
-  /* clip: whatever is tossed must never widen the page. */
-  html[data-js] .hero-stage { position: sticky; top: var(--nav-h); height: var(--stage-h); overflow: clip; }
-  html[data-js] .hero-photo-screen { position: absolute; inset: 0; height: auto; }
-  html[data-js] .hero-pitch { position: absolute; inset: 0; display: grid; align-items: center; padding-block: 0; }
+    .hero-caption {
+        display: grid;
+        gap: var(--space-2xs);
+        color: #f6e9f1;
+        text-shadow: 0 1px 14px rgb(18 1 14 / 0.85);
+        transform-origin: left bottom;
+    }
 
-  /* Photo stop -> pitch stop. Leaving: caption is tossed up and away. */
-  /* Returning: the caption settles back in once the photo is back. */
-  html[data-js] .hero-caption > *, html[data-js] .hero-scroll {
-    will-change: transform, opacity;
-    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.35s + var(--i, 0) * 0.07s), opacity 0.5s ease calc(0.35s + var(--i, 0) * 0.07s);
-  }
-  html[data-js] .hero-blurb { --i: 1; }
-  html[data-js] .hero-place { --i: 2; }
-  html[data-js][data-hero='pitch'] .hero-caption > * {
-    /* Tossed: it leaves promptly, rises like something thrown and slows at
-       the top. It stays solid for the first part so the throw is seen, then
-       fades as the pitch comes in. */
-    transform: translate3d(1.5rem, -38vh, 0) rotate(-7deg);
-    opacity: 0;
-    transition:
-      transform 0.5s cubic-bezier(0.2, 0.45, 0.3, 1) calc(var(--i, 0) * 0.04s),
-      opacity 0.22s cubic-bezier(0.4, 0, 1, 1) calc(0.22s + var(--i, 0) * 0.04s);
-  }
-  html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .hero-scroll { opacity: 0; transition: opacity 0.2s; }
-  html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .hero-photo-screen { pointer-events: none; }
+    .hero-caption > * {
+        transform-origin: left center;
+    }
 
-  /* The pitch fades in where it sits, once the tint has covered the photo. */
-  html[data-js] .hero-pitch { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
-  html[data-js][data-hero='pitch'] .hero-pitch { opacity: 1; visibility: visible; transition: opacity 0.45s ease 0.35s, visibility 0s 0.35s; }
+    .hero-name {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: var(--step-4);
+        line-height: 1.05;
+        color: #fff;
+    }
 
-  @media (prefers-reduced-motion: reduce) {
-    html[data-js][data-hero='pitch'] .hero-caption > * { transform: none; }
-  }
+    .hero-blurb {
+        font-size: var(--step-1);
+        max-width: 34ch;
+        line-height: 1.45;
+    }
 
-  @media (min-width: 48rem) {
-    .hero-pitch h1 { font-size: clamp(2.8rem, 1rem + 4vw, 5.25rem); max-width: 14ch; }
-  }
+    .hero-place {
+        font-family: var(--font-tech);
+        font-size: var(--step--1);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--magenta-300);
+        margin-top: var(--space-2xs);
+    }
+
+    .hero-pitch-inner {
+        display: grid;
+        gap: var(--space-s);
+    }
+
+    .hero-pitch h1 {
+        font-size: var(--step-5);
+        font-weight: 600;
+        max-width: 15ch;
+    }
+
+    .hero-lede {
+        max-width: 48ch;
+        font-size: var(--step-1);
+        color: var(--text-muted);
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        margin-top: var(--space-xs);
+    }
+
+    .hero-scroll {
+        position: absolute;
+        left: 50%;
+        bottom: 1.25rem;
+        translate: -50% 0;
+        width: 1.5rem;
+        height: 2.4rem;
+        border: 1.5px solid rgb(255 255 255 / 0.6);
+        border-radius: 1rem;
+    }
+
+    .hero-scroll span {
+        position: absolute;
+        left: 50%;
+        top: 0.45rem;
+        width: 3px;
+        height: 0.5rem;
+        translate: -50% 0;
+        border-radius: 2px;
+        background: #fff;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .hero-scroll span {
+            animation: nudge 2.2s ease-in-out infinite;
+        }
+
+        @keyframes nudge {
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            60% {
+                transform: translateY(0.7rem);
+                opacity: 0;
+            }
+        }
+    }
+
+    /* ---- The scene (JS) ------------------------------------------------ */
+    html[data-js] .hero {
+        height: calc(2 * var(--stage-h));
+    }
+
+    html[data-js] .hero-stop, html[data-js] .hero-cue {
+        display: block;
+        position: absolute;
+        left: 0;
+        width: 1px;
+    }
+
+    html[data-js] .hero-stop {
+        height: 1px;
+        top: 0;
+    }
+
+    html[data-js] .hero-stop-photo, html[data-js] .hero-stop-pitch {
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    html[data-js] .hero-stop-pitch {
+        top: var(--stage-h);
+    }
+
+    html[data-js] .hero-stop-exit {
+        top: calc(2 * var(--stage-h));
+    }
+
+    html[data-js] .hero-cue {
+        top: 0;
+        height: calc(var(--stage-h) * 0.2);
+    }
+
+    html[data-js] .hero-cue-returning {
+        height: calc(var(--stage-h) * 0.8);
+    }
+
+    html[data-js] .hero-cue-land {
+        height: calc(var(--stage-h) * 0.85);
+    }
+
+    /* clip: whatever is tossed must never widen the page. */
+    html[data-js] .hero-stage {
+        position: sticky;
+        top: var(--nav-h);
+        height: var(--stage-h);
+        overflow: clip;
+    }
+
+    html[data-js] .hero-photo-screen {
+        position: absolute;
+        inset: 0;
+        height: auto;
+    }
+
+    html[data-js] .hero-pitch {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        align-items: center;
+        padding-block: 0;
+    }
+
+    /* Photo stop -> pitch stop. Leaving: caption is tossed up and away. */
+    /* Returning: the caption settles back in once the photo is back. */
+    html[data-js] .hero-caption > *, html[data-js] .hero-scroll {
+        will-change: transform, opacity;
+        transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.35s + var(--i, 0) * 0.07s), opacity 0.5s ease calc(0.35s + var(--i, 0) * 0.07s);
+    }
+
+    html[data-js] .hero-blurb {
+        --i: 1;
+    }
+
+    html[data-js] .hero-place {
+        --i: 2;
+    }
+
+    html[data-js][data-hero='pitch'] .hero-caption > * {
+        /* Tossed: it leaves promptly, rises like something thrown and slows at
+           the top. It stays solid for the first part so the throw is seen, then
+           fades as the pitch comes in. */
+        transform: translate3d(1.5rem, -38vh, 0) rotate(-7deg);
+        opacity: 0;
+        transition: transform 0.5s cubic-bezier(0.2, 0.45, 0.3, 1) calc(var(--i, 0) * 0.04s),
+        opacity 0.22s cubic-bezier(0.4, 0, 1, 1) calc(0.22s + var(--i, 0) * 0.04s);
+    }
+
+    html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .hero-scroll {
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    html[data-js]:is([data-hero='leaving'], [data-hero='pitch']) .hero-photo-screen {
+        pointer-events: none;
+    }
+
+    /* The pitch fades in where it sits, once the tint has covered the photo. */
+    html[data-js] .hero-pitch {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0s 0.25s;
+    }
+
+    html[data-js][data-hero='pitch'] .hero-pitch {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.45s ease 0.35s, visibility 0s 0.35s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html[data-js][data-hero='pitch'] .hero-caption > * {
+            transform: none;
+        }
+    }
+
+    @media (min-width: 48rem) {
+        .hero-pitch h1 {
+            font-size: clamp(2.8rem, 1rem + 4vw, 5.25rem);
+            max-width: 14ch;
+        }
+    }
 </style>
 
 <style is:global>
-  /* While inside the opening scene, one scroll always lands on a stop. */
-  html[data-hero-snap] { scroll-snap-type: y mandatory; scroll-padding-top: var(--nav-h); }
-  html[data-hero-snap] .hero-stop-exit { scroll-snap-align: start; }
+    /* While inside the opening scene, one scroll always lands on a stop. */
+    html[data-hero-snap] {
+        scroll-snap-type: y mandatory;
+        scroll-padding-top: var(--nav-h);
+    }
+
+    html[data-hero-snap] .hero-stop-exit {
+        scroll-snap-align: start;
+    }
 </style>

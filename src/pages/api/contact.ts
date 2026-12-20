@@ -1,6 +1,6 @@
-import type { APIRoute } from 'astro';
-import { HCAPTCHA_SECRET, RESEND_API_KEY } from 'astro:env/server';
-import { Resend } from 'resend';
+import type {APIRoute} from 'astro';
+import {HCAPTCHA_SECRET, RESEND_API_KEY} from 'astro:env/server';
+import {Resend} from 'resend';
 
 export const prerender = false;
 
@@ -11,7 +11,7 @@ const SUBJECT = 'Message from contact form';
 const json = (body: { ok: true } | { error: string }, status: number) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8' },
+    headers: {'content-type': 'application/json; charset=utf-8'},
   });
 
 const getErrorMessage = (error: unknown): string => {
@@ -63,45 +63,45 @@ const verifyCaptcha = async (token: string): Promise<boolean> => {
   const response = await fetch('https://hcaptcha.com/siteverify', {
     method: 'POST',
     body: params,
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
   });
   const result = (await response.json()) as { success?: boolean };
   return result.success === true;
 };
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({request}) => {
   let fields: Record<string, unknown>;
   try {
     fields = await readFields(request);
   } catch {
-    return json({ error: 'Invalid request body' }, 400);
+    return json({error: 'Invalid request body'}, 400);
   }
 
   // hCaptcha's widget submits its token as `h-captcha-response` in a plain form.
   const token = fields.token ?? fields['h-captcha-response'];
   if (typeof token !== 'string' || token.length === 0) {
-    return json({ error: 'Invalid captcha token' }, 400);
+    return json({error: 'Invalid captcha token'}, 400);
   }
 
   try {
     if (!(await verifyCaptcha(token))) {
-      return json({ error: 'Invalid captcha token' }, 400);
+      return json({error: 'Invalid captcha token'}, 400);
     }
   } catch (error) {
-    return json({ error: getErrorMessage(error) }, 502);
+    return json({error: getErrorMessage(error)}, 502);
   }
 
-  const { senderEmail, message } = fields;
+  const {senderEmail, message} = fields;
   if (!isValidString(senderEmail, 500)) {
-    return json({ error: 'Invalid sender email' }, 400);
+    return json({error: 'Invalid sender email'}, 400);
   }
   if (!isValidString(message, 5000)) {
-    return json({ error: 'Invalid message' }, 400);
+    return json({error: 'Invalid message'}, 400);
   }
 
   try {
     const resend = new Resend(RESEND_API_KEY);
-    const { error } = await resend.emails.send({
+    const {error} = await resend.emails.send({
       from: FROM,
       to: TO,
       subject: SUBJECT,
@@ -109,10 +109,10 @@ export const POST: APIRoute = async ({ request }) => {
       html: emailHtml(message, senderEmail),
       text: `${message}\n\nThe sender's email is ${senderEmail}`,
     });
-    if (error) return json({ error: getErrorMessage(error) }, 502);
+    if (error) return json({error: getErrorMessage(error)}, 502);
   } catch (error) {
-    return json({ error: getErrorMessage(error) }, 502);
+    return json({error: getErrorMessage(error)}, 502);
   }
 
-  return json({ ok: true }, 200);
+  return json({ok: true}, 200);
 };

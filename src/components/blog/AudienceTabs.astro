@@ -4,57 +4,84 @@
  * link to a static page (/blog, /blog/for/<slug>); on /blog the filter script
  * switches in place instead.
  */
-import { AUDIENCES, AUDIENCE_KEYS, type Audience } from '../../lib/posts';
+import {AUDIENCES, AUDIENCE_KEYS, type Audience} from '../../lib/posts';
 
 interface Props {
   current?: Audience;
   counts: Record<Audience | 'all', number>;
 }
-const { current, counts } = Astro.props;
+const {current, counts} = Astro.props;
 const tabs = [
-  { key: '', label: 'All', href: '/blog', count: counts.all },
-  ...AUDIENCE_KEYS.map((key) => ({ key, label: AUDIENCES[key].label, href: `/blog/for/${AUDIENCES[key].slug}`, count: counts[key] })),
+  {key: '', label: 'All', href: '/blog', count: counts.all},
+  ...AUDIENCE_KEYS.map((key) => ({
+    key,
+    label: AUDIENCES[key].label,
+    href: `/blog/for/${AUDIENCES[key].slug}`,
+    count: counts[key]
+  })),
 ];
 ---
 
 <nav class="tabs" aria-label="Who it's for" data-tabs>
   {tabs.map((t) => (
-    <a
-      class="tab"
-      href={t.href}
-      data-audience={t.key}
-      data-label={t.label}
-      aria-current={(current ?? '') === t.key ? 'page' : undefined}
-    >
-      <span class="tab-label">{t.label}</span>
-      <span class="tab-count" aria-label={`(${t.count} posts)`}>{t.count}</span>
-    </a>
+          <a
+                  class="tab"
+                  href={t.href}
+                  data-audience={t.key}
+                  data-label={t.label}
+                  aria-current={(current ?? '') === t.key ? 'page' : undefined}
+          >
+              <span class="tab-label">{t.label}</span>
+              <span class="tab-count" aria-label={`(${t.count} posts)`}>{t.count}</span>
+          </a>
   ))}
 </nav>
 
 <style>
-  .tabs {
-    display: grid; grid-template-columns: 1fr 1fr;
-    border: 1px solid var(--card-border);
-    background: var(--card);
-    border-radius: 6px;
-    padding: 3px; gap: 3px;
-  }
-  .tab {
-    display: flex; align-items: baseline; justify-content: center; gap: 0.45em;
-    padding: 0.55em 0.9em;
-    border-radius: 4px;
-    font-family: var(--font-tech);
-    font-size: var(--step--1);
-    color: var(--text-muted);
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background-color 0.2s, color 0.2s;
-  }
-  .tab:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); }
-  .tab[aria-current] { background: var(--magenta-500); color: #fff; }
-  .tab-count { font-size: 0.85em; opacity: 0.7; }
-  @media (min-width: 48rem) {
-    .tabs { display: inline-flex; justify-self: start; }
-  }
+    .tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 1px solid var(--card-border);
+        background: var(--card);
+        border-radius: 6px;
+        padding: 3px;
+        gap: 3px;
+    }
+
+    .tab {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 0.45em;
+        padding: 0.55em 0.9em;
+        border-radius: 4px;
+        font-family: var(--font-tech);
+        font-size: var(--step--1);
+        color: var(--text-muted);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.2s, color 0.2s;
+    }
+
+    .tab:hover {
+        color: var(--text);
+        background: color-mix(in srgb, var(--accent) 8%, transparent);
+    }
+
+    .tab[aria-current] {
+        background: var(--magenta-500);
+        color: #fff;
+    }
+
+    .tab-count {
+        font-size: 0.85em;
+        opacity: 0.7;
+    }
+
+    @media (min-width: 48rem) {
+        .tabs {
+            display: inline-flex;
+            justify-self: start;
+        }
+    }
 </style>

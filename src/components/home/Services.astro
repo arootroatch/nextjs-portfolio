@@ -1,40 +1,44 @@
 ---
-import { services, onAi } from '../../data/home';
+import {services, onAi} from '../../data/home';
 import ShopDrawing from './ShopDrawing.astro';
 import TechTag from '../TechTag.astro';
 ---
 
 <section id="build" class="services" aria-labelledby="services-heading">
-  <div class="wrap">
-    <header class="services-header">
-      <p class="kicker">What I build</p>
-      <h2 id="services-heading">Made to measure, for the work you actually do.</h2>
-      <p class="services-lede">
-        Every business runs a little differently. I build software the way a carpenter builds furniture: drawn up for your space, cut to fit, and joined so it holds.
-      </p>
-    </header>
+    <div class="wrap">
+        <header class="services-header">
+            <p class="kicker">What I build</p>
+            <h2 id="services-heading">Made to measure, for the work you actually do.</h2>
+            <p class="services-lede">
+                Every business runs a little differently. I build software the way a carpenter builds furniture: drawn
+                up for your space, cut to fit, and joined so it holds.
+            </p>
+        </header>
 
-    <ul class="services-grid" role="list">
-      {services.map((s) => (
-        <li class="service">
-          <div class="service-drawing">
-            <ShopDrawing kind={s.drawing} label={`Shop drawing: ${s.title}`} />
-          </div>
-          <h3>{s.title}</h3>
-          <p>{s.body}</p>
-          <p class="service-example">e.g. {s.example}</p>
-          <ul class="service-tags" role="list" aria-label="Typical tools">
-            {s.tags.map((t) => <li><TechTag name={t} /></li>)}
-          </ul>
-        </li>
-      ))}
-    </ul>
+        <ul class="services-grid" role="list">
+          {services.map((s) => (
+                  <li class="service">
+                      <div class="service-drawing">
+                          <ShopDrawing kind={s.drawing} label={`Shop drawing: ${s.title}`}/>
+                      </div>
+                      <h3>{s.title}</h3>
+                      <p>{s.body}</p>
+                      <p class="service-example">e.g. {s.example}</p>
+                      <ul class="service-tags" role="list" aria-label="Typical tools">
+                        {s.tags.map((t) =>
+                                <li>
+                                    <TechTag name={t}/>
+                                </li>)}
+                      </ul>
+                  </li>
+          ))}
+        </ul>
 
-    <aside class="on-ai reveal">
-      <h3>{onAi.heading}</h3>
-      <p>{onAi.body}</p>
-    </aside>
-  </div>
+        <aside class="on-ai reveal">
+            <h3>{onAi.heading}</h3>
+            <p>{onAi.body}</p>
+        </aside>
+    </div>
 </section>
 
 <script>
@@ -49,7 +53,7 @@ import TechTag from '../TechTag.astro';
           io.unobserve(e.target);
         }
       },
-      { threshold: 0.55 },
+      {threshold: 0.55},
     );
     drawings.forEach((d) => io.observe(d));
   } else {
@@ -58,49 +62,106 @@ import TechTag from '../TechTag.astro';
 </script>
 
 <style>
-  .services { padding-block: var(--space-2xl); position: relative; }
-  .services-header { display: grid; gap: var(--space-s); max-width: 44rem; margin-bottom: var(--space-xl); }
-  .services-header h2 { font-size: var(--step-4); }
-  .services-lede { color: var(--text-muted); font-size: var(--step-1); }
+    .services {
+        padding-block: var(--space-2xl);
+        position: relative;
+    }
 
-  .services-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-m); }
-  .service {
-    display: grid; align-content: start; gap: var(--space-xs);
-    padding: var(--space-m);
-    border: 1px solid var(--card-border);
-    border-radius: calc(var(--radius) * 1.4);
-    background: color-mix(in srgb, var(--bg-raised) 90%, transparent);
-  }
-  .service-drawing {
-    margin: calc(var(--space-m) * -1) calc(var(--space-m) * -1) var(--space-xs);
-    padding: var(--space-m) var(--space-m) var(--space-xs);
-    border-bottom: 1px dashed var(--card-border);
-    /* Faint drafting-paper grid behind each drawing. */
-    background-image:
-      linear-gradient(var(--rule) 1px, transparent 1px),
-      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-    background-size: 20px 20px;
-    background-position: -1px -1px;
-    border-radius: calc(var(--radius) * 1.4) calc(var(--radius) * 1.4) 0 0;
-  }
-  .service h3 { font-size: var(--step-2); margin-top: var(--space-xs); }
-  .service p { color: var(--text-muted); }
-  .service-example { font-family: var(--font-hand); color: var(--accent) !important; }
-  .service-tags { list-style: none; padding: 0; margin: var(--space-2xs) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+    .services-header {
+        display: grid;
+        gap: var(--space-s);
+        max-width: 44rem;
+        margin-bottom: var(--space-xl);
+    }
 
-  .on-ai {
-    margin-top: var(--space-l);
-    display: grid; gap: var(--space-xs);
-    padding: var(--space-m) var(--space-l);
-    border-left: 3px solid var(--accent);
-    background: color-mix(in srgb, var(--bg-raised) 85%, transparent);
-    border-radius: 0 var(--radius) var(--radius) 0;
-    max-width: 50rem;
-  }
-  .on-ai h3 { font-family: var(--font-tech); font-weight: 400; font-size: var(--step-1); color: var(--accent); }
-  .on-ai p { font-size: var(--step-0); }
+    .services-header h2 {
+        font-size: var(--step-4);
+    }
 
-  @media (min-width: 52rem) {
-    .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l); }
-  }
+    .services-lede {
+        color: var(--text-muted);
+        font-size: var(--step-1);
+    }
+
+    .services-grid {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: var(--space-m);
+    }
+
+    .service {
+        display: grid;
+        align-content: start;
+        gap: var(--space-xs);
+        padding: var(--space-m);
+        border: 1px solid var(--card-border);
+        border-radius: calc(var(--radius) * 1.4);
+        background: color-mix(in srgb, var(--bg-raised) 90%, transparent);
+    }
+
+    .service-drawing {
+        margin: calc(var(--space-m) * -1) calc(var(--space-m) * -1) var(--space-xs);
+        padding: var(--space-m) var(--space-m) var(--space-xs);
+        border-bottom: 1px dashed var(--card-border);
+        /* Faint drafting-paper grid behind each drawing. */
+        background-image: linear-gradient(var(--rule) 1px, transparent 1px),
+        linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+        background-size: 20px 20px;
+        background-position: -1px -1px;
+        border-radius: calc(var(--radius) * 1.4) calc(var(--radius) * 1.4) 0 0;
+    }
+
+    .service h3 {
+        font-size: var(--step-2);
+        margin-top: var(--space-xs);
+    }
+
+    .service p {
+        color: var(--text-muted);
+    }
+
+    .service-example {
+        font-family: var(--font-hand);
+        color: var(--accent) !important;
+    }
+
+    .service-tags {
+        list-style: none;
+        padding: 0;
+        margin: var(--space-2xs) 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2xs);
+    }
+
+    .on-ai {
+        margin-top: var(--space-l);
+        display: grid;
+        gap: var(--space-xs);
+        padding: var(--space-m) var(--space-l);
+        border-left: 3px solid var(--accent);
+        background: color-mix(in srgb, var(--bg-raised) 85%, transparent);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        max-width: 50rem;
+    }
+
+    .on-ai h3 {
+        font-family: var(--font-tech);
+        font-weight: 400;
+        font-size: var(--step-1);
+        color: var(--accent);
+    }
+
+    .on-ai p {
+        font-size: var(--step-0);
+    }
+
+    @media (min-width: 52rem) {
+        .services-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--space-l);
+        }
+    }
 </style>

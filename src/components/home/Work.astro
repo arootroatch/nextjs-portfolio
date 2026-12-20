@@ -1,56 +1,129 @@
 ---
-import { projects } from '../../data/projects';
+import {projects} from '../../data/projects';
 import TechTag from '../TechTag.astro';
 ---
 
 <section id="work" class="work" aria-labelledby="work-heading">
-  <div class="wrap">
-    <header class="work-header">
-      <p class="kicker">Selected work</p>
-      <h2 id="work-heading">A few things I’ve built.</h2>
-    </header>
-    <ul class="work-grid" role="list">
-      {projects.map((p) => (
-        <li class="project reveal">
-          <div class="project-shot">
-            <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" decoding="async" />
-          </div>
-          <div class="project-copy">
-            <h3>{p.title}</h3>
-            <p>{p.description}</p>
-            <ul class="project-tags" role="list">{p.tags.map((t) => <li><TechTag name={t} /></li>)}</ul>
-            <p class="project-links">
-              {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} <span aria-hidden="true">↗</span></a>)}
-            </p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </div>
+    <div class="wrap">
+        <header class="work-header">
+            <p class="kicker">Selected work</p>
+            <h2 id="work-heading">A few things I’ve built.</h2>
+        </header>
+        <ul class="work-grid" role="list">
+          {projects.map((p) => (
+                  <li class="project reveal">
+                      <div class="project-shot">
+                          <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" decoding="async"/>
+                      </div>
+                      <div class="project-copy">
+                          <h3>{p.title}</h3>
+                          <p>{p.description}</p>
+                          <ul class="project-tags" role="list">{p.tags.map((t) =>
+                                  <li>
+                                      <TechTag name={t}/>
+                                  </li>)}</ul>
+                          <p class="project-links">
+                            {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} <span
+                                    aria-hidden="true">↗</span></a>)}
+                          </p>
+                      </div>
+                  </li>
+          ))}
+        </ul>
+    </div>
 </section>
 
 <style>
-  .work { padding-block: var(--space-2xl); }
-  .work-header { display: grid; gap: var(--space-s); margin-bottom: var(--space-xl); }
-  .work-header h2 { font-size: var(--step-4); }
-  .work-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-l); }
-  .project {
-    display: grid; overflow: hidden;
-    border: 1px solid var(--card-border); border-radius: calc(var(--radius) * 1.4);
-    background: color-mix(in srgb, var(--bg-raised) 90%, transparent);
-  }
-  .project-shot { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--card-border); background: var(--plum-950); }
-  .project-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.6s var(--ease-out); }
-  @media (prefers-reduced-motion: no-preference) {
-    .project:hover .project-shot img { transform: scale(1.03); }
-  }
-  .project-copy { padding: var(--space-m); display: grid; gap: var(--space-xs); align-content: start; }
-  .project h3 { font-size: var(--step-2); }
-  .project p { color: var(--text-muted); }
-  .project-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
-  .project-links { display: flex; flex-wrap: wrap; gap: var(--space-m); margin-top: var(--space-2xs); }
-  .project-links a { font-weight: 600; text-decoration: none; }
-  @media (min-width: 52rem) {
-    .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
+    .work {
+        padding-block: var(--space-2xl);
+    }
+
+    .work-header {
+        display: grid;
+        gap: var(--space-s);
+        margin-bottom: var(--space-xl);
+    }
+
+    .work-header h2 {
+        font-size: var(--step-4);
+    }
+
+    .work-grid {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: var(--space-l);
+    }
+
+    .project {
+        display: grid;
+        overflow: hidden;
+        border: 1px solid var(--card-border);
+        border-radius: calc(var(--radius) * 1.4);
+        background: color-mix(in srgb, var(--bg-raised) 90%, transparent);
+    }
+
+    .project-shot {
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border-bottom: 1px solid var(--card-border);
+        background: var(--plum-950);
+    }
+
+    .project-shot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        transition: transform 0.6s var(--ease-out);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .project:hover .project-shot img {
+            transform: scale(1.03);
+        }
+    }
+
+    .project-copy {
+        padding: var(--space-m);
+        display: grid;
+        gap: var(--space-xs);
+        align-content: start;
+    }
+
+    .project h3 {
+        font-size: var(--step-2);
+    }
+
+    .project p {
+        color: var(--text-muted);
+    }
+
+    .project-tags {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2xs);
+    }
+
+    .project-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-m);
+        margin-top: var(--space-2xs);
+    }
+
+    .project-links a {
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    @media (min-width: 52rem) {
+        .work-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
 </style>

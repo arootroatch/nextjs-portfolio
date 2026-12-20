@@ -13,20 +13,42 @@ interface Props {
   all?: boolean;
   hidden?: boolean;
 }
-const { name, href, count, current = false, all = false, hidden = false } = Astro.props;
+const {name, href, count, current = false, all = false, hidden = false} = Astro.props;
 ---
 
-<a class="tag chip" href={href} aria-current={current ? 'true' : undefined} data-tag-all={all ? '' : undefined} data-name={name} hidden={hidden}>
+<a class="tag chip" href={href} aria-current={current ? 'true' : undefined} data-tag-all={all ? '' : undefined}
+   data-name={name} hidden={hidden}>
   {name}
   {count != null && <span class="chip-count" data-count>{count}</span>}
 </a>
 
 <style>
-  .chip[hidden] { display: none; }
-  /* flex: none: Safari otherwise shrinks chips in the phone's one-line scroll
-     row and clips the count against the right edge. */
-  .chip { flex: none; padding: 0.3em 0.9em; transition: border-color 0.2s, color 0.2s, background-color 0.2s; }
-  .chip-count { font-family: var(--font-tech); font-size: 0.85em; opacity: 0.7; }
-  .chip[aria-current] { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 14%, transparent); }
-  .chip:hover { border-color: var(--accent); color: var(--text); }
+    .chip[hidden] {
+        display: none;
+    }
+
+    /* flex: none: Safari otherwise shrinks chips in the phone's one-line scroll
+       row and clips the count against the right edge. */
+    .chip {
+        flex: none;
+        padding: 0.3em 0.9em;
+        transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+
+    .chip-count {
+        font-family: var(--font-tech);
+        font-size: 0.85em;
+        opacity: 0.7;
+    }
+
+    .chip[aria-current] {
+        border-color: var(--accent);
+        color: var(--text);
+        background: color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+
+    .chip:hover {
+        border-color: var(--accent);
+        color: var(--text);
+    }
 </style>

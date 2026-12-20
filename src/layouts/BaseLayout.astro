@@ -19,17 +19,18 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content={ogType} />
-    <meta name="theme-color" content="#1b0116" />
-    {canonical && <link rel="canonical" href={canonical} />}
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="description" content={description}/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:type" content={ogType}/>
+    <meta name="theme-color" content="#1b0116"/>
+  {canonical &&
+          <link rel="canonical" href={canonical}/>}
+    <link rel="sitemap" href="/sitemap-index.xml"/>
     <script is:inline>
       // Runs before paint: mark JS as available (enables enhanced, animated
       // states) and restore a saved theme, else follow the OS.
@@ -37,31 +38,37 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
         var d = document.documentElement;
         d.setAttribute('data-js', '');
         var t = null;
-        try { t = localStorage.getItem('theme'); } catch (e) {}
+        try {
+          t = localStorage.getItem('theme');
+        } catch (e) {
+        }
         if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         d.setAttribute('data-theme', t);
       })();
     </script>
-    <slot name="head" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader />
-    <main id="main">
-      <slot />
-    </main>
-    <SiteFooter />
-    <script>
-      // Shared scroll reveal: one observer, each element revealed once.
-      const els = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-        }, { rootMargin: '0px 0px -10% 0px' });
-        els.forEach((el) => io.observe(el));
-      } else {
-        els.forEach((el) => el.classList.add('is-visible'));
+    <slot name="head"/>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<SiteHeader/>
+<main id="main">
+    <slot/>
+</main>
+<SiteFooter/>
+<script>
+  // Shared scroll reveal: one observer, each element revealed once.
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
       }
-    </script>
-  </body>
+    }, {rootMargin: '0px 0px -10% 0px'});
+    els.forEach((el) => io.observe(el));
+  } else {
+    els.forEach((el) => el.classList.add('is-visible'));
+  }
+</script>
+</body>
 </html>
