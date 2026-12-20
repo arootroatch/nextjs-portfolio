@@ -103,27 +103,29 @@ const share = [
     });
   }
 
-  // Mark the section being read: the last heading to pass a line a little
-  // below the header. No scroll listener: an IntersectionObserver watches
-  // each heading cross a thin band at that line, in either direction.
+  // Mark the section being read: the last heading above a line a little
+  // below the header, or none before the first. No scroll listener: an
+  // IntersectionObserver watches a 1px band at that line, so it reports the
+  // moment a heading's edge crosses it, and each report re-reads where the
+  // headings are rather than trusting the entries (its first report lists
+  // every heading at once). The band is in pixels, so it is redrawn on resize.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
   const headings = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
   if (links.length && headings.every(Boolean)) {
-    const setActive = (i: number) =>
-      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
     const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) * 16 || 64;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const i = headings.indexOf(e.target as HTMLElement);
-          if (e.isIntersecting) setActive(i);
-          // Left the band downward: scrolling back up past it.
-          else if (e.rootBounds && e.boundingClientRect.top > e.rootBounds.top) setActive(i - 1);
-        }
-      },
-      {rootMargin: `-${nav + 24}px 0px -70% 0px`},
-    );
-    headings.forEach((h) => io.observe(h!));
+    const line = nav + 24;
+    const markActive = () => {
+      const i = headings.findLastIndex((h) => h!.getBoundingClientRect().top <= line);
+      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    };
+    let io: IntersectionObserver | undefined;
+    const watch = () => {
+      io?.disconnect();
+      io = new IntersectionObserver(markActive, {rootMargin: `-${line}px 0px -${window.innerHeight - line - 1}px 0px`});
+      headings.forEach((h) => io!.observe(h!));
+    };
+    watch();
+    window.addEventListener('resize', watch);
   }
 </script>
 
