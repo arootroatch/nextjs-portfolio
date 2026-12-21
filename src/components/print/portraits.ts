@@ -12,6 +12,10 @@ import laptop from '../../assets/print/alex-cutout-laptop-graded.png';
 import laptopOutline from '../../assets/print/alex-outline-laptop.json';
 import field from '../../assets/print/alex-cutout-field-graded.png';
 import fieldOutline from '../../assets/print/alex-outline-field.json';
+import standing from '../../assets/print/alex-cutout-standing-graded.png';
+import standingOutline from '../../assets/print/alex-outline-standing.json';
+import standing2 from '../../assets/print/alex-cutout-standing2-graded.png';
+import standing2Outline from '../../assets/print/alex-outline-standing2.json';
 
 export type Photo = (typeof photos)[number];
 
@@ -35,4 +39,10 @@ export const portraits: Record<Photo, Portrait> = {
   // Crouching in the field (biz card prospects/AfterlightImage 18.jpg). The photo's bottom edge
   // must stay past the bleed.
   field: { image: field, outline: fieldOutline, width: 2.05, left: 2.16, top: 0.46 },
+  // Standing straight on: the smiling photo's pose straightened in Gemini
+  // (biz card prospects/Gemini_Generated_Image_2a1f4a37f59fabfe.jpeg), about 450 dpi
+  // here. The photo's bottom edge must stay past the bleed.
+  standing: { image: standing, outline: standingOutline, width: 2.15, left: 1.92, top: -0.02 },
+  // Another Gemini take on the same pose (biz card prospects/Gemini_Generated_Image_143d8208a919fcb3.jpeg).
+  standing2: { image: standing2, outline: standing2Outline, width: 2.15, left: 1.91, top: -0.02 },
 };

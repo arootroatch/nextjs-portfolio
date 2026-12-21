@@ -3,7 +3,7 @@
  * Print pages for the business card. Dev only: getStaticPaths returns
  * nothing in a production build, so none of this ships with the site.
  *
- *   /print                    every front and the shared back, large
+ *   /print                    every dark front together, then every light one, then the back
  *   /print/card-front         a front alone, sized for PDF export; the others
  *   /print/card-front-light   are card-front-<photo>[-light], listed in
  *   ...                       src/data/card-fronts.mjs
@@ -15,7 +15,7 @@
 import PrintPage from '../../components/print/PrintPage.astro';
 import CardFront from '../../components/print/CardFront.astro';
 import CardBack from '../../components/print/CardBack.astro';
-import { fronts } from '../../data/card-fronts.mjs';
+import { fronts, themes } from '../../data/card-fronts.mjs';
 
 export function getStaticPaths() {
   if (!import.meta.env.DEV) return [];
@@ -32,7 +32,19 @@ const { front } = Astro.props;
 
 {!slug && (
   <PrintPage title="Business card">
-    {fronts.map((f) => <CardFront photo={f.photo} theme={f.theme} />)}
+    {themes.map((t) => (
+      <section class="print-theme">
+        <h2>{t}</h2>
+        <div class="print-theme-cards">
+          {fronts.filter((f) => f.theme === t).map((f) => (
+            <figure>
+              <CardFront photo={f.photo} theme={f.theme} />
+              <figcaption>{f.photo}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    ))}
     <CardBack />
   </PrintPage>
 )}
@@ -46,3 +58,18 @@ const { front } = Astro.props;
     <CardBack />
   </PrintPage>
 )}
+
+<style>
+  /* The preview page: each theme's fronts together, small enough to compare at a glance. */
+  .print-theme { flex-basis: 100%; --preview-zoom: 1.15; }
+  .print-theme h2 {
+    margin: 0 0 1rem;
+    font: 600 0.8rem/1 system-ui, sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d9c9d3;
+  }
+  .print-theme-cards { display: flex; flex-wrap: wrap; gap: 1.75rem 2rem; }
+  .print-theme figure { margin: 0; }
+  .print-theme figcaption { margin-top: 0.4rem; font: 0.75rem system-ui, sans-serif; color: #a8979f; }
+</style>
