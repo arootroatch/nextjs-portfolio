@@ -3,7 +3,7 @@
 // The photos themselves, and how each is framed, are in
 // src/components/print/portraits.ts.
 
-export const photos = /** @type {const} */ (['smiling', 'laptop', 'field', 'standing', 'standing2']);
+export const photos = /** @type {const} */ (['smiling', 'laptop', 'laptop-plum', 'field', 'standing', 'standing2']);
 export const themes = /** @type {const} */ (['dark', 'light']);
 
 // card-front, card-front-light, card-front-laptop, card-front-laptop-light, ...

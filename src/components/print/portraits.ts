@@ -10,6 +10,7 @@ import smiling from '../../assets/print/alex-cutout-smiling-graded.png';
 import smilingOutline from '../../assets/print/alex-outline-smiling.json';
 import laptop from '../../assets/print/alex-cutout-laptop-graded.png';
 import laptopOutline from '../../assets/print/alex-outline-laptop.json';
+import laptopPlum from '../../assets/print/alex-cutout-laptop-plum-graded.png';
 import field from '../../assets/print/alex-cutout-field-graded.png';
 import fieldOutline from '../../assets/print/alex-outline-field.json';
 import standing from '../../assets/print/alex-cutout-standing-graded.png';
@@ -36,6 +37,10 @@ export const portraits: Record<Photo, Portrait> = {
   // (biz card prospects/AfterlightImage 4.JPG), framed shoulders-up: the left
   // shoulder just clears the email line, and the hair just reaches the safe line.
   laptop: { image: laptop, outline: laptopOutline, width: 2.4, left: 1.97, top: 0.14 },
+  // The same photo with only the jacket and sweater recoloured plum brown, so
+  // the orange leather stops fighting the plum card. Same shape, so it shares
+  // the laptop outline and framing.
+  'laptop-plum': { image: laptopPlum, outline: laptopOutline, width: 2.4, left: 1.97, top: 0.14 },
   // Crouching in the field (biz card prospects/AfterlightImage 18.jpg). The photo's bottom edge
   // must stay past the bleed.
   field: { image: field, outline: fieldOutline, width: 2.05, left: 2.16, top: 0.46 },
