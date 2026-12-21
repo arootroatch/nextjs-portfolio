@@ -7,10 +7,7 @@ export const card = {
   trade: 'Software craftsman',
   place: 'Upper Cumberland, Tennessee',
   services: ['Websites', 'Booking systems', 'Integrations', 'Custom web apps'],
-  contacts: [
-    { label: 'Email', value: 'alex@arootroatch.dev' },
-    { label: 'Web', value: 'arootroatch.dev' },
-  ],
+  contacts: ['alex@arootroatch.dev', 'arootroatch.dev'],
   // Printed small along the foot of the notes side.
   footer: 'arootroatch.dev',
   // Where the QR code on the notes side goes.

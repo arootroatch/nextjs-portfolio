@@ -17,7 +17,7 @@ const {items} = Astro.props;
 {items.length > 0 && (
 <section class="featured" aria-labelledby="featured-h">
     <div class="featured-head">
-        <h2 id="featured-h" class="kicker">Featured</h2>
+        <h2 id="featured-h">Featured</h2>
         <p class="featured-note" aria-hidden="true">start here</p>
     </div>
     <ul class="sheets" role="list">
@@ -59,9 +59,8 @@ const {items} = Astro.props;
         gap: var(--space-s);
     }
 
-    .featured-head .kicker {
-        font-size: var(--step--1);
-        font-weight: 400;
+    .featured-head h2 {
+        font-size: var(--step-1);
     }
 
     .featured-note {

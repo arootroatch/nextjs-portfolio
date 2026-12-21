@@ -7,7 +7,6 @@ export const hero = {
   blurb: 'Custom websites, booking systems, and integrations, built by hand for businesses across Tennessee.',
   place: 'Upper Cumberland, Tennessee',
   // Second screen: the pitch, once the photo has fallen into the page.
-  kicker: 'Custom software · Upper Cumberland, Tennessee',
   heading: 'Software built by hand, for the way your business actually works.',
   lede:
     "I'm Alex Root-Roatch. I build websites, booking systems, and the connections between the tools you already use, written carefully, tested thoroughly, and made to last.",
@@ -63,7 +62,6 @@ export const onAi = {
 };
 
 export const process = {
-  kicker: 'How a project works',
   heading: 'Measure twice, cut once.',
   steps: [
     {
@@ -94,7 +92,6 @@ export const process = {
 // move, up to the Cumberland Plateau. Each stop names where Alex was (and its
 // elevation) and the towns the contour map should frame while it's read.
 export const journey = {
-  kicker: 'About me',
   heading: 'From the Nashville basin to the Cumberland Plateau.',
   stops: [
     {
@@ -133,7 +130,6 @@ export const journey = {
 };
 
 export const contact = {
-  kicker: 'Start a project',
   heading: 'Tell me what you’re trying to get done.',
   body:
     "A sentence or two is plenty. I'll write back within a business day, and we can set up a call if it sounds like a fit.",

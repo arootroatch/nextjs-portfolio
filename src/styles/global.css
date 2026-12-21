@@ -126,14 +126,6 @@ a:hover { color: var(--accent-strong); }
 }
 .skip-link:focus { top: 1rem; }
 
-.kicker {
-  font-family: var(--font-tech);
-  font-size: var(--step--1);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
 .button {
   display: inline-flex; align-items: center; gap: 0.5em;
   padding: 0.8em 1.4em;

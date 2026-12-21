@@ -38,14 +38,9 @@ const grid =
       <p class="front-place">{card.place}</p>
     </div>
     <p class="front-services">{card.services.join(' · ')}</p>
-    <dl class="front-contacts">
-      {card.contacts.map((c) => (
-        <div>
-          <dt>{c.label}</dt>
-          <dd>{c.value}</dd>
-        </div>
-      ))}
-    </dl>
+    <ul class="front-contacts">
+      {card.contacts.map((c) => <li>{c}</li>)}
+    </ul>
   </div>
 
   <!--<div class="print-guides" aria-hidden="true"></div>-->
@@ -110,22 +105,12 @@ const grid =
   .front-place {
     margin-top: 0.08in;
     font-family: var(--font-tech);
-    font-size: 5.4pt;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 6.4pt;
     color: var(--place);
     opacity: 0.85;
   }
   .front-services { margin-top: auto; font-family: var(--font-tech); max-width: 1.55in; font-size: 6.4pt; line-height: 1.45; color: var(--muted); }
-  .front-contacts { margin: 0.1in 0 0; display: grid; gap: 0.04in; }
-  /* Labels and addresses share one size. At 8pt the email ends where the photos are framed to clear it. */
-  .front-contacts div { display: grid; grid-template-columns: 0.58in auto; align-items: baseline; }
-  .front-contacts dt {
-    font-family: var(--font-tech);
-    font-size: 8pt;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-  }
-  .front-contacts dd { margin: 0; font-family: var(--font-tech); font-size: 8pt; color: var(--heading); }
+  /* Unlabeled: an email address and a web address explain themselves. */
+  .front-contacts { margin: 0.1in 0 0; padding: 0; list-style: none; display: grid; gap: 0.04in; }
+  .front-contacts li { font-family: var(--font-tech); font-size: 9pt; color: var(--heading); }
 </style>
