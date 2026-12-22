@@ -17,7 +17,7 @@ import {game} from '../../data/home';
     <div class="wrap ttt-grid">
         <h2 id="ttt-heading" class="ttt-heading">{game.heading[0]} <span class="nowrap">{game.heading[1]}</span></h2>
 
-        <div class="ttt" data-ttt>
+        <div class="ttt raised" data-ttt>
             <p class="ttt-fallback" data-ttt-fallback>
                 <a href={game.site} target="_blank" rel="noopener">Play it on its own site <span
                         aria-hidden="true">↗</span></a>
@@ -89,10 +89,6 @@ import {game} from '../../data/home';
         align-content: center;
         min-height: calc(4 * var(--cell4) + 10rem + 2 * var(--space-l) + 2px);
         padding: var(--space-l) var(--space-m);
-        border: 1px solid var(--card-border);
-        border-radius: calc(var(--radius) * 1.4);
-        background: var(--raised-sheen), var(--raised-glow), color-mix(in srgb, var(--bg-raised) 92%, transparent);
-        box-shadow: var(--raised-shadow);
         text-align: center;
     }
 

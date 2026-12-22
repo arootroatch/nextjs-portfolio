@@ -10,7 +10,7 @@ import TechTag from '../TechTag.astro';
         </header>
         <ul class="work-grid" role="list">
           {projects.map((p) => (
-                  <li class="project reveal">
+                  <li class="project raised reveal">
                     {p.video ? (
                       <button type="button" class="project-shot project-play" data-video={p.video}
                               data-video-title={p.title} aria-label={`Play the ${p.title} demo`}>
@@ -112,9 +112,6 @@ import TechTag from '../TechTag.astro';
     .project {
         display: grid;
         overflow: hidden;
-        border: 1px solid var(--card-border);
-        border-radius: calc(var(--radius) * 1.4);
-        background: color-mix(in srgb, var(--bg-raised) 90%, transparent);
     }
 
     .project-shot {

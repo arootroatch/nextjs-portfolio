@@ -16,7 +16,7 @@ import TechTag from '../TechTag.astro';
 
         <ul class="services-grid" role="list">
           {services.map((s) => (
-                  <li class="service">
+                  <li class="service raised">
                       <div class="service-drawing">
                           <ShopDrawing kind={s.drawing} label={`Shop drawing: ${s.title}`}/>
                       </div>
@@ -95,9 +95,6 @@ import TechTag from '../TechTag.astro';
         align-content: start;
         gap: var(--space-xs);
         padding: var(--space-m);
-        border: 1px solid var(--card-border);
-        border-radius: calc(var(--radius) * 1.4);
-        background: color-mix(in srgb, var(--bg-raised) 90%, transparent);
     }
 
     .service-drawing {
