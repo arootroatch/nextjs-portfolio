@@ -118,19 +118,22 @@ a:hover { color: var(--accent-strong); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: var(--magenta-500); color: #fff; }
 
-/* A raised card: lit from above (a sheen and a soft magenta glow to layer
-   over its background, and a highlight along its top edge) and lifted off
-   the page by a soft shadow. */
+/* A raised card: lit from above (a sheen and a soft magenta glow over its
+   background, and a highlight along its top edge) and lifted off the page
+   by a soft shadow. The glow rests up and to the left; on a card marked
+   data-glow-follow, src/scripts/glow-follow.ts moves it with the pointer. */
+@property --glow-x { syntax: '<percentage>'; inherits: false; initial-value: 30%; }
+@property --glow-y { syntax: '<percentage>'; inherits: false; initial-value: 25%; }
 :root {
   --raised-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.035), transparent 45%);
-  --raised-glow: radial-gradient(ellipse 110% 90% at 30% 25%, rgb(224 79 184 / 0.13), transparent 75%);
+  --raised-glow-color: rgb(224 79 184 / 0.13);
   --raised-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07),
     0 1px 2px rgb(0 0 0 / 0.35),
     0 24px 48px -20px rgb(0 0 0 / 0.65);
 }
 :root[data-theme='light'] {
   --raised-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.6), transparent 45%);
-  --raised-glow: radial-gradient(ellipse 110% 90% at 30% 25%, rgb(194 37 158 / 0.07), transparent 75%);
+  --raised-glow-color: rgb(194 37 158 / 0.07);
   --raised-shadow: inset 0 1px 0 #fff,
     0 1px 2px rgb(125 20 104 / 0.08),
     0 24px 48px -22px rgb(125 20 104 / 0.28);
@@ -138,9 +141,13 @@ a:hover { color: var(--accent-strong); }
 .raised {
   border: 1px solid var(--card-border);
   border-radius: calc(var(--radius) * 1.4);
-  background: var(--raised-sheen), var(--raised-glow), color-mix(in srgb, var(--bg-raised) 92%, transparent);
+  background: var(--raised-sheen),
+    radial-gradient(ellipse 110% 90% at var(--glow-x) var(--glow-y), var(--raised-glow-color), transparent 75%),
+    color-mix(in srgb, var(--bg-raised) 92%, transparent);
   box-shadow: var(--raised-shadow);
 }
+/* Eases the glow after the pointer, and home again when it leaves. */
+[data-glow-follow] { transition: --glow-x 0.5s var(--ease-out), --glow-y 0.5s var(--ease-out); }
 
 .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
 .visually-hidden {
