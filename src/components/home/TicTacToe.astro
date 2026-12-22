@@ -319,11 +319,12 @@ import {game} from '../../data/home';
     }
 
     @media (min-width: 56rem) {
-        /* The game on the left, its heading beside it. The heading stays
-           first in the markup, so it is still read first. */
+        /* The game on the left, its heading beside it, level with the
+           card's top. The heading stays first in the markup, so it is still
+           read first. */
         .ttt-grid {
             grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-            align-items: center;
+            align-items: start;
         }
 
         .ttt {
