@@ -39,15 +39,4 @@ export const projects: Project[] = [
     image: "/sound-roots.gif",
     links: [{ label: "Visit site", href: "https://www.soundrootsproductions.com/" }],
   },
-  {
-    title: "Full Stack Tic-Tac-Toe",
-    description:
-      "Postgres or EDN database? Terminal, desktop, or web? 3x3, 4x4, or 3x3x3? The most fully-architected Tic-Tac-Toe you've ever seen.",
-    tags: ["Clojure", "SQL"],
-    image: "/ticTacToe.png",
-    links: [
-      { label: "Play it", href: "https://tic-tac-toe-clojure.vercel.app/" },
-      { label: "Code", href: "https://github.com/arootroatch/tic-tac-toe-clojure" },
-    ],
-  },
 ];

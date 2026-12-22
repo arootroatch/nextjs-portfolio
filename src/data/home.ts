@@ -134,3 +134,9 @@ export const contact = {
   body:
     "A sentence or two is plenty. I'll write back within a business day, and we can set up a call if it sounds like a fit.",
 };
+
+export const game = {
+  // Two parts, so the game's name never breaks at its hyphens.
+  heading: ['Care for a game of', 'Tic-Tac-Toe?'],
+  site: 'https://tic-tac-toe.arootroatch.dev/',
+};

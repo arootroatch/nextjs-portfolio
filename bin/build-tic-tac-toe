@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+#
+# Builds the tic-tac-toe game's production ClojureScript bundle and copies it
+# into this site, where the home page's game section loads it.
+#
+# Expects the tic-tac-toe repo beside this one:
+#   <parent>/nextjs-portfolio
+#   <parent>/tic-tac-toe
+#
+# Usage: bin/build-tic-tac-toe [--no-pull]
+#   --no-pull   build the tic-tac-toe repo as it is, without pulling first
+#               (for trying out changes that aren't pushed yet)
+
+set -euo pipefail
+
+PORTFOLIO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TTT_DIR="$(dirname "$PORTFOLIO_DIR")/tic-tac-toe"
+BUNDLE="resources/public/cljs/tic_tac_toe.js"
+DEST_DIR="$PORTFOLIO_DIR/public/tic-tac-toe"
+DEST="$DEST_DIR/tic-tac-toe.js"
+
+fail() {
+  echo "build-tic-tac-toe: $*" >&2
+  exit 1
+}
+
+pull=true
+for arg in "$@"; do
+  case "$arg" in
+    --no-pull) pull=false ;;
+    -h|--help) sed -n '3,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) fail "unknown option '$arg' (try --help)" ;;
+  esac
+done
+
+[ -d "$TTT_DIR" ] || fail "no tic-tac-toe repo at $TTT_DIR. Clone it beside this repo first."
+[ -f "$TTT_DIR/deps.edn" ] || fail "$TTT_DIR is there but has no deps.edn, so it doesn't look like the tic-tac-toe repo."
+git -C "$TTT_DIR" rev-parse --git-dir >/dev/null 2>&1 || fail "$TTT_DIR is not a git repository."
+command -v clojure >/dev/null 2>&1 || fail "the Clojure CLI ('clojure') isn't installed or isn't on PATH."
+
+cd "$TTT_DIR"
+branch="$(git rev-parse --abbrev-ref HEAD)"
+
+if $pull; then
+  git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1 \
+    || fail "branch '$branch' in $TTT_DIR has no upstream to pull from. Push it, or rerun with --no-pull."
+  echo "Pulling $branch in $TTT_DIR..."
+  git pull --ff-only || fail "git pull failed in $TTT_DIR. Nothing was built or copied."
+fi
+
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  echo "Warning: $TTT_DIR has uncommitted changes, and they will be in the bundle." >&2
+fi
+
+commit="$(git rev-parse --short HEAD)"
+echo "Building the production bundle from $branch @ $commit..."
+# Same steps as the tic-tac-toe repo's deploy: a clean output folder, then an
+# advanced-optimized build. This replaces the repo's development build, which
+# its test autorunner recompiles on its next start.
+rm -rf resources/public/cljs
+C3_ENV=production clojure -M:test:cljs once || fail "the ClojureScript build failed. Nothing was copied."
+[ -s "$BUNDLE" ] || fail "the build finished but $TTT_DIR/$BUNDLE is missing or empty. Nothing was copied."
+
+mkdir -p "$DEST_DIR"
+cp "$BUNDLE" "$DEST"
+size="$(wc -c < "$DEST" | tr -d ' ')"
+gz="$(gzip -c "$DEST" | wc -c | tr -d ' ')"
+echo "Copied to ${DEST#"$PORTFOLIO_DIR"/} ($((size / 1024)) KB, $((gz / 1024)) KB gzipped), built from tic-tac-toe $branch @ $commit."

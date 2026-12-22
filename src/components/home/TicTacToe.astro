@@ -1,0 +1,337 @@
+---
+/*
+ * A game of tic-tac-toe under the contact form: Alex's ClojureScript game
+ * (github.com/arootroatch/tic-tac-toe-clojure), mounted straight into the
+ * page rather than framed. bin/build-tic-tac-toe builds its bundle into
+ * public/tic-tac-toe/. The game brings its markup and behaviour; the styles
+ * below dress its class names in this site's design.
+ *
+ * The bundle (React and the ClojureScript runtime included) is the biggest
+ * script on the page, so it loads only as the section nears the screen.
+ * Without JavaScript the section links to the game's own site instead.
+ */
+import {game} from '../../data/home';
+---
+
+<section id="tic-tac-toe" class="ttt-section" aria-labelledby="ttt-heading">
+    <div class="wrap ttt-grid">
+        <h2 id="ttt-heading" class="ttt-heading">{game.heading[0]} <span class="nowrap">{game.heading[1]}</span></h2>
+
+        <div class="ttt" data-ttt>
+            <p class="ttt-fallback" data-ttt-fallback>
+                <a href={game.site} target="_blank" rel="noopener">Play it on its own site <span
+                        aria-hidden="true">↗</span></a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<script>
+  type TicTacToe = { main: { mount: (el: Element) => void } };
+  const host = document.querySelector<HTMLElement>('[data-ttt]');
+  if (host) {
+    const fallback = host.querySelector<HTMLElement>('[data-ttt-fallback]');
+    if (fallback) fallback.textContent = 'Setting up the board…';
+    const load = () => {
+      const s = document.createElement('script');
+      s.src = '/tic-tac-toe/tic-tac-toe.js';
+      s.async = true;
+      s.onload = () => {
+        const ttt = (window as unknown as { tic_tac_toe?: TicTacToe }).tic_tac_toe;
+        if (!ttt) return;
+        host.replaceChildren();
+        ttt.main.mount(host);
+      };
+      s.onerror = () => {
+        if (fallback) fallback.innerHTML = 'The game didn’t load. <a href="https://tic-tac-toe.arootroatch.dev/" target="_blank" rel="noopener">Play it on its own site ↗</a>';
+      };
+      document.head.append(s);
+    };
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      load();
+    }, {rootMargin: '600px 0px'}).observe(host);
+  }
+</script>
+
+<style>
+    .ttt-section {
+        padding-block: var(--space-xl) var(--space-2xl);
+    }
+
+    .ttt-grid {
+        display: grid;
+        gap: var(--space-xl);
+    }
+
+    .ttt-heading {
+        font-size: var(--step-4);
+        max-width: 16ch;
+    }
+
+    .nowrap {
+        white-space: nowrap;
+    }
+
+    /*
+     * One height for every screen of the game, so the card doesn't jump as
+     * the visitor clicks through, with each screen centered in it. The
+     * tallest screen is a finished 4x4 game: its board, plus about 10rem for
+     * the turn heading and Restart. The board's square sizes live here so
+     * the height follows them.
+     */
+    .ttt {
+        --cell3: clamp(4.5rem, 22vw, 6.5rem);
+        --cell4: clamp(3.6rem, 17vw, 5rem);
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        min-height: calc(4 * var(--cell4) + 10rem + 2 * var(--space-l) + 2px);
+        padding: var(--space-l) var(--space-m);
+        border: 1px solid var(--card-border);
+        border-radius: calc(var(--radius) * 1.4);
+        background: var(--raised-sheen), var(--raised-glow), color-mix(in srgb, var(--bg-raised) 92%, transparent);
+        box-shadow: var(--raised-shadow);
+        text-align: center;
+    }
+
+    .ttt-fallback {
+        color: var(--text-muted);
+    }
+
+    /* ---- The game's own markup ------------------------------------- */
+
+    .ttt :global(#app-wrapper) {
+        width: 100%;
+        display: grid;
+        justify-items: center;
+    }
+
+    .ttt :global(.screen),
+    .ttt :global(#board-wrapper) {
+        width: 100%;
+        max-width: 24rem;
+        display: grid;
+        justify-items: stretch;
+        gap: var(--space-xs);
+    }
+
+    .ttt :global(#board-wrapper) {
+        justify-items: center;
+        max-width: none;
+    }
+
+    .ttt :global(h2) {
+        font-size: var(--step-1);
+        margin-bottom: var(--space-s);
+    }
+
+    /*
+     * Mode, board and level choices: raised keys. A soft top-lit gradient, a
+     * highlight along the top edge and a two-part shadow; on hover they lift
+     * and pick up a magenta glow, and they press down when clicked.
+     */
+    .ttt {
+        --key-top: color-mix(in srgb, var(--plum-700) 45%, var(--plum-850));
+        --key-bottom: var(--plum-850);
+        --key-edge: rgb(255 255 255 / 0.09);
+        --key-shadow: rgb(0 0 0 / 0.45);
+    }
+
+    :global(:root[data-theme='light']) .ttt {
+        --key-top: #fff;
+        --key-bottom: #f2e4ed;
+        --key-edge: #fff;
+        --key-shadow: rgb(125 20 104 / 0.22);
+    }
+
+    .ttt :global(.selection-btn),
+    .ttt :global(.select-board-btn) {
+        font: inherit;
+        font-weight: 600;
+        color: var(--text);
+        background: linear-gradient(to bottom, var(--key-top), var(--key-bottom));
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius);
+        padding: 0.8rem 1rem;
+        cursor: pointer;
+        box-shadow: inset 0 1px 0 var(--key-edge),
+        0 1px 2px var(--key-shadow),
+        0 6px 14px -6px var(--key-shadow);
+        transition: transform 0.2s var(--ease-out), box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .ttt :global(.selection-btn:hover),
+    .ttt :global(.select-board-btn:hover) {
+        border-color: var(--accent);
+        box-shadow: inset 0 1px 0 var(--key-edge),
+        0 2px 4px var(--key-shadow),
+        0 8px 16px -10px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    .ttt :global(.selection-btn:active),
+    .ttt :global(.select-board-btn:active) {
+        box-shadow: inset 0 2px 4px var(--key-shadow),
+        0 0 0 var(--key-shadow);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .ttt :global(.selection-btn:hover),
+        .ttt :global(.select-board-btn:hover) {
+            transform: translateY(-2px);
+        }
+
+        .ttt :global(.selection-btn:active),
+        .ttt :global(.select-board-btn:active) {
+            transform: translateY(1px);
+            transition-duration: 0.05s;
+        }
+    }
+
+    .ttt :global(.select-board-btn) {
+        display: flex;
+        align-items: center;
+        gap: var(--space-s);
+    }
+
+    .ttt :global(.select-board-btn .three-grid),
+    .ttt :global(.select-board-btn .four-grid) {
+        display: grid;
+        border: 1px solid var(--line);
+    }
+
+    .ttt :global(.select-board-btn .three-grid) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ttt :global(.select-board-btn .four-grid) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .ttt :global(.preview-square-27),
+    .ttt :global(.preview-square-20) {
+        display: block;
+        border: 0.5px solid var(--line);
+    }
+
+    .ttt :global(.preview-square-27) {
+        width: 0.9rem;
+        height: 0.9rem;
+    }
+
+    .ttt :global(.preview-square-20) {
+        width: 0.675rem;
+        height: 0.675rem;
+    }
+
+    /* The board: hand-drawn tokens on a drafting grid, inner lines only. */
+    .ttt :global(#board-wrapper .three-grid),
+    .ttt :global(#board-wrapper .four-grid) {
+        display: grid;
+        grid-template-columns: repeat(var(--n), var(--cell));
+        margin-block: var(--space-xs);
+    }
+
+    .ttt :global(#board-wrapper .three-grid) {
+        --n: 3;
+        --cell: var(--cell3);
+    }
+
+    .ttt :global(#board-wrapper .four-grid) {
+        --n: 4;
+        --cell: var(--cell4);
+    }
+
+    .ttt :global(.board-square) {
+        width: var(--cell);
+        height: var(--cell);
+        padding: 0;
+        font-family: var(--font-hand);
+        font-size: calc(var(--cell) * 0.62);
+        line-height: 1;
+        color: var(--accent);
+        background: transparent;
+        border: 0 solid var(--line);
+        border-right-width: 1.5px;
+        border-bottom-width: 1.5px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .ttt :global(.three-grid .board-square:nth-child(3n)),
+    .ttt :global(.four-grid .board-square:nth-child(4n)) {
+        border-right-width: 0;
+    }
+
+    .ttt :global(.three-grid .board-square:nth-child(n+7)),
+    .ttt :global(.four-grid .board-square:nth-child(n+13)) {
+        border-bottom-width: 0;
+    }
+
+    .ttt :global(.board-square:not(:disabled):hover) {
+        background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+
+    .ttt :global(.board-square:disabled) {
+        cursor: default;
+    }
+
+    .ttt :global(.board-square:focus-visible) {
+        outline-offset: -4px;
+    }
+
+    /* The game marks squares token-x and token-o. */
+    .ttt :global(.board-square.token-o) {
+        color: var(--teal);
+    }
+
+    .ttt :global(#play-heading) {
+        margin-bottom: var(--space-xs);
+    }
+
+    .ttt :global(#restart),
+    .ttt :global(#reset) {
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 999px;
+        padding: 0.7em 1.4em;
+        margin-top: var(--space-m);
+        transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .ttt :global(#restart) {
+        color: #fff;
+        background: var(--magenta-500);
+        border: 1px solid transparent;
+    }
+
+    .ttt :global(#restart:hover) {
+        background: var(--magenta-600);
+    }
+
+    .ttt :global(#reset) {
+        color: var(--text-muted);
+        background: transparent;
+        border: 1px solid var(--card-border);
+    }
+
+    .ttt :global(#reset:hover) {
+        color: var(--text);
+        border-color: var(--accent);
+    }
+
+    @media (min-width: 56rem) {
+        /* The game on the left, its heading beside it. The heading stays
+           first in the markup, so it is still read first. */
+        .ttt-grid {
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            align-items: center;
+        }
+
+        .ttt {
+            order: -1;
+        }
+    }
+</style>

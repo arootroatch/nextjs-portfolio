@@ -116,7 +116,8 @@ import {contact} from '../../data/home';
         padding: var(--space-l);
         border: 1px solid var(--card-border);
         border-radius: calc(var(--radius) * 1.4);
-        background: color-mix(in srgb, var(--bg-raised) 92%, transparent);
+        background: var(--raised-sheen), var(--raised-glow), color-mix(in srgb, var(--bg-raised) 92%, transparent);
+        box-shadow: var(--raised-shadow);
     }
 
     label {
