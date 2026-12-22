@@ -6,6 +6,8 @@ export type Project = {
   tags: string[];
   image: string;
   links: { label: string; href: string }[];
+  // A YouTube video id: the project gets a "Watch demo" that plays it in a modal.
+  video?: string;
 };
 
 export const projects: Project[] = [
@@ -26,7 +28,8 @@ export const projects: Project[] = [
       "An interactive online learning platform for developers with an integrated CLI test runner and real-time chat. I led the project and created video content.",
     tags: ["Clojure", "ClojureScript", "Datomic"],
     image: "/odyssey-screenshot.png",
-    links: [{ label: "Watch demo", href: "https://youtu.be/fFAGSLOcbxk" }],
+    links: [],
+    video: "fFAGSLOcbxk",
   },
   {
     title: "Sound Roots Productions",

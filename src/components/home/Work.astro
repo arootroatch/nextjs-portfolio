@@ -11,9 +11,19 @@ import TechTag from '../TechTag.astro';
         <ul class="work-grid" role="list">
           {projects.map((p) => (
                   <li class="project reveal">
+                    {p.video ? (
+                      <button type="button" class="project-shot project-play" data-video={p.video}
+                              data-video-title={p.title} aria-label={`Play the ${p.title} demo`}>
+                          <img src={p.image} alt="" loading="lazy" decoding="async"/>
+                          <span class="play-icon" aria-hidden="true">
+                              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                          </span>
+                      </button>
+                    ) : (
                       <div class="project-shot">
                           <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" decoding="async"/>
                       </div>
+                    )}
                       <div class="project-copy">
                           <h3>{p.title}</h3>
                           <p>{p.description}</p>
@@ -22,6 +32,8 @@ import TechTag from '../TechTag.astro';
                                       <TechTag name={t}/>
                                   </li>)}</ul>
                           <p class="project-links">
+                            {p.video && <a href={`https://youtu.be/${p.video}`} data-video={p.video}
+                                           data-video-title={p.title}>Watch demo <span aria-hidden="true">▶</span></a>}
                             {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} <span
                                     aria-hidden="true">↗</span></a>)}
                           </p>
@@ -30,7 +42,49 @@ import TechTag from '../TechTag.astro';
           ))}
         </ul>
     </div>
+
+    <dialog class="video-modal" aria-labelledby="video-modal-title" data-video-modal>
+        <div class="video-modal-bar">
+            <h2 id="video-modal-title" class="video-modal-title" data-video-modal-title></h2>
+            <button type="button" class="video-modal-close" aria-label="Close video" data-video-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <div class="video-frame" data-video-frame></div>
+    </dialog>
 </section>
+
+<script>
+  // Demo videos play in a modal over the page. The "Watch demo" links point
+  // at YouTube, so without JavaScript they still work. The player is created
+  // on open and removed on close, so closing really stops the video.
+  const modal = document.querySelector<HTMLDialogElement>('[data-video-modal]');
+  const frame = modal?.querySelector<HTMLElement>('[data-video-frame]');
+  const heading = modal?.querySelector<HTMLElement>('[data-video-modal-title]');
+  if (modal && frame && heading) {
+    document.querySelectorAll<HTMLElement>('[data-video]').forEach((trigger) => {
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        const title = trigger.dataset.videoTitle ?? 'Demo';
+        const player = document.createElement('iframe');
+        player.src = `https://www.youtube-nocookie.com/embed/${trigger.dataset.video}?autoplay=1&rel=0`;
+        player.title = `${title} demo video`;
+        player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        player.allowFullscreen = true;
+        heading.textContent = title;
+        frame.replaceChildren(player);
+        modal.showModal();
+      });
+    });
+    modal.querySelector('[data-video-close]')?.addEventListener('click', () => modal.close());
+    // The dialog box is exactly its content, so a click landing on the
+    // dialog itself is a click on the backdrop.
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) modal.close();
+    });
+    modal.addEventListener('close', () => frame.replaceChildren());
+  }
+</script>
 
 <style>
     .work {
@@ -82,6 +136,129 @@ import TechTag from '../TechTag.astro';
         .project:hover .project-shot img {
             transform: scale(1.03);
         }
+    }
+
+    .project-play {
+        all: unset;
+        display: block;
+        position: relative;
+        cursor: pointer;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border-bottom: 1px solid var(--card-border);
+        background: var(--plum-950);
+    }
+
+    .project-play:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -4px;
+    }
+
+    .play-icon {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 4.5rem;
+        height: 4.5rem;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--plum-950) 70%, transparent);
+        border: 1px solid rgb(255 255 255 / 0.35);
+        backdrop-filter: blur(4px);
+        color: #fff;
+        transition: transform 0.3s var(--ease-out), background-color 0.2s;
+    }
+
+    .play-icon svg {
+        width: 45%;
+        fill: currentColor;
+        translate: 6% 0;
+    }
+
+    .project-play:hover .play-icon,
+    .project-play:focus-visible .play-icon {
+        background: var(--magenta-500);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .project-play:hover .play-icon {
+            transform: scale(1.08);
+        }
+    }
+
+    .video-modal {
+        width: min(92vw, 68rem);
+        max-width: none;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        overflow: visible;
+    }
+
+    .video-modal::backdrop {
+        background: rgb(8 0 6 / 0.82);
+        backdrop-filter: blur(6px);
+    }
+
+    :global(html:has(.video-modal[open])) {
+        overflow: hidden;
+    }
+
+    .video-modal-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-m);
+        margin-bottom: var(--space-xs);
+    }
+
+    .video-modal-title {
+        font-size: var(--step-1);
+    }
+
+    .video-modal-close {
+        all: unset;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        color: #fff;
+        transition: background-color 0.2s;
+    }
+
+    .video-modal-close:hover,
+    .video-modal-close:focus-visible {
+        background: rgb(255 255 255 / 0.12);
+    }
+
+    .video-modal-close:focus-visible {
+        outline: 2px solid var(--accent);
+    }
+
+    .video-modal-close svg {
+        width: 1.4rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+    }
+
+    .video-frame {
+        aspect-ratio: 16 / 9;
+        border-radius: calc(var(--radius) * 1.4);
+        overflow: hidden;
+        background: #000;
+    }
+
+    .video-frame :global(iframe) {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
     }
 
     .project-copy {
