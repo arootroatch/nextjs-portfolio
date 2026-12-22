@@ -133,7 +133,7 @@ a:hover { color: var(--accent-strong); }
 }
 :root[data-theme='light'] {
   --raised-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.6), transparent 45%);
-  --raised-glow-color: rgb(194 37 158 / 0.07);
+  --raised-glow-color: rgb(194 37 158 / 0.14);
   --raised-shadow: inset 0 1px 0 #fff,
     0 1px 2px rgb(125 20 104 / 0.08),
     0 24px 48px -22px rgb(125 20 104 / 0.28);
@@ -141,8 +141,8 @@ a:hover { color: var(--accent-strong); }
 .raised {
   border: 1px solid var(--card-border);
   border-radius: calc(var(--radius) * 1.4);
-  background: var(--raised-sheen),
-    radial-gradient(ellipse 110% 90% at var(--glow-x) var(--glow-y), var(--raised-glow-color), transparent 75%),
+  background: radial-gradient(ellipse 110% 90% at var(--glow-x) var(--glow-y), var(--raised-glow-color), transparent 75%),
+    var(--raised-sheen),
     color-mix(in srgb, var(--bg-raised) 92%, transparent);
   box-shadow: var(--raised-shadow);
 }
