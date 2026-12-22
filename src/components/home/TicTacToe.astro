@@ -17,11 +17,15 @@ import {game} from '../../data/home';
     <div class="wrap ttt-grid">
         <h2 id="ttt-heading" class="ttt-heading">{game.heading[0]} <span class="nowrap">{game.heading[1]}</span></h2>
 
-        <div class="ttt raised" data-ttt data-glow-follow>
-            <p class="ttt-fallback" data-ttt-fallback>
-                <a href={game.site} target="_blank" rel="noopener">Play it on its own site <span
-                        aria-hidden="true">↗</span></a>
-            </p>
+        <div class="ttt-play">
+            <div class="ttt raised" data-ttt data-glow-follow>
+                <p class="ttt-fallback" data-ttt-fallback>
+                    <a href={game.site} target="_blank" rel="noopener">Play it on its own site <span
+                            aria-hidden="true">↗</span></a>
+                </p>
+            </div>
+            <a class="ttt-tab-link" href={game.site} target="_blank" rel="noopener">Play game in a separate tab <span
+                    aria-hidden="true">↗</span></a>
         </div>
     </div>
 </section>
@@ -90,6 +94,21 @@ import {game} from '../../data/home';
         min-height: calc(4 * var(--cell4) + 10rem + 2 * var(--space-l) + 2px);
         padding: var(--space-l) var(--space-m);
         text-align: center;
+    }
+
+    .ttt-play {
+        display: grid;
+        gap: var(--space-s);
+    }
+
+    .ttt-tab-link {
+        justify-self: center;
+        font-size: var(--step--1);
+        color: var(--text-muted);
+    }
+
+    .ttt-tab-link:hover {
+        color: var(--accent);
     }
 
     .ttt-fallback {
@@ -188,6 +207,7 @@ import {game} from '../../data/home';
     .ttt :global(.select-board-btn) {
         display: flex;
         align-items: center;
+        justify-content: center;
         gap: var(--space-s);
     }
 
@@ -327,7 +347,7 @@ import {game} from '../../data/home';
             align-items: start;
         }
 
-        .ttt {
+        .ttt-play {
             order: -1;
         }
     }
