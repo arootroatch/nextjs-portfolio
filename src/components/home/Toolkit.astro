@@ -108,7 +108,12 @@ const icons: Record<string, { viewBox: string; path: string }> = {
         justify-items: center;
         gap: var(--space-2xs);
         text-align: center;
-        transition-delay: calc(var(--i, 0) * 40ms);
+    }
+
+    /* Ripple in one after the next. This has to out-rank the shared reveal
+       rule, whose transition shorthand would reset the delay to zero. */
+    :global(html[data-js]) .tool.reveal.is-visible {
+        transition-delay: calc(var(--i, 0) * 70ms);
     }
 
     /* Same chip as the blog's share links, a size up. */
@@ -181,6 +186,9 @@ const icons: Record<string, { viewBox: string; path: string }> = {
         gap: var(--space-xs);
         padding-left: var(--space-m);
         border-left: 3px solid var(--accent);
+    }
+
+    :global(html[data-js]) .on-ai-column.reveal.is-visible {
         transition-delay: calc(var(--i, 0) * 80ms);
     }
 
