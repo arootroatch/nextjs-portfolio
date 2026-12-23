@@ -12,16 +12,21 @@ const first = journey.stops[0];
 
 <section id="about" class="journey" aria-labelledby="journey-heading">
     <div class="wrap journey-grid">
-        <header class="journey-header">
-            <h2 id="journey-heading">{journey.heading}</h2>
-        </header>
+        <!-- Wide screens: heading and readout stay pinned together in the left
+             column, and the contour map frames the place in the space below
+             them (terrain.ts measures this). Phones: only the readout pins. -->
+        <div class="journey-side" data-map-anchor>
+            <header class="journey-header">
+                <h2 id="journey-heading">{journey.heading}</h2>
+            </header>
 
-        <div class="journey-aside" data-map-anchor>
-            <div class="readout" aria-hidden="true">
-                <p class="readout-label">Elevation</p>
-                <p class="readout-value"><span data-readout-ft>{first.ft.toLocaleString('en-US')}</span><small>
-                    ft</small></p>
-                <p class="readout-place" data-readout-place>{first.place}</p>
+            <div class="journey-aside">
+                <div class="readout" aria-hidden="true">
+                    <p class="readout-label">Elevation</p>
+                    <p class="readout-value"><span data-readout-ft>{first.ft.toLocaleString('en-US')}</span><small>
+                        ft</small></p>
+                    <p class="readout-place" data-readout-place>{first.place}</p>
+                </div>
             </div>
         </div>
 
@@ -55,6 +60,12 @@ const first = journey.stops[0];
        the stops. Wide screens: readout in its own left column. */
     .journey-grid {
         display: grid;
+    }
+
+    /* On phones the wrapper steps aside, so the readout pins on its own
+       against the whole section while the heading scrolls away. */
+    .journey-side {
+        display: contents;
     }
 
     .journey-header {
@@ -181,39 +192,54 @@ const first = journey.stops[0];
             align-items: start;
         }
 
-        .journey-header {
-            grid-column: 2;
+        /* Heading and readout pinned together, high in the left column: the
+           contour map frames the place in the space below them (terrain.ts). */
+        .journey-side {
+            display: grid;
+            gap: var(--space-m);
+            grid-column: 1;
             grid-row: 1;
-            padding-bottom: var(--space-xl);
+            position: sticky;
+            top: calc(var(--nav-h) + var(--space-l));
+            z-index: 2;
+            align-self: start;
+        }
+
+        .journey-header {
+            padding-bottom: 0;
             border-bottom: 0;
         }
 
         .journey-story {
             grid-column: 2;
-            grid-row: 2;
+            grid-row: 1;
         }
 
-        /* High in its column: the contour map frames the place in the space
-           below it (terrain.ts). */
         .journey-aside {
-            grid-column: 1;
-            grid-row: 1 / span 2;
+            position: static;
             margin-top: 0;
-            top: calc(var(--nav-h) + var(--space-l));
-            align-self: start;
         }
 
         .stop:first-child {
             border-top: 1px solid var(--rule);
         }
 
+        /* No box here: under the heading, the readout reads as its caption,
+           flush with it and set off by a rule, not a card of its own. (On
+           phones it keeps the frosted bar, to stay legible over the story.) */
         .readout {
             flex-direction: column;
             align-items: flex-start;
             gap: var(--space-2xs);
-            padding: var(--space-m);
-            width: fit-content;
-            min-width: 16rem;
+            margin-inline: 0;
+            padding: var(--space-s) 0 0;
+            width: min(100%, 18rem);
+            border: 0;
+            border-top: 1px solid var(--rule);
+            border-radius: 0;
+            background: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
         }
 
         .readout-value {
