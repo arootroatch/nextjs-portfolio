@@ -162,6 +162,51 @@ export const journey = {
   ],
 };
 
+// Each quote is a list of paragraphs. The first quote starts on top of the deck.
+export const testimonials = {
+  heading: 'What it’s like to work with me.',
+  quotes: [
+    {
+      name: 'Micah Martin',
+      role: 'President, Clean Coders LLC, and master Software Engineer',
+      body: [
+        'Alex is an amazingly sharp thinker who consistently delivers well above and beyond expectations. ' +
+          'He has a remarkable talent for taking solid ideas and pushing them into significantly better places. ',
+          // 'drawing on his wide breadth of experience and versatile skill set to elevate every task. ' +
+          // 'His presentation skills are excellent, clear, confident, and highly engaging.',
+        'What truly sets Alex apart is his friendly, approachable personality combined with a deeply professional attitude. ' +
+          'He is humble yet impossible to underestimate, and he raises the bar for any team fortunate enough to have him. ' +
+          'Working with Alex is not only productive—it’s genuinely enjoyable.',
+        // 'I recommend Alex without hesitation. ' +
+        //   'He will be an outstanding member of any organization or team that brings him on board.',
+      ],
+    },
+    {
+      name: 'Olive Price',
+      role: 'UX Engineer, Inner Worlds',
+      body: [
+        // 'Alex is an incredible teammate and someone I can always rely on. ' +
+        //   'He consistently shows up prepared and engaged, bringing strong ideas and clear thinking to every discussion. ' +
+        //   'He works exceptionally well with others, creating space for collaboration while elevating the quality of the work as a whole. ' +
+          'Alex has impressive technical depth and confidence, and he uses it in a way that lifts the people around him, ' +
+          'helping others grow and perform at a higher level.',
+        'There have been many times when he has gone out of his way to spend extra time helping me learn something new, ' +
+          'not because it was required, but because he genuinely loves his craft and helping others grow. ' +
+          'He is kind, thoughtful, and cares about his teammates, while maintaining a high level of professionalism. ' +
+          'On top of that, he is a gifted communicator and teacher who has the ability to make complex ideas accessible to others.',
+      ],
+    },
+    {
+      name: 'Andy Fry',
+      role: 'CTO, TrioMRR',
+      body: [
+        'I get the feeling of the codebase improving and tightening up while reading your PRs. ' +
+          'I’m excited to see where things are going to end up after a few months with your influence on the app.',
+      ],
+    },
+  ],
+};
+
 export const contact = {
   heading: 'Tell me what you’re trying to get done.',
   body:
