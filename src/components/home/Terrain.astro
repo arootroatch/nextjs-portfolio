@@ -95,8 +95,11 @@ const labelLeft = (x: number) => x === eastmost;
         background: radial-gradient(ellipse at 50% 30%, var(--plum-700) 0%, var(--plum-900) 60%, var(--plum-950) 100%);
     }
 
+    /* Mixed from the brand colors, not a hand-picked pastel: a pale tint
+       that light reads as pink, where a touch of plum keeps it magenta. */
     :global(:root[data-theme='light']) .terrain-tint {
-        background: radial-gradient(ellipse at 50% 30%, #f6dcee 0%, var(--paper) 65%);
+        --tint: color-mix(in oklab, var(--magenta-600) 12%, color-mix(in oklab, var(--plum-700) 8%, var(--paper)));
+        background: radial-gradient(ellipse at 50% 30%, var(--tint) 0%, var(--paper) 65%);
     }
 
     .terrain-map {
