@@ -19,7 +19,7 @@ export const projects: Project[] = [
     image: "/GiftExchange.png",
     links: [
       { label: "Visit site", href: "https://giftexchangegenerator.netlify.app/" },
-      { label: "Code", href: "https://github.com/arootroatch/ChristmasGiftExchange" },
+      // { label: "Code", href: "https://github.com/arootroatch/ChristmasGiftExchange" },
     ],
   },
   {

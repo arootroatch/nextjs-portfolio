@@ -61,7 +61,8 @@ export const services: {
 export const toolkit = {
   heading: 'The right tool for the job',
   lede:
-    "I use a variety of coding languages and technologies, choosing not only what helps me be the most productive but will work best for your application's needs.",
+    "I use a variety of coding languages and technologies, choosing not only what helps me be the most productive but will work best for your application's needs. " +
+    "Here's a few of the technologies that I use.",
   tools: [
     'Clojure',
     // 'ClojureScript',
