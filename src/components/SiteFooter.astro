@@ -4,30 +4,31 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <blockquote class="footer-verse">
-      <p>“Whatsoever thy hand findeth to do, do it with thy might.”</p>
-      <cite>Ecclesiastes 9:10</cite>
-    </blockquote>
     <div class="footer-meta">
       <p class="footer-name">Alex Root-Roatch</p>
       <p>Custom software, built by hand in the Upper Cumberland, Tennessee.</p>
       <ul class="footer-links">
-        <li><a href="mailto:arootroatch@gmail.com">arootroatch@gmail.com</a></li>
+        <li><a href="mailto:alex@arootroatch.dev">alex@arootroatch.dev</a></li>
         <li><a href="https://github.com/arootroatch" rel="me noopener" target="_blank">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/alex-root-roatch-a2b25370/" rel="me noopener" target="_blank">LinkedIn</a></li>
         <li><a href="/blog">Blog</a></li>
       </ul>
-      <p class="footer-small">© {year} Alex Root-Roatch</p>
+      <p class="footer-small">© <span data-year>{year}</span> Alex Root-Roatch</p>
     </div>
   </div>
 </footer>
 
+<script>
+  // The page is built ahead of time, so the year above is the build's year.
+  // Use today's instead, so it rolls over without a redeploy.
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+</script>
+
 <style>
   .site-footer { border-top: 1px solid var(--rule); padding-block: var(--space-xl) var(--space-l); position: relative; background: var(--bg); }
   .footer-inner { display: grid; gap: var(--space-l); }
-  .footer-verse { margin: 0; max-width: 30ch; }
-  .footer-verse p { font-family: var(--font-tech); font-size: var(--step-2); line-height: 1.25; }
-  .footer-verse cite { display: block; margin-top: var(--space-xs); font-family: var(--font-hand); font-style: normal; color: var(--accent); }
   .footer-meta { display: grid; gap: var(--space-xs); color: var(--text-muted); font-size: var(--step--1); }
   .footer-name { font-family: var(--font-tech); color: var(--text); font-size: var(--step-1); }
   .footer-links { list-style: none; padding: 0; margin: var(--space-xs) 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m); }

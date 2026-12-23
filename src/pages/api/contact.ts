@@ -32,20 +32,20 @@ const escapeHtml = (value: string) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-const emailHtml = (message: string, senderEmail: string) => `<!doctype html>
+const emailHtml = (message: string, senderName: string, senderEmail: string) => `<!doctype html>
 <html>
   <body style="background:#f3f4f6;color:#000;font-family:sans-serif;">
     <div style="background:#fff;border:1px solid rgba(0,0,0,0.1);border-radius:6px;margin:40px auto;max-width:600px;padding:0 16px;">
       <h1 style="line-height:1.25;">You received the following message from the contact form</h1>
       <p style="white-space:pre-wrap;">${escapeHtml(message)}</p>
       <hr />
-      <p>The sender's email is ${escapeHtml(senderEmail)}</p>
+      <p>From ${escapeHtml(senderName)} (${escapeHtml(senderEmail)})</p>
     </div>
   </body>
 </html>`;
 
 // Accepts a form post (multipart or urlencoded) or JSON with the same fields as
-// the old server action: token (hCaptcha response), senderEmail, message.
+// the old server action: token (hCaptcha response), senderName, senderEmail, message.
 const readFields = async (request: Request): Promise<Record<string, unknown>> => {
   const type = request.headers.get('content-type') ?? '';
   if (type.includes('application/json')) {
@@ -91,7 +91,10 @@ export const POST: APIRoute = async ({request}) => {
     return json({error: getErrorMessage(error)}, 502);
   }
 
-  const {senderEmail, message} = fields;
+  const {senderName, senderEmail, message} = fields;
+  if (!isValidString(senderName, 200) || senderName.trim() === '') {
+    return json({error: 'Please include your name'}, 400);
+  }
   if (!isValidString(senderEmail, 500)) {
     return json({error: 'Invalid sender email'}, 400);
   }
@@ -104,10 +107,10 @@ export const POST: APIRoute = async ({request}) => {
     const {error} = await resend.emails.send({
       from: FROM,
       to: TO,
-      subject: SUBJECT,
+      subject: `${SUBJECT}: ${senderName.trim()}`,
       replyTo: senderEmail,
-      html: emailHtml(message, senderEmail),
-      text: `${message}\n\nThe sender's email is ${senderEmail}`,
+      html: emailHtml(message, senderName.trim(), senderEmail),
+      text: `${message}\n\nFrom ${senderName.trim()} (${senderEmail})`,
     });
     if (error) return json({error: getErrorMessage(error)}, 502);
   } catch (error) {
