@@ -1,0 +1,204 @@
+---
+/*
+ * The languages and tools I reach for, as a row of monochrome logos in the
+ * same round chips as the blog's share links, followed by the note on AI.
+ */
+import {siAstro, siClojure, siHtmx, siJavascript, siMongodb, siPostgresql, siReact, siRuby, siRubyonrails, siTypescript} from 'simple-icons';
+import {clojurescriptIcon} from '../../data/clojurescript-icon';
+import {toolkit} from '../../data/home';
+
+const simple = (icon: { path: string }) => ({viewBox: '0 0 24 24', path: icon.path});
+const icons: Record<string, { viewBox: string; path: string }> = {
+  Clojure: simple(siClojure),
+  ClojureScript: clojurescriptIcon,
+  JavaScript: simple(siJavascript),
+  TypeScript: simple(siTypescript),
+  React: simple(siReact),
+  Astro: simple(siAstro),
+  Ruby: simple(siRuby),
+  'Ruby on Rails': simple(siRubyonrails),
+  HTMX: simple(siHtmx),
+  PostgreSQL: simple(siPostgresql),
+  MongoDB: simple(siMongodb),
+};
+---
+
+<section id="toolkit" class="toolkit" aria-labelledby="toolkit-heading">
+    <div class="wrap">
+
+        <header class="toolkit-header">
+            <h2 id="toolkit-heading">{toolkit.heading}</h2>
+            <p class="toolkit-lede">{toolkit.lede}</p>
+        </header>
+        <ul class="tools" role="list">
+            {toolkit.tools.map((name, i) => (
+              <li class="tool reveal" style={`--i: ${i}`}>
+                      <span class="tool-logo" aria-hidden="true">
+                          <svg viewBox={icons[name].viewBox} data-ringed={name === 'ClojureScript' || undefined}>
+                              <path d={icons[name].path}/>
+                          </svg>
+                      </span>
+                  <span class="tool-name">{name}</span>
+              </li>
+            ))}
+        </ul>
+
+
+        <section class="on-ai" aria-labelledby="on-ai-heading">
+            <header class="on-ai-header">
+                <h3 id="on-ai-heading">About AI</h3>
+                <p>AI (specifically LLMs like Claude and ChatGPT) shows up in software in two main ways.</p>
+            </header>
+            <div class="on-ai-columns">
+                <div class="on-ai-column reveal">
+                    <h4>AI-powered features</h4>
+                    <p>They can be exciting, useful, and super fun to build and use. They can also be a liability,
+                        a huge added expense to the cost of operating your software, and something that cripples your
+                        system during an outage if your software relies too heavily on them.</p>
+                    <p>I'll walk you through whether AI is truly beneficial for your system, and I strongly discourage
+                        AI features "just because we can."</p>
+                </div>
+                <div class="on-ai-column reveal" style="--i: 1">
+                    <h4>AI-assisted code generation</h4>
+                    <p>It can be truly amazing at speeding things up, catching bugs, and prototyping. It's not a
+                        replacement for knowing the craft or knowing and understanding how the code works.</p>
+                    <p>I think of it like a power tool: sometimes the belt sander is a huge blessing, and other times
+                        good old-fashioned hand sanding is what's needed. And a belt sander in the hands of a beginner
+                        could really do some damage to what you're trying to build! You're hiring me for my expertise,
+                        so I don't outsource the knowledge and understanding of your system to the robots.</p>
+                </div>
+            </div>
+        </section>
+   </div>
+</section>
+
+<style>
+    .toolkit {
+        padding-block: var(--space-xl) var(--space-2xl);
+    }
+
+    .toolkit-header {
+        display: grid;
+        gap: var(--space-s);
+        max-width: 56rem;
+        margin-bottom: var(--space-l);
+    }
+
+    .toolkit-header h2 {
+        font-size: var(--step-4);
+    }
+
+    .toolkit-lede {
+        color: var(--text-muted);
+        font-size: var(--step-1);
+    }
+
+    .tools {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+        gap: var(--space-m) var(--space-s);
+        max-width: 60rem;
+    }
+
+    .tool {
+        display: grid;
+        justify-items: center;
+        gap: var(--space-2xs);
+        text-align: center;
+        transition-delay: calc(var(--i, 0) * 40ms);
+    }
+
+    /* Same chip as the blog's share links, a size up. */
+    .tool-logo {
+        display: grid;
+        place-items: center;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        border: 1px solid var(--card-border);
+        background: var(--card);
+        color: var(--text-muted);
+        transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .tool-logo svg {
+        width: 1.6rem;
+        height: 1.6rem;
+        fill: currentColor;
+    }
+
+    /* The ClojureScript mark brings its own ring; draw it larger so its text reads. */
+    .tool-logo svg[data-ringed] {
+        width: 2.4rem;
+        height: 2.4rem;
+    }
+
+    .tool:hover .tool-logo {
+        border-color: var(--accent);
+        color: var(--text);
+        transform: translateY(-1px);
+    }
+
+    .tool-name {
+        font-family: var(--font-tech);
+        font-size: var(--step--1);
+        color: var(--text-muted);
+    }
+
+    .on-ai {
+        margin-top: var(--space-xl);
+        padding-top: var(--space-l);
+        border-top: 1px dashed var(--card-border);
+    }
+
+    .on-ai-header {
+        display: grid;
+        gap: var(--space-2xs);
+        max-width: 44rem;
+        margin-bottom: var(--space-m);
+    }
+
+    .on-ai-header h3 {
+        font-size: var(--step-3);
+    }
+
+    .on-ai-header p {
+        color: var(--text-muted);
+        font-size: var(--step-1);
+    }
+
+    .on-ai-columns {
+        display: grid;
+        gap: var(--space-l);
+    }
+
+    .on-ai-column {
+        display: grid;
+        align-content: start;
+        gap: var(--space-xs);
+        padding-left: var(--space-m);
+        border-left: 3px solid var(--accent);
+        transition-delay: calc(var(--i, 0) * 80ms);
+    }
+
+    .on-ai-column h4 {
+        font-family: var(--font-tech);
+        font-weight: 400;
+        font-size: var(--step-1);
+        color: var(--accent);
+    }
+
+    .on-ai-column p {
+        color: var(--text-muted);
+    }
+
+    @media (min-width: 52rem) {
+        .on-ai-columns {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--space-xl);
+        }
+    }
+</style>

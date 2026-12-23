@@ -1,5 +1,5 @@
 ---
-import {services, onAi} from '../../data/home';
+import {services} from '../../data/home';
 import ShopDrawing from './ShopDrawing.astro';
 import TechTag from '../TechTag.astro';
 ---
@@ -7,10 +7,12 @@ import TechTag from '../TechTag.astro';
 <section id="build" class="services" aria-labelledby="services-heading">
     <div class="wrap">
         <header class="services-header">
-            <h2 id="services-heading">Made to measure, for the work you actually do.</h2>
+            <h2 id="services-heading">Just what you need, brought to life.</h2>
             <p class="services-lede">
-                Every business runs a little differently. I build software the way a carpenter builds furniture: drawn
-                up for your space, cut to fit, and joined so it holds.
+                No more paying every month for different software subscriptions that
+                you don't even like, only solve half of your business's problems,
+                and have a bunch of features that you don't use or understand. Your business deserves a
+                system that's specifically architected for the way you operate.
             </p>
         </header>
 
@@ -33,10 +35,6 @@ import TechTag from '../TechTag.astro';
           ))}
         </ul>
 
-        <aside class="on-ai reveal">
-            <h3>{onAi.heading}</h3>
-            <p>{onAi.body}</p>
-        </aside>
     </div>
 </section>
 
@@ -142,28 +140,6 @@ import TechTag from '../TechTag.astro';
         display: flex;
         flex-wrap: wrap;
         gap: var(--space-2xs);
-    }
-
-    .on-ai {
-        margin-top: var(--space-l);
-        display: grid;
-        gap: var(--space-xs);
-        padding: var(--space-m) var(--space-l);
-        border-left: 3px solid var(--accent);
-        background: color-mix(in srgb, var(--bg-raised) 85%, transparent);
-        border-radius: 0 var(--radius) var(--radius) 0;
-        max-width: 50rem;
-    }
-
-    .on-ai h3 {
-        font-family: var(--font-tech);
-        font-weight: 400;
-        font-size: var(--step-1);
-        color: var(--accent);
-    }
-
-    .on-ai p {
-        font-size: var(--step-0);
     }
 
     @media (min-width: 52rem) {

@@ -183,8 +183,8 @@ const labelLeft = (x: number) => x === eastmost;
         opacity: calc(0.35 + var(--k) * 0.65);
     }
 
-    /* Town dots belong to the About story: terrain.ts shows them once it
-       begins. On the two-column layout the framed towns sit in the readout's
+    /* Town dots belong to the About story: terrain.ts shows them only while
+       it is on screen. On the two-column layout the framed towns sit in the readout's
        column, clear of the story text, so they are also named there.
        --label-size is set by terrain.ts, in map units, to read as ~0.8rem. */
     .town {

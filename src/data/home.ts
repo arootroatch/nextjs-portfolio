@@ -4,12 +4,12 @@
 export const hero = {
   // First screen: the photo, with only this short caption.
   name: 'Alex Root-Roatch',
-  blurb: 'Custom websites, booking systems, and integrations, built by hand for businesses across Tennessee.',
+  blurb: 'Custom websites, booking systems, integrations, and automations, hand-crafted for businesses across Tennessee.',
   place: 'Upper Cumberland, Tennessee',
   // Second screen: the pitch, once the photo has fallen into the page.
-  heading: 'Software built by hand, for the way your business actually works.',
+  heading: 'Hand-crafted software to help you run your business your way.',
   lede:
-    "I'm Alex Root-Roatch. I build websites, booking systems, and the connections between the tools you already use, written carefully, tested thoroughly, and made to last.",
+    "I'm Alex Root-Roatch. I partner with businesses across Middle Tennessee to build high-quality custom software, from simple websites to complex automations that help keep your business moving.",
 };
 
 export type DrawingKind = 'joinery' | 'calendar' | 'elevation' | 'dovetail';
@@ -24,23 +24,25 @@ export const services: {
   {
     title: 'Integrations & automations',
     body:
-      "Your job tracker, QuickBooks, and spreadsheets kept in sync automatically, so nobody re-types an invoice or chases down which project it belongs to.",
-    example: 'Job tracking ⇄ QuickBooks for a construction company',
-    tags: ['QuickBooks', 'Node.js', 'Clojure', 'PostgreSQL'],
+      "It's frustrating when you have multiple tools that can't stay in sync or when repetitive tasks take up too many man hours. " +
+      "I can automate those parts of your business so you can focus on the real work.",
+    example: 'Job tracker ⇄ QuickBooks',
+    tags: ['Node.js', 'Clojure', 'PostgreSQL'],
     drawing: 'joinery',
   },
   {
     title: 'Booking & rental systems',
     body:
-      'Online booking for rentals of any kind: homes, party supplies, equipment, portable restrooms. Live availability, deposits, and reminders, handled for you.',
-    example: 'Reservations, payments, and delivery schedules',
+      'Online booking for rentals and services of any kind. Live availability, deposits, and reminders, handled for you.',
+    example: 'Tent rentals for weddings and parties',
     tags: ['Stripe', 'PostgreSQL', 'JavaScript'],
     drawing: 'calendar',
   },
   {
     title: 'Business websites',
     body:
-      'Fast, hand-built sites that tell customers exactly what you do and make it easy to call, book, or request a quote. No bloated page builders.',
+      "Fast, eye-popping sites that tell customers exactly what you do and make it easy to call, book, or request a quote. " +
+      "Edit the content yourself, even if you aren't tech savvy",
     example: 'Service companies, contractors, local shops',
     tags: ['Astro', 'HTML', 'CSS', 'JavaScript'],
     drawing: 'elevation',
@@ -48,21 +50,35 @@ export const services: {
   {
     title: 'Custom web apps',
     body:
-      "When off-the-shelf software doesn't fit how you work: customer portals, dashboards, and internal tools that are built around your process instead of the other way around.",
-    example: 'Portals, dashboards, internal tools',
+      "When off-the-shelf software doesn't fit how you work: customer portals, dashboards, and internal tools that are " +
+      "built around your process instead of the other way around.",
+    example: 'Inventory tracking, personnel management',
     tags: ['Clojure', 'ClojureScript', 'React', 'TypeScript'],
     drawing: 'dovetail',
   },
 ];
 
-export const onAi = {
-  heading: 'About AI',
-  body:
-    "I write my code by hand. I use AI the way a carpenter uses a power tool: where it's genuinely the right tool, never as a substitute for knowing the craft. If an AI feature will truly save you time, I'll build it well. If it won't, I'll tell you, and build something that will.",
+export const toolkit = {
+  heading: 'The right tool for the job',
+  lede:
+    "I use a variety of coding languages and technologies, choosing not only what helps me be the most productive but will work best for your application's needs.",
+  tools: [
+    'Clojure',
+    // 'ClojureScript',
+    'JavaScript',
+    // 'TypeScript',
+    'React',
+    'Astro',
+    // 'Ruby',
+    'Ruby on Rails',
+    'HTMX',
+    'PostgreSQL',
+    'MongoDB',
+  ],
 };
 
 export const process = {
-  heading: 'Measure twice, cut once.',
+  heading: "How it's made, step by step",
   steps: [
     {
       title: 'Talk it through',
@@ -74,15 +90,21 @@ export const process = {
     },
     {
       title: 'Build, with you watching',
-      body: "Regular check-ins where you click through real, working pieces. Everything is tested as it's built, so it keeps working.",
+      body: "Regular check-ins where you click through real, working pieces. You see fully tested, deployed, and functional features.",
     },
     {
       title: 'Launch & hand over',
-      body: "I deploy it, walk your team through it, and make sure you own everything: the code, the accounts, the data.",
+      body: "I officially release the app to real users, walk your team through it, and make sure you own everything: the code, the accounts, the data.",
     },
     {
       title: 'Stand behind it',
-      body: "Support and maintenance afterward, from the same person who built it. You'll always know who to call.",
+      body: "Support and maintenance afterward, from the same person who built it. You'll always know who to call. " +
+        "Bug-free guarantee: you're never charged for things that weren't right to begin with.",
+    },
+    {
+      title: 'Keep building',
+      body: "New features are pay-per-feature: " +
+        "I'll provide an estimate of what it will cost and you can decide if you want to proceed."
     },
   ],
   verse: { text: 'And whatsoever ye do, do it heartily, as to the Lord, and not unto men.', ref: 'Colossians 3:23' },
@@ -92,7 +114,7 @@ export const process = {
 // move, up to the Cumberland Plateau. Each stop names where Alex was (and its
 // elevation) and the towns the contour map should frame while it's read.
 export const journey = {
-  heading: 'From the Nashville basin to the Cumberland Plateau.',
+  heading: 'My story',
   stops: [
     {
       chapter: 'Audio engineer',
@@ -100,7 +122,8 @@ export const journey = {
       ft: 476,
       focus: ['Nashville'],
       body:
-        'For ten years I was a professional audio engineer in Nashville: local venues, commercial studios, *arena tours*. Building a sound system for 20,000 people teaches you that the details nobody notices are exactly the ones that make the night work.',
+        'For ten years I was a professional live audio engineer in Nashville, doing everything from local venues to complex audio systems for *arena tours*. ' +
+        'This was the intersection of my love for technology, music, and live entertainment, and helped me discover how much I love *understanding complex systems*.',
     },
     {
       chapter: 'Running my own shop',
@@ -108,7 +131,10 @@ export const journey = {
       ft: 476,
       focus: ['Nashville'],
       body:
-        'In 2019 I started Sound Roots Productions, supplying audio and lighting crews to venues across three cities. I ran all of it: hiring, scheduling, payroll, invoicing. I built my own web apps and spreadsheet automations to keep it running and they saved real money every year. I know what it’s like to run a business on *too many tools that don’t talk to each other*.',
+        'In 2019 I started Sound Roots Productions, supplying audio and lighting crews to venues across three cities. ' +
+        'I ran all of it: hiring, scheduling, payroll, invoicing, inventory, repair, etc. I began coding so I could build my own web apps ' +
+        'and spreadsheet automations, which ended up saving real time and money. If it was *tedious and time-consuming*, ' +
+        'I made something to automate it. I know what it’s like to run a business on *too many tools that don’t talk to each other*.',
     },
     {
       chapter: 'All-in on software',
@@ -116,7 +142,11 @@ export const journey = {
       ft: 476,
       focus: ['Nashville'],
       body:
-        'Then I went all-in on software. I trained as a software craftsman at Clean Coders, a bespoke development firm, and was promoted to senior engineer within six months, leading client work in payroll, accounting, drone traffic management, e-commerce, and online education. I rebuilt a stalled commerce backend *in three weeks* and wrote a library that made an app *six times faster*.',
+        "Then I went all-in on software. I trained as a software craftsman at Clean Coders, a bespoke development firm, " +
+        "and was promoted in six months. There I was part of building software systems for payroll, accounting, " +
+        "drone traffic management, e-commerce, and online education. While I was there I earned my CSSLP certificate, which " +
+        "is a fancy way of saying that *I think about security* a little more than the average software developer, and I know how to navigate " +
+        "projects that need to be *compliant with regulations* like HIPAA.",
     },
     {
       chapter: 'Home',
@@ -124,7 +154,10 @@ export const journey = {
       ft: 1852,
       focus: ['Cookeville', 'Crossville'],
       body:
-        'Now I live on a homestead in the Tennessee countryside, where I serve at my local church, play classical guitar, and build software for the businesses around me the way a good carpenter builds a cabinet: *measured, fitted, and made to last*.',
+        'Now I live on a homestead in the Tennessee countryside on the Cumberland Plateau with my wife, where I serve at my local church ' +
+        '(mostly by running sound and building and maintaining the website), ' +
+        'play classical guitar, and provide software services on a contract basis. I still go out and run sound on the weekends, ' +
+        'just to scratch that showbiz itch and see some old friends.',
     },
   ],
 };

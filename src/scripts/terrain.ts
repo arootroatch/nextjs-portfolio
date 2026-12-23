@@ -3,7 +3,8 @@
  * About story's elevation readout (Journey.astro).
  *
  * No scroll listener: an IntersectionObserver picks the active story stop,
- * and each change sets one transform on the map (a compositor-only pan) and flips classes on the small towns layer. The contours themselves
+ * and each change sets one transform on the map (a compositor-only pan) and flips classes on the small towns layer, whose dots show only while
+ * the story is on screen. The contours themselves
  * never change, so the big map layer is painted once and never again.
  */
 
@@ -104,7 +105,6 @@ if (map) {
   };
   const activate = (stop: HTMLElement) => {
     stops.forEach((s) => s.classList.toggle('is-active', s === stop));
-    towns.forEach((t) => t.classList.add('is-on'));
     frame((stop.dataset.focus ?? '').split(','));
     countTo(Number(stop.dataset.ft));
     if (readoutPlace) readoutPlace.textContent = stop.dataset.place ?? '';
@@ -115,6 +115,17 @@ if (map) {
     { rootMargin: '-45% 0px -45% 0px' },
   );
   stops.forEach((s) => io.observe(s));
+
+  // Town dots show only while the story is on screen: while the section
+  // crosses the same middle band, so they arrive with its first stop and
+  // leave once the reader scrolls past either end of it.
+  const story = stops[0]?.closest('section');
+  if (story) {
+    new IntersectionObserver(
+      ([e]) => towns.forEach((t) => t.classList.toggle('is-on', e.isIntersecting)),
+      { rootMargin: '-45% 0px -45% 0px' },
+    ).observe(story);
+  }
 
   frame(stops[0]?.dataset.focus?.split(',') ?? ['Nashville'], true);
   let resizeTimer = 0;
