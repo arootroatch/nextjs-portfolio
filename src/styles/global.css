@@ -55,7 +55,15 @@
   --radius: 10px;
   --nav-h: 4rem;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
+/*
+ * The two themes. Each applies to the page (:root; BaseLayout sets
+ * data-theme) and to any element with the class theme-dark or theme-light,
+ * so a piece can sit in either theme on the same page: the business cards in
+ * src/components/print render both side by side from these same colors.
+ */
+:root, .theme-dark {
   color-scheme: dark;
   --bg: var(--plum-900);
   --bg-raised: var(--plum-850);
@@ -76,7 +84,7 @@
   --button-text: var(--plum-800);
 }
 
-:root[data-theme='light'] {
+:root[data-theme='light'], .theme-light {
   color-scheme: light;
   --bg: #fff;
   --bg-raised: #fff;
@@ -131,14 +139,14 @@ a:hover { color: var(--accent-strong); }
    data-glow-follow, src/scripts/glow-follow.ts moves it with the pointer. */
 @property --glow-x { syntax: '<percentage>'; inherits: false; initial-value: 30%; }
 @property --glow-y { syntax: '<percentage>'; inherits: false; initial-value: 25%; }
-:root {
+:root, .theme-dark {
   --raised-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.035), transparent 45%);
   --raised-glow-color: rgb(224 79 184 / 0.13);
   --raised-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07),
     0 1px 2px rgb(0 0 0 / 0.35),
     0 24px 48px -20px rgb(0 0 0 / 0.65);
 }
-:root[data-theme='light'] {
+:root[data-theme='light'], .theme-light {
   --raised-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.6), transparent 45%);
   --raised-glow-color: rgb(78 6 66 / 0.07);
   --raised-shadow: inset 0 1px 0 #fff,

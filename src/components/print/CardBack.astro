@@ -3,7 +3,8 @@
  * Business card back: 2 x 3.5 in, portrait. A paper side to write on: the
  * same blueprint grid as the front (fainter, so pen shows), ruled lines,
  * a QR code to the site, and the web address on a shop-drawing dimension line at the foot.
- * Print it on an uncoated or matte stock so it takes ink.
+ * Print it on an uncoated or matte stock so it takes ink. Always the site's
+ * light theme (theme-light in global.css), so it follows the site's colors.
  */
 import BlueprintGrid from './BlueprintGrid.astro';
 import QrCode from './QrCode.astro';
@@ -12,8 +13,8 @@ const lines = 6; // full width
 const shortLines = 3; // beside the QR code
 ---
 
-<div class="print-sheet back">
-  <!--<BlueprintGrid major="rgb(160 29 134 / 0.15)" minor="rgb(160 29 134 / 0.07)" />-->
+<div class="print-sheet back theme-light">
+  <!--<BlueprintGrid />-->
 
   <div class="back-content">
     <div class="back-head">
@@ -43,8 +44,8 @@ const shortLines = 3; // beside the QR code
   .back {
     width: calc(2in + 2 * var(--bleed));
     height: calc(3.5in + 2 * var(--bleed));
-    background: var(--paper);
-    color: var(--ink);
+    background: var(--bg);
+    color: var(--text);
   }
   .back-content {
     position: absolute;
@@ -53,7 +54,7 @@ const shortLines = 3; // beside the QR code
     flex-direction: column;
   }
   .back-head { display: flex; align-items: baseline; justify-content: space-between; }
-  .back-title { font-family: var(--font-tech); font-size: 13pt; line-height: 1; color: var(--magenta-600); }
+  .back-title { font-family: var(--font-tech); font-size: 13pt; line-height: 1; color: var(--accent); }
   .back-date {
     display: flex;
     align-items: baseline;
@@ -62,16 +63,16 @@ const shortLines = 3; // beside the QR code
     font-size: 6.5pt;
     color: var(--graphite);
   }
-  .back-date span { width: 0.55in; border-bottom: 0.6pt solid rgb(111 100 112 / 0.6); }
+  .back-date span { width: 0.55in; border-bottom: 0.6pt solid color-mix(in srgb, var(--graphite) 60%, transparent); }
 
   /* Writing lines fill the space between the heading and the foot. */
   .back-lines { flex: 1; display: flex; flex-direction: column; justify-content: space-around; }
-  .back-lines span { border-bottom: 0.5pt solid rgb(111 100 112 / 0.4); }
+  .back-lines span { border-bottom: 0.5pt solid color-mix(in srgb, var(--graphite) 40%, transparent); }
 
   .back-content > .back-lines { margin-top: 0.06in; }
   /* The gaps are the QR code's required clear space (4 modules = 0.12in). */
   .back-foot { display: flex; gap: 0.13in; margin-block: 0.08in 0.13in; }
-  .back-foot :global(.back-qr) { flex: none; display: block; width: 0.75in; height: 0.75in; color: var(--plum-900); }
+  .back-foot :global(.back-qr) { flex: none; display: block; width: 0.75in; height: 0.75in; color: var(--text); }
 
   .back-dim { display: flex; align-items: center; gap: 0.05in; color: var(--graphite); }
   .dim-rule { flex: 1; height: 0; border-top: 0.5pt solid currentColor; opacity: 0.6; }
@@ -81,6 +82,6 @@ const shortLines = 3; // beside the QR code
     font-size: 5pt;
     letter-spacing: 0.06em;
     white-space: nowrap;
-    color: var(--magenta-600);
+    color: var(--accent);
   }
 </style>

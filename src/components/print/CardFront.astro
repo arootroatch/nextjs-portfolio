@@ -1,7 +1,8 @@
 ---
 /*
- * Business card front: 3.5 x 2 in, landscape, in the site's dark (plum) or
- * light (paper) theme. A blueprint grid, the contact details on the left, and
+ * Business card front: 3.5 x 2 in, landscape, in the site's dark or light
+ * theme. Every color comes from that theme in global.css (the theme-dark /
+ * theme-light classes), so the card changes when the site does. A blueprint grid, the contact details on the left, and
  * Alex cut out of a photo and standing on the grid at the right (the photos
  * are in portraits.ts).
  */
@@ -16,16 +17,10 @@ interface Props {
 const { theme = 'dark', photo = 'smiling' } = Astro.props;
 const portrait = portraits[photo];
 const { outline } = portrait;
-// The site's accent pink on each background: magenta-300 on plum, magenta-600
-// on paper, where the lines stand out more and so are drawn fainter.
-const grid =
-  theme === 'light'
-    ? { major: 'rgb(160 29 134 / 0.17)', minor: 'rgb(160 29 134 / 0.09)' }
-    : { major: 'rgb(236 134 207 / 0.26)', minor: 'rgb(236 134 207 / 0.13)' };
 ---
 
-<div class:list={['print-sheet', 'front', theme]}>
-  <BlueprintGrid class="front-grid" {...grid} />
+<div class:list={['print-sheet', 'front', `theme-${theme}`]}>
+  <BlueprintGrid class="front-grid" />
   <div class="front-portrait" style={`width: ${portrait.width}in; left: ${portrait.left}in; top: ${portrait.top}in;`}>
     <svg viewBox={outline.viewBox} aria-hidden="true"><path d={outline.d} fill-rule="evenodd" /></svg>
     <img src={portrait.image.src} alt="" />
@@ -50,25 +45,8 @@ const grid =
   .front {
     width: calc(3.5in + 2 * var(--bleed));
     height: calc(2in + 2 * var(--bleed));
-    background: var(--field);
-    color: var(--body);
-  }
-  .front.dark {
-    --field: var(--plum-900);
-    --heading: #fff;
-    --body: #f6edf3;
-    --muted: #cdb7c6;
-    --accent-ink: var(--magenta-300);
-    --place: var(--magenta-100);
-  }
-  /* Same values as the site's light theme in global.css. */
-  .front.light {
-    --field: var(--paper);
-    --heading: var(--ink);
-    --body: var(--ink);
-    --muted: #5f4a59;
-    --accent-ink: var(--magenta-600);
-    --place: var(--magenta-700);
+    background: var(--bg);
+    color: var(--text);
   }
 
   .front :global(.front-grid) { z-index: 1; }
@@ -81,8 +59,8 @@ const grid =
     width: 100%;
     height: 100%;
     overflow: visible;
-    /* The grid lines' own pink-on-background mix (about 13%), a bit stronger. */
-    fill: color-mix(in srgb, var(--accent-ink) 22%, var(--field));
+    /* The grid's linework on the background, a bit stronger than the lines. */
+    fill: color-mix(in srgb, var(--line) 22%, var(--bg));
   }
 
   .front-content {
@@ -99,18 +77,18 @@ const grid =
     font-family: var(--font-tech);
     font-size: 15.5pt;
     line-height: 1.05;
-    color: var(--heading);
+    color: var(--text);
   }
-  .front-trade { margin-top: 0.02in; font-family: var(--font-tech); font-size: 9pt; color: var(--accent-ink); }
+  .front-trade { margin-top: 0.02in; font-family: var(--font-tech); font-size: 9pt; color: var(--accent); }
   .front-place {
     margin-top: 0.08in;
     font-family: var(--font-tech);
     font-size: 6.4pt;
-    color: var(--place);
+    color: var(--accent);
     opacity: 0.85;
   }
-  .front-services { margin-top: auto; font-family: var(--font-tech); max-width: 1.55in; font-size: 6.4pt; line-height: 1.45; color: var(--muted); }
+  .front-services { margin-top: auto; font-family: var(--font-tech); max-width: 1.55in; font-size: 6.4pt; line-height: 1.45; color: var(--text-muted); }
   /* Unlabeled: an email address and a web address explain themselves. */
   .front-contacts { margin: 0.1in 0 0; padding: 0; list-style: none; display: grid; gap: 0.04in; }
-  .front-contacts li { font-family: var(--font-tech); font-size: 9pt; color: var(--heading); }
+  .front-contacts li { font-family: var(--font-tech); font-size: 9pt; color: var(--text); }
 </style>

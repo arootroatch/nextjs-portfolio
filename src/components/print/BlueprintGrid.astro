@@ -7,11 +7,10 @@
  * Units are CSS px: 96 per inch, so 12 = 1/8 in (also the bleed).
  */
 interface Props {
-  major: string;
-  minor: string;
   class?: string;
 }
-const { major, minor, class: className } = Astro.props;
+// Drawn in the theme's linework color (--line), like the site's drawings.
+const { class: className } = Astro.props;
 const BLEED = 12;
 // The card's long side, bleed included, so the grid covers either
 // orientation; the SVG clips whatever runs past the sheet.
@@ -26,10 +25,12 @@ function gridPath(step: number) {
 ---
 
 <svg class:list={['blueprint-grid', className]} aria-hidden="true">
-  <path d={gridPath(12)} stroke={minor} stroke-width="0.5" fill="none" />
-  <path d={gridPath(48)} stroke={major} stroke-width="0.7" fill="none" />
+  <path class="grid-minor" d={gridPath(12)} stroke-width="0.5" fill="none" />
+  <path class="grid-major" d={gridPath(48)} stroke-width="0.7" fill="none" />
 </svg>
 
 <style>
-  .blueprint-grid { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5}
+  .blueprint-grid { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; }
+  .grid-minor { stroke: color-mix(in srgb, var(--line) 13%, transparent); }
+  .grid-major { stroke: color-mix(in srgb, var(--line) 26%, transparent); }
 </style>
