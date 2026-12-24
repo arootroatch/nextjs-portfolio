@@ -118,9 +118,9 @@ import TechTag from '../TechTag.astro';
        it glows warm-white in the middle and deepens toward the edges. */
     :global(:root[data-theme='light']) .service-drawing {
         --sheet: radial-gradient(ellipse 65% 70% at 50% 50%,
-            color-mix(in oklab, var(--wheat) 6%, #fff) 0%,
-            var(--wheat-tint) 55%,
-            color-mix(in oklab, var(--wheat) 45%, #fff) 100%);
+            color-mix(in oklab, var(--wheat) 3%, #fff) 0%,
+            color-mix(in oklab, var(--wheat) 12%, #fff) 55%,
+            color-mix(in oklab, var(--wheat) 25%, #fff) 100%);
         --sheet-grid: var(--rule);
     }
 

@@ -25,9 +25,6 @@
   /* Dark mode's accent: a muted warm wheat that reads on plum without pink. */
   --wheat: #e2ca9c;
   --wheat-light: #efdfbf;
-  /* Wheat as a background tint behind plum, for light mode. */
-  --wheat-wash: color-mix(in oklab, var(--wheat) 38%, #fff);
-  --wheat-tint: color-mix(in oklab, var(--wheat) 22%, #fff);
   --paper: #fbf6f9;
   --paper-2: #f3e9ef;
   --ink: #1d0a18;
