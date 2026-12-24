@@ -83,7 +83,7 @@ export const process = {
   steps: [
     {
       title: 'Talk it through',
-      body: 'A free call about how your business runs today, where the friction is, and what a good outcome looks like for you.',
+      body: 'A free consult about how your business runs today, where the friction is, and what a good outcome looks like for you.',
     },
     {
       title: 'Measure',
@@ -211,7 +211,7 @@ export const testimonials = {
 export const contact = {
   heading: 'Tell me what you’re trying to get done.',
   body:
-    "A sentence or two is plenty. I'll write back within a business day, and we can set up a call if it sounds like a fit.",
+    "A sentence or two is plenty. I'll write back within a business day, and we can set up a consult if it sounds like a fit.",
 };
 
 export const game = {
