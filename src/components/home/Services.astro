@@ -114,12 +114,12 @@ import TechTag from '../TechTag.astro';
         border-radius: calc(var(--radius) * 1.4) calc(var(--radius) * 1.4) 0 0;
     }
 
-    /* Light mode: wheat drafting paper on a lightbox, lit from behind, so
-       it glows warm-white in the middle and deepens toward the edges. */
+    /* Light mode: paper on a lightbox, lit from behind, so the middle is
+       pure white and only the edges warm to wheat. */
     :global(:root[data-theme='light']) .service-drawing {
         --sheet: radial-gradient(ellipse 65% 70% at 50% 50%,
-            color-mix(in oklab, var(--wheat) 3%, #fff) 0%,
-            color-mix(in oklab, var(--wheat) 12%, #fff) 55%,
+            #fff 0%,
+            #fff 45%,
             color-mix(in oklab, var(--wheat) 25%, #fff) 100%);
         --sheet-grid: var(--rule);
     }
