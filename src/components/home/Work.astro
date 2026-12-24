@@ -11,7 +11,7 @@ import TechTag from '../TechTag.astro';
         </header>
         <ul class="work-grid" role="list">
           {projects.map((p) => (
-                  <li class="project raised reveal">
+                  <li class="project raised reveal" data-glow-follow>
                     {p.video ? (
                       <button type="button" class="project-shot project-play" data-video={p.video}
                               data-video-title={p.title} aria-label={`Play the ${p.title} demo`}>

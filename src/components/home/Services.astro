@@ -18,7 +18,7 @@ import TechTag from '../TechTag.astro';
 
         <ul class="services-grid" role="list">
           {services.map((s) => (
-                  <li class="service raised">
+                  <li class="service raised" data-glow-follow>
                       <div class="service-drawing">
                           <ShopDrawing kind={s.drawing} label={`Shop drawing: ${s.title}`}/>
                       </div>

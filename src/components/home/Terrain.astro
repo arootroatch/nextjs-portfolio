@@ -27,7 +27,7 @@ const labelLeft = (x: number) => x === eastmost;
 
 <div class="terrain" aria-hidden="true" data-terrain>
     <div class="terrain-photo"></div>
-    <div class="terrain-tint"></div>
+    <div class="terrain-tint" data-pointer-glow></div>
     <div class="terrain-map" data-terrain-map data-height={height} style={`--map-ratio: ${width / height}`}>
         <svg class="terrain-layer" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMinYMin meet">
           {levels.map((level) => (
@@ -92,14 +92,13 @@ const labelLeft = (x: number) => x === eastmost;
     }
 
     .terrain-tint {
-        /* The page glow (global.css), which follows the pointer. */
-        background: radial-gradient(var(--page-glow-shape) at var(--page-glow-x) var(--page-glow-y), var(--plum-700) 0%, var(--plum-900) var(--page-glow-reach), var(--plum-950) 100%);
+        background: radial-gradient(ellipse at var(--page-glow-x) var(--page-glow-y), var(--plum-700) 0%, var(--plum-900) 60%, var(--plum-950) 100%);
     }
 
-    /* Light mode is white and plum: a soft, focused pool of plum. */
+    /* Light mode is white and plum: a focused pool of plum, as on the blog. */
     :global(:root[data-theme='light']) .terrain-tint {
         --tint: color-mix(in oklab, var(--plum-700) 10%, var(--bg));
-        background: radial-gradient(var(--page-glow-shape) at var(--page-glow-x) var(--page-glow-y), var(--tint) 0%, var(--bg) var(--page-glow-reach));
+        background: radial-gradient(circle 34vmax at var(--page-glow-x) var(--page-glow-y), var(--tint) 0%, var(--bg) 100%);
     }
 
     .terrain-map {
@@ -142,9 +141,10 @@ const labelLeft = (x: number) => x === eastmost;
         transition: opacity 0.6s ease 0.15s;
     }
 
+    /* The tint's glow also follows the pointer (pointer-glow.ts). */
     html[data-js] .terrain-tint {
         opacity: 0;
-        transition: opacity 0.6s ease 0.15s;
+        transition: opacity 0.6s ease 0.15s, var(--page-glow-transition);
     }
 
     html[data-js] .terrain-map {

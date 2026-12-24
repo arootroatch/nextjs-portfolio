@@ -133,38 +133,25 @@ a:hover { color: var(--accent-strong); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: var(--accent); color: var(--bg); }
 
-/*
- * The page glow: one glow per page that follows the pointer. Its center is
- * set on the root by src/scripts/pointer-glow.ts, inherits, and eases there;
- * it rests up and to the middle. The home backdrop draws it, and so does
- * every raised card, pinned to the window (background-attachment: fixed),
- * so a card shows just the part of the one glow that falls over it.
- */
-@property --page-glow-x { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
-@property --page-glow-y { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
-:root { transition: --page-glow-x 0.9s var(--ease-out), --page-glow-y 0.9s var(--ease-out); }
-:root, .theme-dark {
-  --page-glow-shape: ellipse;
-  --page-glow-reach: 60%;
-}
-:root[data-theme='light'], .theme-light {
-  --page-glow-shape: circle 34vmax;
-  --page-glow-reach: 100%;
-}
-
-/* A raised card: lit from above (a sheen, the page glow over its background,
-   and a highlight along its top edge) and lifted off the page by a soft
-   shadow. */
+/* A raised card: lit from above (a sheen and a soft glow over its
+   background, and a highlight along its top edge) and lifted off the page
+   by a soft shadow. The glow rests up and to the left. On a card marked
+   data-glow-follow, where the pointer can follow (a mouse, and motion
+   welcome: the same test as glow-follow.ts), the glow shows only while the pointer is over
+   the card, under the pointer, and fades out where it leaves. */
+@property --glow-x { syntax: '<percentage>'; inherits: false; initial-value: 30%; }
+@property --glow-y { syntax: '<percentage>'; inherits: false; initial-value: 25%; }
+@property --glow-strength { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
 :root, .theme-dark {
   --raised-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.035), transparent 45%);
-  --raised-glow-color: rgb(78 6 66 / 0.6);
+  --raised-glow-color: rgb(224 79 184 / 0.13);
   --raised-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07),
     0 1px 2px rgb(0 0 0 / 0.35),
     0 24px 48px -20px rgb(0 0 0 / 0.65);
 }
 :root[data-theme='light'], .theme-light {
   --raised-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.6), transparent 45%);
-  --raised-glow-color: rgb(78 6 66 / 0.1);
+  --raised-glow-color: rgb(78 6 66 / 0.18);
   --raised-shadow: inset 0 1px 0 #fff,
     0 1px 2px rgb(48 1 40 / 0.08),
     0 24px 48px -22px rgb(48 1 40 / 0.24);
@@ -172,10 +159,21 @@ a:hover { color: var(--accent-strong); }
 .raised {
   border: 1px solid var(--card-border);
   border-radius: calc(var(--radius) * 1.4);
-  background: radial-gradient(var(--page-glow-shape) at var(--page-glow-x) var(--page-glow-y), var(--raised-glow-color), transparent var(--page-glow-reach)) fixed,
+  background: radial-gradient(ellipse 110% 90% at var(--glow-x) var(--glow-y), color-mix(in srgb, var(--raised-glow-color) var(--glow-strength), transparent), transparent 75%),
     var(--raised-sheen),
     color-mix(in srgb, var(--bg-raised) 92%, transparent);
   box-shadow: var(--raised-shadow);
+}
+/* A page backdrop's glow that follows the pointer (src/scripts/pointer-glow.ts):
+   its center, resting up and to the middle, and how it eases after the pointer. */
+@property --page-glow-x { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --page-glow-y { syntax: '<percentage>'; inherits: false; initial-value: 30%; }
+:root { --page-glow-transition: --page-glow-x 0.9s var(--ease-out), --page-glow-y 0.9s var(--ease-out); }
+
+/* Eases the glow after the pointer, and in and out as it enters and leaves. */
+[data-glow-follow] { transition: --glow-x 0.5s var(--ease-out), --glow-y 0.5s var(--ease-out), --glow-strength 0.4s ease; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-glow-follow] { --glow-strength: 0%; }
 }
 
 .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
