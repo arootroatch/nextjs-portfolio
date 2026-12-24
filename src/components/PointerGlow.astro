@@ -1,0 +1,54 @@
+---
+/*
+ * A soft glow behind the whole page that follows the pointer, the same
+ * light as inside the raised cards, spread across the window. It rests up
+ * and to the middle, and stays there for touch and when the visitor
+ * prefers less motion. BaseLayout adds it when given pointerGlow.
+ */
+---
+
+<div class="pointer-glow" aria-hidden="true" data-pointer-glow></div>
+
+<script>
+  const glow = document.querySelector<HTMLElement>('[data-pointer-glow]');
+  const canFollow = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let frame = 0;
+  if (glow) {
+    addEventListener('pointermove', (event) => {
+      if (!canFollow.matches || frame || event.pointerType !== 'mouse') return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        glow.style.setProperty('--page-glow-x', `${(event.clientX / innerWidth) * 100}%`);
+        glow.style.setProperty('--page-glow-y', `${(event.clientY / innerHeight) * 100}%`);
+      });
+    }, {passive: true});
+    // Home again when the pointer leaves the window.
+    document.documentElement.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      glow.style.removeProperty('--page-glow-x');
+      glow.style.removeProperty('--page-glow-y');
+    });
+  }
+</script>
+
+<style>
+  @property --page-glow-x { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+  @property --page-glow-y { syntax: '<percentage>'; inherits: false; initial-value: 30%; }
+
+  .pointer-glow {
+    --page-glow: color-mix(in oklab, var(--plum-700) 70%, var(--bg));
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle 55vmax at var(--page-glow-x) var(--page-glow-y), var(--page-glow), transparent 70%),
+      var(--bg);
+    transition: --page-glow-x 0.9s var(--ease-out), --page-glow-y 0.9s var(--ease-out);
+  }
+
+  /* White and plum: just a breath of plum, as on the home page. */
+  :global(:root[data-theme='light']) .pointer-glow {
+    --page-glow: color-mix(in oklab, var(--plum-700) 8%, var(--bg));
+  }
+</style>

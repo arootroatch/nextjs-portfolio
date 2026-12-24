@@ -32,7 +32,7 @@ const url = new URL(`/blog/${post.id}`, Astro.site ?? Astro.url).href;
 const minutes = readingMinutes(post.body);
 ---
 
-<BaseLayout title={`${title.replaceAll('`', '')} | Alex Root-Roatch`} description={description} ogType="article">
+<BaseLayout title={`${title.replaceAll('`', '')} | Alex Root-Roatch`} description={description} ogType="article" pointerGlow>
     <div class="progress" aria-hidden="true"></div>
     <article class="post wrap">
         <header class="post-head">

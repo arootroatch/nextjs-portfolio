@@ -2,17 +2,21 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import PointerGlow from '../components/PointerGlow.astro';
 
 interface Props {
   title?: string;
   description?: string;
   ogType?: 'website' | 'article';
+  /** A page-wide glow behind everything that follows the pointer. */
+  pointerGlow?: boolean;
 }
 
 const {
   title = 'Alex Root-Roatch | Custom software for Tennessee businesses',
   description = 'Alex Root-Roatch builds custom websites, booking systems, and integrations by hand for businesses in the Upper Cumberland and across Tennessee.',
   ogType = 'website',
+  pointerGlow = false,
 } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
@@ -50,6 +54,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+{pointerGlow && <PointerGlow/>}
 <SiteHeader/>
 <main id="main">
     <slot/>
