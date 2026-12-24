@@ -31,12 +31,12 @@ export const projects: Project[] = [
     links: [],
     video: "fFAGSLOcbxk",
   },
-  {
-    title: "Sound Roots Productions",
-    description:
-      "The website for my own production company, with a custom scrollbar that looks like an audio console fader.",
-    tags: ["JavaScript", "Netlify"],
-    image: "/sound-roots.gif",
-    links: [{ label: "Visit site", href: "https://www.soundrootsproductions.com/" }],
-  },
+  // {
+  //   title: "Sound Roots Productions",
+  //   description:
+  //     "The website for my own production company, with a custom scrollbar that looks like an audio console fader.",
+  //   tags: ["JavaScript", "Netlify"],
+  //   image: "/sound-roots.gif",
+  //   links: [{ label: "Visit site", href: "https://www.soundrootsproductions.com/" }],
+  // },
 ];
