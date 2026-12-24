@@ -15,18 +15,12 @@
 
 <style>
   .pointer-glow {
-    --page-glow: color-mix(in oklab, var(--plum-700) 70%, var(--bg));
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(circle 32vmax at var(--page-glow-x) var(--page-glow-y), var(--page-glow), transparent 100%),
+    background: radial-gradient(circle 32vmax at var(--page-glow-x) var(--page-glow-y), var(--glow), transparent 100%),
       var(--bg);
     transition: var(--page-glow-transition);
-  }
-
-  /* White and plum: a clear but soft plum. */
-  :global(:root[data-theme='light']) .pointer-glow {
-    --page-glow: color-mix(in oklab, var(--plum-700) 10%, var(--bg));
   }
 </style>

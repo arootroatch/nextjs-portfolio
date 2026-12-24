@@ -91,14 +91,17 @@ const labelLeft = (x: number) => x === eastmost;
         linear-gradient(to top, rgb(18 1 14 / 0.85) 0%, rgb(18 1 14 / 0.3) 30%, transparent 50%);
     }
 
+    /* The page glow (--glow, shared with the raised cards) follows the
+       pointer, over plum that deepens toward the edges. */
     .terrain-tint {
-        background: radial-gradient(ellipse at var(--page-glow-x) var(--page-glow-y), var(--plum-700) 0%, var(--plum-900) 60%, var(--plum-950) 100%);
+        background: radial-gradient(ellipse at var(--page-glow-x) var(--page-glow-y), var(--glow), transparent 60%),
+        radial-gradient(ellipse at var(--page-glow-x) var(--page-glow-y), var(--plum-900) 60%, var(--plum-950) 100%);
     }
 
-    /* Light mode is white and plum: a focused pool of plum, as on the blog. */
+    /* Light mode is white and plum: a focused pool of the glow on white. */
     :global(:root[data-theme='light']) .terrain-tint {
-        --tint: color-mix(in oklab, var(--plum-700) 10%, var(--bg));
-        background: radial-gradient(circle 34vmax at var(--page-glow-x) var(--page-glow-y), var(--tint) 0%, var(--bg) 100%);
+        background: radial-gradient(circle 34vmax at var(--page-glow-x) var(--page-glow-y), var(--glow), transparent 100%),
+        var(--bg);
     }
 
     .terrain-map {
