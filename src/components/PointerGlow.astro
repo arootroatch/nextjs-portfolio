@@ -42,13 +42,13 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(circle 55vmax at var(--page-glow-x) var(--page-glow-y), var(--page-glow), transparent 70%),
+    background: radial-gradient(circle 32vmax at var(--page-glow-x) var(--page-glow-y), var(--page-glow), transparent 100%),
       var(--bg);
     transition: --page-glow-x 0.9s var(--ease-out), --page-glow-y 0.9s var(--ease-out);
   }
 
-  /* White and plum: just a breath of plum, as on the home page. */
+  /* White and plum: a clear but soft plum. */
   :global(:root[data-theme='light']) .pointer-glow {
-    --page-glow: color-mix(in oklab, var(--plum-700) 8%, var(--bg));
+    --page-glow: color-mix(in oklab, var(--plum-700) 16%, var(--bg));
   }
 </style>
