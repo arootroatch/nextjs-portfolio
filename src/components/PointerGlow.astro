@@ -1,13 +1,13 @@
 ---
 /*
- * A soft glow behind the whole page that follows the pointer, the same
- * light as inside the raised cards, spread across the window. It rests up
+ * The page glow (global.css) behind the whole page, as a soft pool that
+ * follows the pointer. It rests up
  * and to the middle, and stays there for touch and when the visitor
  * prefers less motion. BaseLayout adds it when given pointerGlow.
  */
 ---
 
-<div class="pointer-glow" aria-hidden="true" data-pointer-glow></div>
+<div class="pointer-glow" aria-hidden="true"></div>
 
 <script>
   import '../scripts/pointer-glow';
@@ -22,11 +22,10 @@
     pointer-events: none;
     background: radial-gradient(circle 32vmax at var(--page-glow-x) var(--page-glow-y), var(--page-glow), transparent 100%),
       var(--bg);
-    transition: var(--page-glow-transition);
   }
 
-  /* White and plum: a clear but soft plum. */
+  /* White and plum: a soft plum. */
   :global(:root[data-theme='light']) .pointer-glow {
-    --page-glow: color-mix(in oklab, var(--plum-700) 16%, var(--bg));
+    --page-glow: color-mix(in oklab, var(--plum-700) 10%, var(--bg));
   }
 </style>

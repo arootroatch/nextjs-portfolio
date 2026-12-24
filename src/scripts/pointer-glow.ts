@@ -1,36 +1,27 @@
 /*
- * A page backdrop marked data-pointer-glow follows the pointer: its glow is
- * centered at --page-glow-x / --page-glow-y (registered in global.css, so CSS
- * eases them), set here as the pointer's place in the window. It drifts home
- * when the pointer leaves the window. Only for a mouse, and not when the
- * visitor prefers less motion. Used by the blog's PointerGlow and the home
- * page's terrain tint.
+ * The page glow follows the pointer: this sets its center, --page-glow-x /
+ * --page-glow-y, on the root as the pointer's place in the window, and
+ * global.css eases it and draws it (the home backdrop, the blog's
+ * PointerGlow, and every raised card). It drifts home when the pointer
+ * leaves the window. Only for a mouse, and not when the visitor prefers
+ * less motion.
  */
-import { canFollow } from './can-follow';
-
-const glows = document.querySelectorAll<HTMLElement>('[data-pointer-glow]');
+const canFollow = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+const root = document.documentElement;
 let frame = 0;
 
-if (glows.length) {
-  addEventListener('pointermove', (event) => {
-    if (!canFollow.matches || frame || event.pointerType !== 'mouse') return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const x = `${(event.clientX / innerWidth) * 100}%`;
-      const y = `${(event.clientY / innerHeight) * 100}%`;
-      for (const glow of glows) {
-        glow.style.setProperty('--page-glow-x', x);
-        glow.style.setProperty('--page-glow-y', y);
-      }
-    });
-  }, {passive: true});
-
-  document.documentElement.addEventListener('pointerleave', () => {
-    cancelAnimationFrame(frame);
+addEventListener('pointermove', (event) => {
+  if (!canFollow.matches || frame || event.pointerType !== 'mouse') return;
+  frame = requestAnimationFrame(() => {
     frame = 0;
-    for (const glow of glows) {
-      glow.style.removeProperty('--page-glow-x');
-      glow.style.removeProperty('--page-glow-y');
-    }
+    root.style.setProperty('--page-glow-x', `${(event.clientX / innerWidth) * 100}%`);
+    root.style.setProperty('--page-glow-y', `${(event.clientY / innerHeight) * 100}%`);
   });
-}
+}, {passive: true});
+
+root.addEventListener('pointerleave', () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  root.style.removeProperty('--page-glow-x');
+  root.style.removeProperty('--page-glow-y');
+});

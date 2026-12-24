@@ -22,7 +22,7 @@ const count = testimonials.quotes.length;
                 <ul class="deck-cards" role="list">
                   {testimonials.quotes.map((q) => (
                           <li class="deck-card" data-deck-card>
-                              <figure class="quote raised" data-glow-follow>
+                              <figure class="quote raised">
                                   <blockquote>
                                     {q.body.map((p, j) => (
                                             <p>{j === 0 && '“'}{p.trim()}{j === q.body.length - 1 && '”'}</p>
