@@ -3,13 +3,11 @@
  *
  * One brand thread runs through both: deep plum and magenta (carried over
  * from the old blog nav and the old portfolio's dark overlay), fine
- * magenta linework, Syne Mono for display type and labels, Inter for
- * reading, JetBrains Mono only inside code, and a hand-lettered face
- * reserved for drawing annotations.
+ * magenta linework, Syne Mono for display type, labels and drawing notes,
+ * Inter for reading, and JetBrains Mono only inside code.
  */
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
-@import '@fontsource/architects-daughter';
 @import '@fontsource/syne-mono';
 
 :root {
@@ -31,7 +29,6 @@
   --font-body: 'Inter Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace; /* code */
   --font-tech: 'Syne Mono', ui-monospace, monospace; /* display, labels, readouts; one regular face only */
-  --font-hand: 'Architects Daughter', 'Comic Sans MS', cursive;
 
   /* Fluid type and space scales. */
   --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
@@ -68,6 +65,11 @@
   --card-border: rgb(236 134 207 / 0.16);
   --graphite: #b9a9b4;
   --nav-bg: rgb(27 1 22 / 0.94);
+  /* The primary button: ivory on plum here, plum on paper in light mode.
+     Magenta stays for links and labels, not big filled shapes. */
+  --button-bg: #f6edf3;
+  --button-bg-hover: #fff;
+  --button-text: var(--plum-800);
   /* Teal, from the tic-tac-toe game's old background (rgb 0 57 97): O on the board. */
   --teal: #5cc6dc;
 }
@@ -86,6 +88,9 @@
   --card-border: rgb(160 29 134 / 0.16);
   --graphite: #6f6470;
   --nav-bg: rgb(251 246 249 / 0.95);
+  --button-bg: var(--plum-700);
+  --button-bg-hover: var(--plum-800);
+  --button-text: #fff;
   --teal: #0b6f86;
 }
 
@@ -169,8 +174,8 @@ a:hover { color: var(--accent-strong); }
   border: 1px solid transparent;
   transition: transform 0.2s var(--ease-out), background-color 0.2s, border-color 0.2s, color 0.2s;
 }
-.button-primary { background: var(--magenta-500); color: #fff; }
-.button-primary:hover { background: var(--magenta-600); color: #fff; }
+.button-primary { background: var(--button-bg); color: var(--button-text); }
+.button-primary:hover { background: var(--button-bg-hover); color: var(--button-text); }
 .button-ghost { border-color: var(--card-border); color: var(--text); background: var(--card); }
 .button-ghost:hover { border-color: var(--accent); color: var(--text); }
 @media (prefers-reduced-motion: no-preference) {

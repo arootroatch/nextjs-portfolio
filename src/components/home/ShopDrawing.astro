@@ -3,7 +3,7 @@
  * A carpenter's shop drawing that builds itself when scrolled into view.
  *
  * Layers: `.sketch` is graphite pencil work (outlines that draw on, plus
- * dimension marks and hand-lettered notes); `.built` is the finished piece
+ * dimension marks and lettered notes); `.built` is the finished piece
  * in magenta, whose `.move` parts travel into place and `.pop` parts set
  * last.
  *
@@ -161,7 +161,7 @@ const {kind, label} = Astro.props;
     }
 
     .drawing :global(.note) {
-        font-family: var(--font-hand);
+        font-family: var(--font-tech);
         font-size: 11px;
         fill: var(--graphite);
     }

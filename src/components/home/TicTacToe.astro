@@ -263,7 +263,7 @@ import {game} from '../../data/home';
         width: var(--cell);
         height: var(--cell);
         padding: 0;
-        font-family: var(--font-hand);
+        font-family: var(--font-tech);
         font-size: calc(var(--cell) * 0.62);
         line-height: 1;
         color: var(--accent);
@@ -318,13 +318,13 @@ import {game} from '../../data/home';
     }
 
     .ttt :global(#restart) {
-        color: #fff;
-        background: var(--magenta-500);
+        color: var(--button-text);
+        background: var(--button-bg);
         border: 1px solid transparent;
     }
 
     .ttt :global(#restart:hover) {
-        background: var(--magenta-600);
+        background: var(--button-bg-hover);
     }
 
     .ttt :global(#reset) {

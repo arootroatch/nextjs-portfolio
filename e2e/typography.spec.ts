@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 /*
  * The type system: Syne Mono for display and labels, Inter for reading,
- * JetBrains Mono only inside code, Architects Daughter for margin notes.
+ * JetBrains Mono only inside code.
  * Syne Mono ships a single regular face, so any bold or italic on it is
  * synthesized by the browser and looks smeared.
  */
@@ -29,21 +29,11 @@ const styledText = (page: Page) =>
     return out;
   });
 
-// The business card has room for two voices: Syne Mono and the hand.
-// Inter is for website copy.
-test('the business card uses only Syne Mono and Architects Daughter', async ({ page }) => {
+// The business card is set entirely in Syne Mono. Inter is for website copy.
+test('the business card uses only Syne Mono', async ({ page }) => {
   await page.goto('/print');
   const families = new Set((await styledText(page)).map((s) => s.family.split(',')[0].replace(/"/g, '').trim()));
-  expect([...families].sort()).toEqual(['Architects Daughter', 'Syne Mono']);
-});
-
-// Architects Daughter has no fraction glyphs: "1¼″" rendered as "14″".
-test('hand-lettered notes avoid characters the face lacks', async ({ page }) => {
-  await page.goto('/');
-  const missing = (await styledText(page)).filter(
-    (s) => s.family.startsWith('"Architects Daughter"') && /[¼½¾⅛⅜⅝⅞]/.test(s.text),
-  );
-  expect(missing).toEqual([]);
+  expect([...families].sort()).toEqual(['Syne Mono']);
 });
 
 for (const path of PAGES) {
@@ -51,7 +41,7 @@ for (const path of PAGES) {
     test('uses no fonts outside the type system', async ({ page }) => {
       await page.goto(path);
       const families = new Set((await styledText(page)).map((s) => s.family.split(',')[0].replace(/"/g, '').trim()));
-      const allowed = ['Syne Mono', 'Inter Variable', 'JetBrains Mono Variable', 'Architects Daughter'];
+      const allowed = ['Syne Mono', 'Inter Variable', 'JetBrains Mono Variable'];
       expect([...families].filter((f) => !allowed.includes(f))).toEqual([]);
     });
 
