@@ -145,7 +145,7 @@ import {game} from '../../data/home';
     /*
      * Mode, board and level choices: raised keys. A soft top-lit gradient, a
      * highlight along the top edge and a two-part shadow; on hover they lift
-     * and pick up a magenta glow, and they press down when clicked.
+     * and pick up a glow in the accent, and they press down when clicked.
      */
     .ttt {
         --key-top: color-mix(in srgb, var(--plum-700) 45%, var(--plum-850));
@@ -156,9 +156,9 @@ import {game} from '../../data/home';
 
     :global(:root[data-theme='light']) .ttt {
         --key-top: #fff;
-        --key-bottom: #f2e4ed;
+        --key-bottom: color-mix(in oklab, var(--plum-700) 3%, #fff);
         --key-edge: #fff;
-        --key-shadow: rgb(125 20 104 / 0.22);
+        --key-shadow: rgb(48 1 40 / 0.14);
     }
 
     .ttt :global(.selection-btn),
@@ -266,7 +266,7 @@ import {game} from '../../data/home';
         font-family: var(--font-tech);
         font-size: calc(var(--cell) * 0.62);
         line-height: 1;
-        color: var(--accent);
+        color: var(--token-x);
         background: transparent;
         border: 0 solid var(--line);
         border-right-width: 1.5px;
@@ -297,9 +297,21 @@ import {game} from '../../data/home';
         outline-offset: -4px;
     }
 
-    /* The game marks squares token-x and token-o. */
+    /* The game marks squares token-x and token-o. X takes the mode's main
+       color and O the wheat: ivory and wheat on plum, plum and a deeper
+       wheat on white (the pale wheat is too faint to read there). */
+    .ttt {
+        --token-x: var(--text);
+        --token-o: var(--wheat);
+    }
+
+    :global(:root[data-theme='light']) .ttt {
+        --token-x: var(--plum-700);
+        --token-o: var(--wheat-deep);
+    }
+
     .ttt :global(.board-square.token-o) {
-        color: var(--teal);
+        color: var(--token-o);
     }
 
     .ttt :global(#play-heading) {

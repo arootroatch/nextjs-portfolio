@@ -25,6 +25,7 @@
   /* Dark mode's accent: a muted warm wheat that reads on plum without pink. */
   --wheat: #e2ca9c;
   --wheat-light: #efdfbf;
+  --wheat-deep: #8f6d2f; /* readable on white */
   --paper: #fbf6f9;
   --paper-2: #f3e9ef;
   --ink: #1d0a18;
@@ -73,8 +74,6 @@
   --button-bg: #f6edf3;
   --button-bg-hover: #fff;
   --button-text: var(--plum-800);
-  /* Teal, from the tic-tac-toe game's old background (rgb 0 57 97): O on the board. */
-  --teal: #5cc6dc;
 }
 
 :root[data-theme='light'] {
@@ -95,7 +94,6 @@
   --button-bg: var(--plum-700);
   --button-bg-hover: var(--plum-800);
   --button-text: #fff;
-  --teal: #0b6f86;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
