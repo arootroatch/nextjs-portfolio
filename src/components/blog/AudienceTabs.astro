@@ -73,6 +73,11 @@ const tabs = [
         color: var(--button-text);
     }
 
+    :global(:root[data-theme='light']) .tab[aria-current] {
+        background: var(--wheat-wash);
+        color: var(--plum-800);
+    }
+
     .tab-count {
         font-size: 0.85em;
         opacity: 0.7;

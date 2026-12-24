@@ -176,6 +176,15 @@ const first = journey.stops[0];
         color: var(--accent);
     }
 
+    /* Light mode: a wheat highlighter stroke under the phrase. */
+    :global(:root[data-theme='light']) .stop-body :global(em) {
+        padding-inline: 0.1em;
+        --marker: color-mix(in oklab, var(--wheat) 65%, #fff);
+        background: linear-gradient(transparent 50%, var(--marker) 50%, var(--marker) 92%, transparent 92%);
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+
     html[data-js] .stop .stop-body {
         transition: opacity 0.6s ease;
         opacity: 0.55;
