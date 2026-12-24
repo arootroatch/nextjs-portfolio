@@ -5,7 +5,7 @@
  * The glow's position is two registered custom properties (global.css), so
  * CSS eases it; this only reports where the pointer is.
  */
-const canFollow = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+import { canFollow } from './can-follow';
 
 for (const card of document.querySelectorAll<HTMLElement>('[data-glow-follow]')) {
   let frame = 0;

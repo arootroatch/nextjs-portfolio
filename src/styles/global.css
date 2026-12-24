@@ -161,6 +161,12 @@ a:hover { color: var(--accent-strong); }
     color-mix(in srgb, var(--bg-raised) 92%, transparent);
   box-shadow: var(--raised-shadow);
 }
+/* A page backdrop's glow that follows the pointer (src/scripts/pointer-glow.ts):
+   its center, resting up and to the middle, and how it eases after the pointer. */
+@property --page-glow-x { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --page-glow-y { syntax: '<percentage>'; inherits: false; initial-value: 30%; }
+:root { --page-glow-transition: --page-glow-x 0.9s var(--ease-out), --page-glow-y 0.9s var(--ease-out); }
+
 /* Eases the glow after the pointer, and home again when it leaves. */
 [data-glow-follow] { transition: --glow-x 0.5s var(--ease-out), --glow-y 0.5s var(--ease-out); }
 
