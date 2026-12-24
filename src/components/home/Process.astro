@@ -1,4 +1,5 @@
 ---
+import {inline} from "../../lib/inline.ts";
 /*
  * How a project works, laid out along a carpenter's rule: each step is a
  * marked inch. The rule's ticks are plain CSS; steps use the shared reveal.
@@ -9,7 +10,7 @@ import {process} from '../../data/home';
 <section id="process" class="process" aria-labelledby="process-heading">
     <div class="wrap">
         <header class="process-header">
-            <h2 id="process-heading">{process.heading}</h2>
+            <h2 id="process-heading" class="accent-em" set:html={inline(process.heading)}></h2>
         </header>
 
         <ol class="steps" role="list">

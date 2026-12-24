@@ -43,7 +43,7 @@ const first = journey.stops[0];
                           <span class="stop-chapter">{stop.chapter}</span>
                           <span class="stop-ft">{stop.place} · {stop.ft.toLocaleString('en-US')} ft</span>
                       </p>
-                      <p class="stop-body" set:html={inline(stop.body)}/>
+                      <p class="stop-body accent-em" set:html={inline(stop.body)}/>
                   </article>
           ))}
         </div>
@@ -169,20 +169,6 @@ const first = journey.stops[0];
     .stop-body {
         font-size: var(--step-1);
         line-height: 1.6;
-    }
-
-    .stop-body :global(em) {
-        font-style: normal;
-        color: var(--accent);
-    }
-
-    /* Light mode: a wheat highlighter stroke under the phrase. */
-    :global(:root[data-theme='light']) .stop-body :global(em) {
-        padding-inline: 0.1em;
-        --marker: color-mix(in oklab, var(--wheat) 65%, #fff);
-        background: linear-gradient(transparent 50%, var(--marker) 50%, var(--marker) 92%, transparent 92%);
-        box-decoration-break: clone;
-        -webkit-box-decoration-break: clone;
     }
 
     html[data-js] .stop .stop-body {

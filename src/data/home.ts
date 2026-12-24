@@ -7,12 +7,12 @@ export const hero = {
   blurb: 'Custom websites, booking systems, integrations, and automations, hand-crafted for businesses across Tennessee.',
   place: 'Upper Cumberland, Tennessee',
   // Second screen: the pitch, once the photo has fallen into the page.
-  heading: 'Hand-crafted software to help you run your business your way.',
+  heading: 'Hand-crafted software to help you run *your business your way*.',
   lede:
     "I'm Alex Root-Roatch. I partner with businesses across Middle Tennessee to build high-quality custom software, from simple websites to complex automations that help keep your business moving.",
 };
 
-export type DrawingKind = 'joinery' | 'calendar' | 'elevation' | 'dovetail';
+export type DrawingKind = 'sync' | 'calendar' | 'elevation' | 'devices';
 
 export const services: {
   title: string;
@@ -28,7 +28,7 @@ export const services: {
       "I can automate those parts of your business so you can focus on the real work.",
     example: 'Job tracker ⇄ QuickBooks',
     tags: ['Node.js', 'Clojure', 'PostgreSQL'],
-    drawing: 'joinery',
+    drawing: 'sync',
   },
   {
     title: 'Booking & rental systems',
@@ -54,12 +54,12 @@ export const services: {
       "built around your process instead of the other way around.",
     example: 'Inventory tracking, personnel management',
     tags: ['Clojure', 'ClojureScript', 'React', 'TypeScript'],
-    drawing: 'dovetail',
+    drawing: 'devices',
   },
 ];
 
 export const toolkit = {
-  heading: 'The right tool for the job',
+  heading: 'The *right tool* for the job',
   lede:
     "I use a variety of coding languages and technologies, choosing not only what helps me be the most productive but will work best for your application's needs. " +
     "Here's a few of the technologies that I use.",
@@ -79,7 +79,7 @@ export const toolkit = {
 };
 
 export const process = {
-  heading: "How it's made, step by step",
+  heading: "How it's made, *step by step*",
   steps: [
     {
       title: 'Talk it through',

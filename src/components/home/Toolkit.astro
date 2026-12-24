@@ -1,4 +1,5 @@
 ---
+import {inline} from "../../lib/inline.ts";
 /*
  * The languages and tools I reach for, as a row of monochrome logos in the
  * same round chips as the blog's share links, followed by the note on AI.
@@ -27,7 +28,7 @@ const icons: Record<string, { viewBox: string; path: string }> = {
     <div class="wrap">
 
         <header class="toolkit-header">
-            <h2 id="toolkit-heading">{toolkit.heading}</h2>
+            <h2 id="toolkit-heading" class="accent-em" set:html={inline(toolkit.heading)}></h2>
             <p class="toolkit-lede">{toolkit.lede}</p>
         </header>
         <ul class="tools" role="list">

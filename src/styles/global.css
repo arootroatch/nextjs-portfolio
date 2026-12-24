@@ -111,6 +111,20 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 1rem); }
+/* Home sections pad their tops with --space-2xl, which would leave a jump
+   to one with its heading far under the nav: skip most of that padding so
+   the heading lands --space-l below the nav. */
+/* Emphasis set in the accent colour rather than italics; in light mode,
+   under a wheat highlighter stroke. */
+.accent-em em { font-style: normal; color: var(--accent); }
+:root[data-theme='light'] .accent-em em {
+  padding-inline: 0.1em;
+  --marker: color-mix(in oklab, var(--wheat) 65%, #fff);
+  background: linear-gradient(transparent 50%, var(--marker) 50%, var(--marker) 92%, transparent 92%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+section[id] { scroll-margin-top: calc(var(--space-l) - var(--space-2xl) - 1rem); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }

@@ -22,33 +22,6 @@ const {kind, label} = Astro.props;
 ---
 
 <svg class="drawing" viewBox="0 0 320 220" role="img" aria-label={label} data-drawing>
-  {kind === 'joinery' && (
-          <Fragment>
-              <g class="sketch">
-                  <line class="dash" x1="8" y1="110" x2="312" y2="110"/>
-                  <path class="ln" pathLength="1" d="M20 70 H140 V95 H110 V125 H140 V150 H20 Z"/>
-                  <path class="ln" pathLength="1" style="--d:2" d="M140 70 H270 V150 H140 V125 H110 V95 H140 Z"/>
-                  <g class="dim">
-                      <path class="ln" pathLength="1" style="--d:4" d="M110 52 V62 M140 52 V62 M110 57 H140"/>
-                      <text class="note" x="125" y="48" text-anchor="middle">1-1/4″</text>
-                  </g>
-                  <text class="note" x="196" y="38">cut to fit, no gaps</text>
-                  <path class="ln" pathLength="1" style="--d:6" d="M210 44 C200 60, 180 70, 158 90"/>
-                  <text class="note" x="160" y="206" text-anchor="middle">jobs ⇄ invoices</text>
-              </g>
-              <g class="built">
-                  <path class="part" d="M20 70 H140 V95 H110 V125 H140 V150 H20 Z"/>
-                  <g class="move" style="--from: translate(30px, 0)">
-                      <path class="part part-2" d="M140 70 H270 V150 H140 V125 H110 V95 H140 Z"/>
-                      <text class="label" x="205" y="113" text-anchor="middle">QUICKBOOKS</text>
-                  </g>
-                  <text class="label" x="62" y="113" text-anchor="middle">JOB TRACKER</text>
-                  <circle class="pop peg" cx="125" cy="110" r="5"/>
-                  <path class="pop flow" d="M70 178 H230 M78 172 L70 178 L78 184 M222 172 L230 178 L222 184"/>
-              </g>
-          </Fragment>
-  )}
-
   {kind === 'calendar' && (
           <Fragment>
               <g class="sketch">
@@ -86,8 +59,8 @@ const {kind, label} = Astro.props;
                   <path class="ln" pathLength="1" style="--d:3"
                         d="M40 142 H114 V188 H40 Z M123 142 H197 V188 H123 Z M206 142 H280 V188 H206 Z"/>
                   <path class="ln" pathLength="1" style="--d:4" d="M30 8 V16 M290 8 V16 M30 12 H290"/>
-                  <text class="note" x="160" y="9" text-anchor="middle" dy="-1">elevation · front</text>
-                  <text class="note" x="180" y="121">call to action</text>
+                  <text class="note" x="160" y="9" text-anchor="middle" dy="-1">what customers see first</text>
+                  <text class="note" x="180" y="121">call or book</text>
                   <path class="ln" pathLength="1" style="--d:6" d="M178 117 C150 112, 128 114, 106 116"/>
               </g>
               <g class="built">
@@ -110,28 +83,96 @@ const {kind, label} = Astro.props;
           </Fragment>
   )}
 
-  {kind === 'dovetail' && (
+  {kind === 'devices' && (
           <Fragment>
               <g class="sketch">
-                  <path class="dash" d="M170 50 V172 M200 50 V172"/>
-                  <path class="ln" pathLength="1"
-                        d="M30 60 H170 V72 L200 67 V93 L170 88 V102 L200 97 V123 L170 118 V132 L200 127 V153 L170 148 V160 H30 Z"/>
+                  <rect class="ln" pathLength="1" x="20" y="30" width="200" height="150" rx="6"/>
+                  <path class="ln" pathLength="1" style="--d:1" d="M20 44 H220"/>
                   <path class="ln" pathLength="1" style="--d:2"
-                        d="M200 67 V60 H290 V160 H200 V153 M200 93 V97 M200 123 V127"/>
-                  <text class="note" x="206" y="46">1:6 slope</text>
-                  <path class="ln" pathLength="1" style="--d:5" d="M212 50 C210 56, 206 62, 201 66"/>
-                  <text class="note" x="160" y="200" text-anchor="middle">no screws, no glue, still holds</text>
+                        d="M28 52 H64 V172 H28 Z M72 52 H116 V80 H72 Z M122 52 H166 V80 H122 Z M172 52 H212 V80 H172 Z M72 88 H212 V172 H72 Z"/>
+                  <rect class="ln" pathLength="1" style="--d:3" x="238" y="64" width="62" height="116" rx="9"/>
+                  <path class="ln" pathLength="1" style="--d:4" d="M20 14 V22 M220 14 V22 M20 18 H220"/>
+                  <text class="note" x="120" y="11" text-anchor="middle">1280</text>
+                  <path class="ln" pathLength="1" style="--d:5" d="M238 48 V56 M300 48 V56 M238 52 H300"/>
+                  <text class="note" x="269" y="44" text-anchor="middle">390</text>
+                  <text class="note" x="160" y="206" text-anchor="middle">same app, desk to job site</text>
               </g>
               <g class="built">
-                  <path class="part"
-                        d="M30 60 H170 V72 L200 67 V93 L170 88 V102 L200 97 V123 L170 118 V132 L200 127 V153 L170 148 V160 H30 Z"/>
-                  <path class="grain"
-                        d="M40 76 C80 72, 120 80, 165 77 M40 104 C90 100, 120 108, 166 106 M40 136 C80 132, 130 140, 166 137"/>
-                  <g class="move set" style="--from: scale(1.08)">
-                      <path class="part part-2"
-                            d="M290 60 H170 V72 L200 67 V93 L170 88 V102 L200 97 V123 L170 118 V132 L200 127 V153 L170 148 V160 H290 Z"/>
-                      <path class="grain" d="M226 66 C223 96, 229 124, 226 156 M254 66 C251 100, 257 128, 254 156"/>
+                  <rect class="part" x="20" y="30" width="200" height="150" rx="6"/>
+                  <circle class="dot" cx="30" cy="37" r="2"/>
+                  <circle class="dot" cx="38" cy="37" r="2"/>
+                  <circle class="dot" cx="46" cy="37" r="2"/>
+                  <rect class="pop tint" x="28" y="52" width="36" height="120" rx="3"/>
+                  <rect class="pop solid" x="34" y="60" width="24" height="4" rx="2"/>
+                  <rect class="pop faint" x="34" y="72" width="20" height="4" rx="2"/>
+                  <rect class="pop faint" x="34" y="84" width="22" height="4" rx="2"/>
+                  <rect class="pop faint" x="34" y="96" width="18" height="4" rx="2"/>
+                  <rect class="pop tint" x="72" y="52" width="44" height="28" rx="3" style="--d:1"/>
+                  <rect class="pop tint" x="122" y="52" width="44" height="28" rx="3" style="--d:2"/>
+                  <rect class="pop tint" x="172" y="52" width="40" height="28" rx="3" style="--d:3"/>
+                  <rect class="pop solid" x="78" y="59" width="20" height="6" rx="2" style="--d:1"/>
+                  <rect class="pop solid" x="128" y="59" width="16" height="6" rx="2" style="--d:2"/>
+                  <rect class="pop solid" x="178" y="59" width="22" height="6" rx="2" style="--d:3"/>
+                  <rect class="pop faint" x="78" y="70" width="28" height="3" rx="1.5" style="--d:1"/>
+                  <rect class="pop faint" x="128" y="70" width="28" height="3" rx="1.5" style="--d:2"/>
+                  <rect class="pop faint" x="178" y="70" width="24" height="3" rx="1.5" style="--d:3"/>
+                  <rect class="pop tint" x="72" y="88" width="140" height="84" rx="3" style="--d:4"/>
+                  <rect class="pop solid" x="84" y="142" width="12" height="22" rx="2" style="--d:5"/>
+                  <rect class="pop solid" x="104" y="130" width="12" height="34" rx="2" style="--d:6"/>
+                  <rect class="pop solid" x="124" y="136" width="12" height="28" rx="2" style="--d:7"/>
+                  <rect class="pop solid" x="144" y="118" width="12" height="46" rx="2" style="--d:8"/>
+                  <rect class="pop solid" x="164" y="124" width="12" height="40" rx="2" style="--d:9"/>
+                  <rect class="pop solid" x="184" y="106" width="12" height="58" rx="2" style="--d:10"/>
+                  <g class="move" style="--from: translate(0, 18px)">
+                      <rect class="part part-2" x="238" y="64" width="62" height="116" rx="9"/>
+                      <path class="flow" d="M261 71 H277 M263 174 H275"/>
+                      <rect class="tint" x="245" y="80" width="48" height="22" rx="3"/>
+                      <rect class="solid" x="250" y="86" width="18" height="5" rx="2"/>
+                      <rect class="faint" x="250" y="94" width="28" height="3" rx="1.5"/>
+                      <rect class="solid" x="248" y="126" width="7" height="14" rx="1.5"/>
+                      <rect class="solid" x="258" y="118" width="7" height="22" rx="1.5"/>
+                      <rect class="solid" x="268" y="122" width="7" height="18" rx="1.5"/>
+                      <rect class="solid" x="278" y="110" width="7" height="30" rx="1.5"/>
+                      <rect class="faint" x="245" y="148" width="48" height="4" rx="2"/>
+                      <rect class="faint" x="245" y="156" width="40" height="4" rx="2"/>
+                      <rect class="faint" x="245" y="164" width="44" height="4" rx="2"/>
                   </g>
+              </g>
+          </Fragment>
+  )}
+
+  {kind === 'sync' && (
+          <Fragment>
+              <g class="sketch">
+                  <rect class="ln" pathLength="1" x="20" y="40" width="110" height="136" rx="6"/>
+                  <rect class="ln" pathLength="1" style="--d:1" x="190" y="40" width="110" height="136" rx="6"/>
+                  <path class="ln" pathLength="1" style="--d:2"
+                        d="M20 58 H130 M28 68 H122 V86 H28 Z M28 92 H122 V110 H28 Z M28 116 H122 V134 H28 Z M28 140 H122 V158 H28 Z"/>
+                  <path class="ln" pathLength="1" style="--d:3"
+                        d="M190 58 H300 M198 68 H292 V86 H198 Z M198 92 H292 V110 H198 Z M198 116 H292 V134 H198 Z"/>
+                  <path class="dash" d="M138 96 H182 M182 120 H138"/>
+                  <text class="note" x="160" y="24" text-anchor="middle">runs on its own</text>
+                  <path class="ln" pathLength="1" style="--d:5" d="M160 29 C162 46, 158 66, 160 86"/>
+                  <text class="note" x="160" y="204" text-anchor="middle">finish a job, the invoice is ready</text>
+              </g>
+              <g class="built">
+                  <rect class="part" x="20" y="40" width="110" height="136" rx="6"/>
+                  <rect class="part part-2" x="190" y="40" width="110" height="136" rx="6"/>
+                  <text class="label" x="28" y="53">JOB TRACKER</text>
+                  <text class="label" x="198" y="53">QUICKBOOKS</text>
+                  <rect class="faint" x="34" y="75" width="48" height="4" rx="2"/>
+                  <rect class="tint" x="28" y="92" width="94" height="18" rx="3"/>
+                  <rect class="solid" x="34" y="99" width="40" height="4" rx="2"/>
+                  <circle class="pop solid" cx="114" cy="101" r="3"/>
+                  <rect class="faint" x="34" y="123" width="56" height="4" rx="2"/>
+                  <rect class="faint" x="34" y="147" width="44" height="4" rx="2"/>
+                  <rect class="faint" x="204" y="75" width="52" height="4" rx="2"/>
+                  <rect class="faint" x="204" y="99" width="44" height="4" rx="2"/>
+                  <g class="move" style="--from: translate(-170px, -24px)">
+                      <rect class="cell" x="198" y="116" width="94" height="18" rx="3"/>
+                      <rect class="solid" x="204" y="123" width="40" height="4" rx="2"/>
+                  </g>
+                  <path class="pop flow" d="M138 96 H182 M176 91 L182 96 L176 101 M182 120 H138 M144 115 L138 120 L144 125"/>
               </g>
           </Fragment>
   )}
@@ -193,10 +234,6 @@ const {kind, label} = Astro.props;
         fill: color-mix(in srgb, var(--accent) 24%, transparent);
     }
 
-    .drawing :global(.peg) {
-        fill: var(--accent);
-    }
-
     .drawing :global(.flow) {
         fill: none;
         stroke: var(--accent);
@@ -231,20 +268,9 @@ const {kind, label} = Astro.props;
         fill: color-mix(in srgb, var(--accent) 16%, transparent);
     }
 
-    .drawing :global(.grain) {
-        fill: none;
-        stroke: var(--accent);
-        stroke-width: 0.6;
-        opacity: 0.45;
-    }
-
     .drawing :global(.move), .drawing :global(.pop) {
         transform-box: fill-box;
         transform-origin: center;
-    }
-
-    .drawing :global(.move.set) {
-        transform-origin: left center;
     }
 
     /* ---- Enhanced: start blank, build on .is-built ---------------------- */

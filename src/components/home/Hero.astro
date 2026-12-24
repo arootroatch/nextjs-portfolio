@@ -1,5 +1,6 @@
 ---
 import {hero} from '../../data/home';
+import {inline} from "../../lib/inline.ts";
 ---
 
 <!--
@@ -9,17 +10,29 @@ import {hero} from '../../data/home';
   caption along the bottom. Stop 2, "pitch": the caption is tossed away and
   the pitch fades in where it sits. Then the page scrolls normally.
 
-  Going down it plays in two steps. As soon as the visitor heads for the
-  pitch ("leaving"), the magenta tint starts to cover the photo, so the
-  swipe gets an answer. The throw waits until the page is 85% of
+  Going down it plays in two steps. Once the visitor is past the halfway
+  point to the pitch ("leaving"), the magenta tint starts to cover the
+  photo. Halfway is where the snap's choice flips: let go before it and the
+  page springs back to the photo, after it and it goes on to the pitch. So
+  the tint only shows when the page really is going to the pitch, and on
+  the way back the photo only returns when the page really is going back
+  to the photo. The throw waits until the page is 85% of
   the way to the pitch, where a snap has all but stopped, so it plays out
   whole on a still screen without waiting out the snap's slow last pixels;
   started earlier, the page is still gliding (or bouncing past the stop)
-  and carries the caption off early. Coming back up, the photo returns as soon as they head back.
+  and carries the caption off early.
 
-  The scene is two stage-heights tall with a sticky stage. Invisible stops
-  are the snap points; mandatory snapping is on only while the visitor is
-  inside the scene, so they can never rest on an empty in-between screen.
+  The scene is a stage-height plus a short run (--run, a fifth of the
+  screen) tall, with a sticky stage. The run is kept short so a slow drag
+  with fingers held on the trackpad, which gets no momentum, easily passes
+  halfway. Invisible stops are the snap points. Mandatory snapping is on
+  only from the photo to the pitch, so the visitor can never rest on an
+  in-between screen there. Once the page has come to rest on the pitch,
+  snapping turns off, so a scroll down from it goes wherever it ends
+  rather than being pulled back up to it. It waits until the gesture is over, not just the page:
+  turned off while a fling is gliding, or while a trackpad is still
+  sending a swipe's fading momentum to a page the snap holds still, that
+  leftover motion carries the page past the pitch.
   The script only sets html[data-hero]; CSS transitions play the change
   (here and in Terrain.astro). Same pattern as Columbia Hill's history scene.
 
@@ -30,8 +43,7 @@ import {hero} from '../../data/home';
     <span class="hero-stop hero-stop-photo" aria-hidden="true"></span>
     <span class="hero-stop hero-stop-pitch" id="intro" aria-hidden="true"></span>
     <span class="hero-stop hero-stop-exit" aria-hidden="true"></span>
-    <span class="hero-cue hero-cue-leaving" aria-hidden="true" data-hero-cue></span>
-    <span class="hero-cue hero-cue-returning" aria-hidden="true" data-hero-cue></span>
+    <span class="hero-cue hero-cue-half" aria-hidden="true" data-hero-half></span>
     <span class="hero-cue hero-cue-land" aria-hidden="true" data-hero-land></span>
 
     <div class="hero-stage">
@@ -46,7 +58,7 @@ import {hero} from '../../data/home';
 
         <div class="hero-pitch">
             <div class="wrap hero-pitch-inner">
-                <h1 id="hero-heading">{hero.heading}</h1>
+                <h1 id="hero-heading" class="accent-em" set:html={inline(hero.heading)}></h1>
                 <p class="hero-lede">{hero.lede}</p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="#contact">Start a project</a>
@@ -63,22 +75,23 @@ import {hero} from '../../data/home';
    * watches invisible markers cross a line just under the sticky nav, so there
    * is no scroll listener and no position bookkeeping.
    *
-   * Two cues end 20% and 80% of the way down the scene. Whichever cue crossed
-   * the line last, in either direction, says which way the visitor is
-   * heading: leaving the photo, the short cue goes above the line; snapped
-   * back, it comes below again. Heading for the pitch is "leaving" until
-   * the landing cue (85% of the way) goes above the line, then "pitch",
-   * which holds until they head back. Observing also reports every marker's current side right
-   * away, so a fresh load or a restored tab starts in the right stage.
+   * A cue ends halfway along the run to the pitch, where the snap's choice
+   * of stop flips. Above the line, the page is heading for the pitch; below
+   * it, for the photo. Heading for the pitch is "leaving" until the landing
+   * cue (85% of the way) goes above the line, then "pitch", which holds
+   * until the halfway cue comes back below. Observing also reports every
+   * marker's current side right away, so a fresh load or a restored tab
+   * starts in the right stage.
    */
   const root = document.documentElement;
   const stage = document.querySelector<HTMLElement>('.hero-stage');
   const firstStop = document.querySelector<HTMLElement>('.hero-stop-photo');
+  const pitchStop = document.querySelector<HTMLElement>('.hero-stop-pitch');
   const sceneEnd = document.querySelector<HTMLElement>('.hero-stop-exit');
-  const cues = [...document.querySelectorAll<HTMLElement>('[data-hero-cue]')];
+  const halfCue = document.querySelector<HTMLElement>('[data-hero-half]');
   const landCue = document.querySelector<HTMLElement>('[data-hero-land]');
 
-  if (stage && firstStop && sceneEnd && landCue) {
+  if (stage && firstStop && pitchStop && sceneEnd && halfCue && landCue) {
     let heading = false; // toward the pitch
     let landed = false; // on (or past) the pitch since heading there
     const update = () => {
@@ -98,7 +111,7 @@ import {hero} from '../../data/home';
       markers.forEach((marker) => observer.observe(marker));
     };
 
-    watchLine(0, cues, (_cue, below) => {
+    watchLine(0, [halfCue], (_cue, below) => {
       heading = !below;
       if (!heading) landed = false;
       update();
@@ -108,15 +121,98 @@ import {hero} from '../../data/home';
       update();
     });
 
-    // Mandatory snapping only from the photo stop to just before the scene's
-    // end. The line sits 2px down so a stop resting right under the nav,
-    // give or take a rounding pixel, counts as reached.
+    // Mandatory snapping only from the photo stop until the page is free of
+    // the scene: at rest on the pitch, or sent further down on purpose. The
+    // line sits 2px down so a stop resting right under the nav, give or take
+    // a rounding pixel, counts as reached.
+    //
+    // Mid-swipe the page can be well past the pitch before the snap brings
+    // it back (WebKit even pauses there first), so being past the pitch
+    // never frees it by itself. Only these do: the page already past the
+    // pitch when the scene starts (a load or a restored tab), a click on a
+    // link to somewhere on this page (with snapping on, its smooth scroll
+    // would be pulled back to the pitch), the page at rest on the pitch, or
+    // the page past the scene's end, a marker one screen below the pitch, so
+    // a scrollbar drag that passes it isn't pulled back to the pitch on
+    // release. The marker is not a snap point: WebKit ignores
+    // scroll-snap-stop, so with a stop below the pitch a swipe from the photo
+    // would sail past the pitch to it.
+    // Back above the pitch, snapping is on again.
     let started = false;
-    let ended = false;
-    watchLine(2, [firstStop, sceneEnd], (marker, below) => {
+    let atPitch = false; // the pitch stop is at or above the line
+    let free = false;
+    let reported = false; // the pitch stop's first report has come in
+    const apply = () => root.toggleAttribute('data-hero-snap', started && !free);
+
+    // At rest: no scrolling, and no wheel or touch input, for 300ms (a
+    // trackpad goes on sending a swipe's fading momentum long after the snap
+    // has stopped the page), and then the page is on the pitch.
+    //
+    // A new gesture frees the page at once, or a second toss made before the
+    // first one's momentum has died down would be pulled back to the pitch.
+    // Momentum's wheel deltas only shrink, so once they have started to fade,
+    // a delta that climbs well clear of the lowest one since is a new swipe
+    // (the margin keeps a finger's own unevenness from counting). Until they
+    // fade, deltas belong to the swipe that brought the page here, still
+    // ramping up. A touch or a key press is a new gesture too.
+    const motion = ['scroll', 'wheel', 'touchmove', 'touchstart', 'keydown'] as const;
+    const onPitch = () => Math.abs(pitchStop.getBoundingClientRect().top - navHeight) <= 2;
+    let restTimer = 0;
+    let lastDelta = 0;
+    let trough = Infinity; // lowest delta since momentum began to fade
+    const release = () => {
+      stopWaiting();
+      free = true;
+      apply();
+    };
+    const stopWaiting = () => {
+      clearTimeout(restTimer);
+      motion.forEach((type) => removeEventListener(type, waitForRest));
+    };
+    const waitForRest = (event?: Event) => {
+      if (event instanceof WheelEvent) {
+        const delta = Math.max(event.deltaY, 0);
+        if (delta > trough * 2 + 8) return release();
+        if (delta < lastDelta || trough < Infinity) trough = Math.min(trough, delta);
+        lastDelta = delta;
+      } else if (event?.type === 'touchstart' || event?.type === 'keydown') {
+        return release();
+      }
+      clearTimeout(restTimer);
+      restTimer = window.setTimeout(() => {
+        if (onPitch()) release();
+      }, 300);
+    };
+
+    watchLine(2, [firstStop, pitchStop, sceneEnd], (marker, below) => {
       if (marker === firstStop) started = !below;
-      else ended = !below;
-      root.toggleAttribute('data-hero-snap', started && !ended);
+      else if (marker === sceneEnd) {
+        if (!below) {
+          stopWaiting();
+          free = true;
+        }
+      } else {
+        atPitch = !below;
+        stopWaiting();
+        if (!atPitch) free = false;
+        else if (!reported) free = true;
+        else if (!free) {
+          lastDelta = 0;
+          trough = Infinity;
+          motion.forEach((type) => addEventListener(type, waitForRest, {passive: true}));
+          waitForRest();
+        }
+        reported = true;
+      }
+      apply();
+    });
+
+    document.addEventListener('click', (event) => {
+      const link = (event.target as Element).closest?.('a[href*="#"]');
+      if (!(link instanceof HTMLAnchorElement) || link.pathname !== location.pathname || link.hash === '#intro') return;
+      stopWaiting();
+      free = true;
+      apply();
     });
   }
 </script>
@@ -125,6 +221,8 @@ import {hero} from '../../data/home';
     .hero {
         position: relative;
         --stage-h: calc(100svh - var(--nav-h));
+        /* Scroll distance from the photo stop to the pitch stop. */
+        --run: calc(var(--stage-h) * 0.2);
     }
 
     .hero-stop, .hero-cue {
@@ -254,7 +352,7 @@ import {hero} from '../../data/home';
 
     /* ---- The scene (JS) ------------------------------------------------ */
     html[data-js] .hero {
-        height: calc(2 * var(--stage-h));
+        height: calc(var(--stage-h) + var(--run));
     }
 
     html[data-js] .hero-stop, html[data-js] .hero-cue {
@@ -275,24 +373,20 @@ import {hero} from '../../data/home';
     }
 
     html[data-js] .hero-stop-pitch {
-        top: var(--stage-h);
+        top: var(--run);
     }
 
     html[data-js] .hero-stop-exit {
-        top: calc(2 * var(--stage-h));
+        top: calc(var(--stage-h) + var(--run));
     }
 
     html[data-js] .hero-cue {
         top: 0;
-        height: calc(var(--stage-h) * 0.2);
-    }
-
-    html[data-js] .hero-cue-returning {
-        height: calc(var(--stage-h) * 0.8);
+        height: calc(var(--run) * 0.5);
     }
 
     html[data-js] .hero-cue-land {
-        height: calc(var(--stage-h) * 0.85);
+        height: calc(var(--run) * 0.85);
     }
 
     /* clip: whatever is tossed must never widen the page. */
@@ -381,13 +475,9 @@ import {hero} from '../../data/home';
 </style>
 
 <style is:global>
-    /* While inside the opening scene, one scroll always lands on a stop. */
+    /* From the photo to the pitch, one scroll always lands on a stop. */
     html[data-hero-snap] {
         scroll-snap-type: y mandatory;
         scroll-padding-top: var(--nav-h);
-    }
-
-    html[data-hero-snap] .hero-stop-exit {
-        scroll-snap-align: start;
     }
 </style>
