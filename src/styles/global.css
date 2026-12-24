@@ -22,6 +22,9 @@
   --magenta-400: #e04fb8;
   --magenta-300: #ec86cf;
   --magenta-100: #f8e1f1;
+  /* Dark mode's accent: a muted warm wheat that reads on plum without pink. */
+  --wheat: #e2ca9c;
+  --wheat-light: #efdfbf;
   --paper: #fbf6f9;
   --paper-2: #f3e9ef;
   --ink: #1d0a18;
@@ -57,9 +60,9 @@
   --bg-raised: var(--plum-850);
   --text: #f6edf3;
   --text-muted: #cdb7c6;
-  --accent: var(--magenta-400);
-  --accent-strong: var(--magenta-300);
-  --line: var(--magenta-500);
+  --accent: var(--wheat);
+  --accent-strong: var(--wheat-light);
+  --line: var(--accent);
   --rule: rgb(236 134 207 / 0.18);
   --card: rgb(255 255 255 / 0.035);
   --card-border: rgb(236 134 207 / 0.16);
@@ -76,18 +79,19 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: var(--paper);
+  --bg: #fff;
   --bg-raised: #fff;
   --text: var(--ink);
   --text-muted: #5f4a59;
-  --accent: var(--magenta-600);
-  --accent-strong: var(--magenta-700);
-  --line: var(--magenta-500);
-  --rule: rgb(160 29 134 / 0.16);
+  /* Light mode is white and plum: the plum is the accent. */
+  --accent: var(--plum-700);
+  --accent-strong: var(--plum-800);
+  --line: var(--accent);
+  --rule: rgb(78 6 66 / 0.14);
   --card: rgb(255 255 255 / 0.7);
-  --card-border: rgb(160 29 134 / 0.16);
+  --card-border: rgb(78 6 66 / 0.14);
   --graphite: #6f6470;
-  --nav-bg: rgb(251 246 249 / 0.95);
+  --nav-bg: rgb(255 255 255 / 0.95);
   --button-bg: var(--plum-700);
   --button-bg-hover: var(--plum-800);
   --button-text: #fff;
@@ -121,7 +125,7 @@ p { margin: 0; text-wrap: pretty; }
 a { color: var(--accent); text-underline-offset: 0.18em; }
 a:hover { color: var(--accent-strong); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-::selection { background: var(--magenta-500); color: #fff; }
+::selection { background: var(--accent); color: var(--bg); }
 
 /* A raised card: lit from above (a sheen and a soft magenta glow over its
    background, and a highlight along its top edge) and lifted off the page
@@ -138,10 +142,10 @@ a:hover { color: var(--accent-strong); }
 }
 :root[data-theme='light'] {
   --raised-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.6), transparent 45%);
-  --raised-glow-color: rgb(194 37 158 / 0.14);
+  --raised-glow-color: rgb(78 6 66 / 0.07);
   --raised-shadow: inset 0 1px 0 #fff,
-    0 1px 2px rgb(125 20 104 / 0.08),
-    0 24px 48px -22px rgb(125 20 104 / 0.28);
+    0 1px 2px rgb(48 1 40 / 0.08),
+    0 24px 48px -22px rgb(48 1 40 / 0.24);
 }
 .raised {
   border: 1px solid var(--card-border);
@@ -161,7 +165,7 @@ a:hover { color: var(--accent-strong); }
 }
 .skip-link {
   position: absolute; left: 1rem; top: -4rem; z-index: 100;
-  background: var(--accent); color: #fff; padding: 0.5rem 1rem; border-radius: var(--radius);
+  background: var(--accent); color: var(--bg); padding: 0.5rem 1rem; border-radius: var(--radius);
 }
 .skip-link:focus { top: 1rem; }
 

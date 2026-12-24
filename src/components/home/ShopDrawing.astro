@@ -178,7 +178,7 @@ const {kind, label} = Astro.props;
     }
 
     .drawing :global(.label-on-bar) {
-        fill: #fff;
+        fill: var(--bg);
         font-size: 7.5px;
     }
 
@@ -210,7 +210,7 @@ const {kind, label} = Astro.props;
     }
 
     .drawing :global(.bar) {
-        fill: var(--magenta-500);
+        fill: var(--accent);
     }
 
     .drawing :global(.dot) {
