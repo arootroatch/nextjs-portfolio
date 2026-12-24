@@ -47,12 +47,6 @@ const {name, href, count, current = false, all = false, hidden = false} = Astro.
         background: color-mix(in srgb, var(--accent) 14%, transparent);
     }
 
-    :global(:root[data-theme='light']) .chip[aria-current] {
-        border-color: color-mix(in oklab, var(--wheat) 70%, var(--plum-700));
-        color: var(--plum-800);
-        background: var(--wheat-wash);
-    }
-
     .chip:hover {
         border-color: var(--accent);
         color: var(--text);
